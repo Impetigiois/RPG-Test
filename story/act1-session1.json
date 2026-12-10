@@ -1,0 +1,855 @@
+{
+  "id": "session-01",
+  "title": "The Ossuary Awakening",
+  "scenes": {
+    "s1_waking": {
+      "title": "The Waking",
+      "text": [
+        "> The first thing is the taste of soil.",
+        "> Then weight — pressure across your chest that isn't earth, because the earth has already been moved. Someone dug you up. Someone hauled you out and laid you on cold flagstones the way a fisherman lays out a catch, and left you there.",
+        "> Your lungs remember what to do a half-second before you do. The breath comes in wrong, too fast, too much, and it *hurts* — a bright, ridiculous, animal hurt, the first sensation you have had in a length of time you cannot measure.",
+        "> Above you: a vaulted ceiling of grey stone, ribbed like the inside of something's chest. Candles in wall-niches, burning with a flame that gives light but no warmth and casts no shadow.",
+        "> You are wearing what you were buried in."
+      ],
+      "choices": [
+        {
+          "text": "Your hands go to your throat.",
+          "note": "Checking for a wound you half-remember",
+          "goto": "s1_first_word",
+          "effects": {
+            "flags": {
+              "wakingGesture": "throat"
+            },
+            "journal": "I woke reaching for my throat."
+          }
+        },
+        {
+          "text": "Your hands go flat on the stone, pushing down, proving it is there.",
+          "goto": "s1_first_word",
+          "effects": {
+            "flags": {
+              "wakingGesture": "stone"
+            },
+            "hope": 1,
+            "journal": "I woke needing the floor to be real."
+          }
+        },
+        {
+          "text": "Your hands go to your own face, and the face is wrong.",
+          "goto": "s1_first_word",
+          "effects": {
+            "flags": {
+              "wakingGesture": "face"
+            },
+            "stress": 1,
+            "journal": "I woke and my face was the wrong shape under my fingers."
+          }
+        }
+      ]
+    },
+    "s1_first_word": {
+      "title": "The First Word",
+      "text": [
+        {
+          "if": {
+            "flags": {
+              "wakingGesture": "throat"
+            }
+          },
+          "text": "There is no wound. There is a seam — a thin pale line all the way round, the kind of thing a careful person would do if they had to take something apart and wanted it back together after."
+        },
+        {
+          "if": {
+            "flags": {
+              "wakingGesture": "stone"
+            }
+          },
+          "text": "The stone is there. The stone is extremely there. It is the first fact you have had in a very long time and you hold onto it like a railing."
+        },
+        {
+          "if": {
+            "flags": {
+              "wakingGesture": "face"
+            }
+          },
+          "text": "The bones under your fingers are yours. The arrangement is yours. Something about the *proportions* is not, as though you had been copied out by a careful hand working from a description."
+        },
+        "Five other people are getting up off the flagstones around you. You do not know them. They are wearing grave-clothes and the specific expression of someone whose body started working before their mind did.",
+        "You are going to say something. It is going to be the first thing you have said in — a while. You feel the shape of it arriving ahead of the decision, the way a sneeze arrives.",
+        "It is a name."
+      ],
+      "aside": "Whatever you choose here, the story will say it back to you. Three sessions from now, someone in a room you half-remember will answer to it.",
+      "choices": [
+        {
+          "text": "“Maren.”",
+          "note": "You don't know who that is. Your mouth does.",
+          "goto": "s1_graves",
+          "effects": {
+            "flags": {
+              "firstWord": "Maren",
+              "firstWordKept": true
+            },
+            "journal": "The first word I said was Maren."
+          }
+        },
+        {
+          "text": "“Eskil.”",
+          "goto": "s1_graves",
+          "effects": {
+            "flags": {
+              "firstWord": "Eskil",
+              "firstWordKept": true
+            },
+            "journal": "The first word I said was Eskil."
+          }
+        },
+        {
+          "text": "“Little bird.”",
+          "note": "Not a name. Worse than a name.",
+          "goto": "s1_graves",
+          "effects": {
+            "flags": {
+              "firstWord": "Little bird",
+              "firstWordKept": true
+            },
+            "stress": 1,
+            "journal": "The first thing I said was not a name. It was what I used to call someone."
+          }
+        },
+        {
+          "text": "You close your mouth on it and say nothing at all.",
+          "note": "Costs you. Pays you back later.",
+          "goto": "s1_graves",
+          "effects": {
+            "flags": {
+              "firstWord": "the name you swallowed",
+              "swallowedName": true
+            },
+            "stress": 2,
+            "hope": 1,
+            "journal": "I had a name in my mouth and I kept it."
+          }
+        }
+      ]
+    },
+    "s1_graves": {
+      "title": "Your Own Grave",
+      "onEnter": {
+        "flags": {
+          "metOthers": true
+        }
+      },
+      "text": [
+        "The chamber opens onto a walled garden of headstones under a sky the colour of a bruise. No sun. No moon. A grey sourceless luminance that does not appear to come from anywhere, and does not warm anything, and does not move.",
+        "> The graves are open. Not disturbed — *opened*, neatly, the sod cut and folded back like bedding. Six of them. Six mounds of dark earth stacked with a mason's care beside six rectangular absences.",
+        "> And at the head of each one, a stone.",
+        "> The stones are not new. They have the soft rounded edges of decades of weather. Moss has found the lettering and settled in.",
+        "You find yours without having to look for it.",
+        "**{name}.** And then a word about you, chosen by somebody who knew you, cut by somebody who did not.",
+        "And then two dates, and the second one is a very long way behind you."
+      ],
+      "choices": [
+        {
+          "text": "The stone calls you **BELOVED**.",
+          "note": "One word on this stone is a lie. Choose which.",
+          "goto": "s1_epitaph",
+          "effects": {
+            "flags": {
+              "epitaphWord": "BELOVED"
+            }
+          }
+        },
+        {
+          "text": "The stone calls you **FAITHFUL**.",
+          "goto": "s1_epitaph",
+          "effects": {
+            "flags": {
+              "epitaphWord": "FAITHFUL"
+            }
+          }
+        },
+        {
+          "text": "The stone calls you **FORGIVEN**.",
+          "goto": "s1_epitaph",
+          "effects": {
+            "flags": {
+              "epitaphWord": "FORGIVEN"
+            }
+          }
+        },
+        {
+          "text": "The stone calls you **MOURNED BY MANY**.",
+          "goto": "s1_epitaph",
+          "effects": {
+            "flags": {
+              "epitaphWord": "MOURNED BY MANY"
+            }
+          }
+        }
+      ]
+    },
+    "s1_epitaph": {
+      "title": "The Lie",
+      "text": [
+        "**{name}**, it says. **{epitaphWord}**.",
+        "You read it four times. It is a kind word. It is the kind of word you put on a stone when the person is gone and you want the stone to be kind.",
+        "And standing here in the clothes you were buried in, with soil still in your teeth, you know with complete and unwelcome certainty that it is not true.",
+        "You do not know *why* it isn't true. That part is gone. But the wrongness of it sits in your chest like a swallowed coin."
+      ],
+      "aside": "This choice shapes what you find waiting for you in Mourncross.",
+      "choices": [
+        {
+          "text": "It isn't true because you were not the person they thought they were burying.",
+          "goto": "s1_descent",
+          "effects": {
+            "flags": {
+              "epitaphLie": "impostor"
+            },
+            "fear": 1,
+            "journal": "They buried the wrong person under my name, and I let them."
+          }
+        },
+        {
+          "text": "It isn't true because there was one person it would have mattered to, and they did not come.",
+          "goto": "s1_descent",
+          "effects": {
+            "flags": {
+              "epitaphLie": "absent"
+            },
+            "stress": 1,
+            "journal": "Somebody should have been at my grave and wasn't."
+          }
+        },
+        {
+          "text": "It isn't true because you did something, near the end, that nobody at the funeral knew about.",
+          "goto": "s1_descent",
+          "effects": {
+            "flags": {
+              "epitaphLie": "deed"
+            },
+            "fear": 1,
+            "journal": "I did something at the end. The stone doesn't mention it. Nobody knew."
+          }
+        },
+        {
+          "text": "It isn't true because you asked them to write it. You dictated your own kindness.",
+          "goto": "s1_descent",
+          "effects": {
+            "flags": {
+              "epitaphLie": "dictated"
+            },
+            "hope": 1,
+            "journal": "I wrote my own epitaph. I made myself sound better than I was."
+          }
+        }
+      ]
+    },
+    "s1_descent": {
+      "title": "The Descent",
+      "text": [
+        "The only way out of the grave-garden is down — a stairwell behind a hanging door of stitched hide, descending into the Ossuary proper.",
+        "> The walls down here are not stone. They are bone: mortared and dressed and polished, femurs laid like brickwork, skulls set at the corners as keystones. The craft of it is the worst part. Somebody took pride in this.",
+        "> Somewhere below, water drips into water.",
+        "The corridors branch and rejoin and never quite return you to where you started. Every sarcophagus is labelled — a name, two dates, and a third number that means nothing to you."
+      ],
+      "choices": [
+        {
+          "text": "Stop. Read the third numbers. There will be a pattern.",
+          "roll": {
+            "trait": "knowledge",
+            "difficulty": 13,
+            "experience": "Fragmented Visions"
+          },
+          "outcomes": {
+            "critical": {
+              "text": "They are sequential. Not dates — *positions*. An inventory count, running up into the tens of thousands, and when you find the six most recent entries they are standing right here in the corridor wearing grave-clothes. You are number forty-one thousand and nine. You are not the first attempt. You are the most recent one.",
+              "goto": "s1_reliquary",
+              "effects": {
+                "flags": {
+                  "knowsSequence": true,
+                  "knowsSequenceDeep": true
+                },
+                "hope": 1,
+                "journal": "I am number 41,009. There were forty-one thousand before me."
+              }
+            },
+            "successHope": {
+              "text": "They are sequential. An inventory, running up into numbers you don't want to finish reading, and the six highest are so close together they must have been filed on the same day. You are late in a very long list.",
+              "goto": "s1_reliquary",
+              "effects": {
+                "flags": {
+                  "knowsSequence": true
+                },
+                "journal": "The numbers are an inventory. I'm near the end of a long one."
+              }
+            },
+            "successFear": {
+              "text": "They are sequential — and while you are working it out you become certain that someone is reading over your shoulder, at the exact pace you are reading. When you turn around the corridor is empty and shorter than it was.",
+              "goto": "s1_reliquary",
+              "effects": {
+                "flags": {
+                  "knowsSequence": true
+                },
+                "stress": 1
+              }
+            },
+            "failFear": {
+              "text": "The numbers swim. You read the same sarcophagus four times and get four different figures, and on the fourth the name on it is yours, and the number is one higher than it was.",
+              "goto": "s1_reliquary",
+              "effects": {
+                "stress": 2
+              }
+            },
+            "failHope": {
+              "text": "Nothing. Numbers. You have the strong and useless feeling that you were good at this once.",
+              "goto": "s1_reliquary",
+              "effects": {
+                "stress": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Don't read anything down here. Keep moving. Find the end of it.",
+          "goto": "s1_reliquary",
+          "effects": {
+            "flags": {
+              "refusedToLook": true
+            },
+            "hope": 1
+          }
+        }
+      ]
+    },
+    "s1_reliquary": {
+      "title": "The Reliquary of Small Things",
+      "text": [
+        "A chamber off the main descent, and you stop without meaning to.",
+        "> Shelves. Hundreds of them, floor to vaulted ceiling, and on every shelf a small labelled box.",
+        "> You open one at random. Inside: a child's tooth, a lock of red hair, and a folded scrap of paper worn soft as cloth.",
+        "> There are thousands of boxes. Each one is a person. Each one is the *last* of a person — the part small enough to keep.",
+        "Three shelves up, at the height of your eyes, there is a box with your name on it."
+      ],
+      "choices": [
+        {
+          "text": "Open it.",
+          "goto": "s1_box",
+          "effects": {
+            "flags": {
+              "openedBox": true
+            }
+          }
+        },
+        {
+          "text": "Take it unopened. Whatever is in there, it is yours, and you will decide when.",
+          "goto": "s1_inventory_hall",
+          "effects": {
+            "flags": {
+              "boxSealed": true
+            },
+            "addItem": "sealed_reliquary_box",
+            "hope": 1,
+            "journal": "I took my box out of the Reliquary and did not open it."
+          }
+        },
+        {
+          "text": "Leave it. You have been dead long enough to know that nothing good is kept in a box with your name on it.",
+          "goto": "s1_inventory_hall",
+          "effects": {
+            "flags": {
+              "leftBox": true
+            },
+            "fear": 1
+          }
+        }
+      ]
+    },
+    "s1_box": {
+      "title": "What Was Kept",
+      "text": [
+        "The lid comes off with the small reluctant sound of a thing that has not been opened in a lifetime.",
+        "Inside, on a bed of grey wool, there is one object. Somebody decided this was the part of you worth filing."
+      ],
+      "choices": [
+        {
+          "text": "A brass key, worn smooth, too small for any door you can imagine.",
+          "goto": "s1_inventory_hall",
+          "effects": {
+            "addItem": "worn_brass_key",
+            "flags": {
+              "reliquaryItem": "a brass key"
+            },
+            "journal": "They kept a brass key. I don't know the lock."
+          }
+        },
+        {
+          "text": "A child's shoe. One. Not yours — far too small, and far too old even for this place.",
+          "goto": "s1_inventory_hall",
+          "effects": {
+            "addItem": "childs_shoe",
+            "flags": {
+              "reliquaryItem": "a child's shoe"
+            },
+            "stress": 1,
+            "journal": "They kept a child's shoe. I have no idea whose."
+          }
+        },
+        {
+          "text": "A folded letter, sealed, addressed in your own handwriting to a name you cannot read.",
+          "goto": "s1_inventory_hall",
+          "effects": {
+            "addItem": "sealed_letter",
+            "flags": {
+              "reliquaryItem": "a letter in my own hand"
+            },
+            "fear": 1,
+            "journal": "They kept a letter I wrote. It's still sealed. I can't read who it's for."
+          }
+        },
+        {
+          "text": "Nothing. A bed of grey wool with the dent of something that used to be there.",
+          "goto": "s1_inventory_hall",
+          "effects": {
+            "flags": {
+              "reliquaryItem": "an empty box",
+              "boxWasEmpty": true
+            },
+            "stress": 2,
+            "fear": 1,
+            "journal": "My box was empty. Something was taken out of it first."
+          }
+        }
+      ]
+    },
+    "s1_inventory_hall": {
+      "title": "The Corridor Turns",
+      "text": [
+        "The passage you came through is no longer there.",
+        "You do not see it go. You turn around and the wall has always been a wall, with the confident flatness of masonry that has had a hundred years to settle.",
+        "And then the corridors stop branching. They stop pretending. Every passage now leans the same way, the way water leans, and all of them go to one door.",
+        {
+          "if": {
+            "flags": {
+              "knowsSequence": true
+            }
+          },
+          "text": "You pass a row of sarcophagi with numbers one digit below your own, and they are all open, and all empty, and the lids are stacked neatly against the wall like crockery."
+        }
+      ],
+      "onEnter": {
+        "stress": 1
+      },
+      "goto": "s1_judgment",
+      "continueText": "Open the door"
+    },
+    "s1_judgment": {
+      "title": "Judgment",
+      "text": [
+        "> The chamber beyond is enormous and almost entirely empty, which is somehow worse than if it were full.",
+        "> At its centre: a table, and on the table a ledger the size of a door, and behind it a man.",
+        "> He is thin in the way of someone who forgot to keep eating rather than someone who couldn't. Grey robes, immaculate. Ink stains on three fingers. Reading spectacles pushed up onto his forehead. When he looks up at you, his expression is not malice, or triumph, or even surprise.",
+        "> It is the specific weariness of a man reviewing an order that arrived incorrectly for the fourth time this month.",
+        "> “Ah,” says the Grave-Steward. “You're the ones who kept saying no.”",
+        "He turns the ledger round so you can see it, which is somehow more insulting than hiding it would have been."
+      ],
+      "choices": [
+        {
+          "text": "“Why are we here?”",
+          "goto": "s1_q_why",
+          "once": true
+        },
+        {
+          "text": "“Who are you?”",
+          "goto": "s1_q_who",
+          "once": true
+        },
+        {
+          "text": "“What were we *supposed* to be?”",
+          "goto": "s1_q_supposed",
+          "once": true
+        },
+        {
+          "text": "“Who gave you the list?”",
+          "requires": {
+            "flags": {
+              "heardAboutList": true
+            }
+          },
+          "showLocked": true,
+          "lockedText": "You don't know there is a list yet.",
+          "goto": "s1_q_list",
+          "once": true
+        },
+        {
+          "text": "Say nothing. Let him finish. Watch his hands.",
+          "goto": "s1_watch_hands",
+          "once": true
+        },
+        {
+          "text": "Go for him across the table.",
+          "note": "He is three tiers above you and he is not even standing up.",
+          "goto": "s1_attack"
+        },
+        {
+          "text": "Nothing more. Let him do whatever he brought you here to do.",
+          "requires": {
+            "visited": "s1_q_why"
+          },
+          "showLocked": true,
+          "lockedText": "Ask him something first.",
+          "goto": "s1_cast_out"
+        }
+      ]
+    },
+    "s1_q_why": {
+      "title": "Selected",
+      "text": [
+        "“You were selected,” he says, and goes back to the ledger. “Not chosen. People always hear chosen. *Selected.* From the inventory, on criteria I was given.”",
+        "He licks a finger and turns a page.",
+        "“I'll save you the next question: no, I don't fully understand the criteria. I'm told they're sound.”",
+        "There it is. A list he did not write, and criteria he was handed."
+      ],
+      "onEnter": {
+        "flags": {
+          "heardAboutList": true
+        }
+      },
+      "goto": "s1_judgment",
+      "continueText": "Keep him talking"
+    },
+    "s1_q_who": {
+      "title": "The Steward",
+      "text": [
+        "“Vashiel Morrow.” He says it the way you'd give a name to a clerk. “Grave-Steward.”",
+        "“Steward,” you say.",
+        "He stops writing. For the first time he looks at you as though you might be a person rather than a clerical error — not warmly. Just with attention.",
+        "“Yes,” he says. “Steward.” And he goes back to the ledger, and the word sits in the room with you and does not leave.",
+        "A steward answers to someone."
+      ],
+      "onEnter": {
+        "flags": {
+          "heardAboutList": true,
+          "noticedSteward": true
+        },
+        "hope": 1
+      },
+      "goto": "s1_judgment",
+      "continueText": "Keep him talking"
+    },
+    "s1_q_supposed": {
+      "title": "Hands",
+      "text": [
+        "“Hands,” he says, and gestures vaguely upward with his pen. “There is a great deal of work above, and the work is going badly.”",
+        "“And we're not hands.”",
+        "“You're *arguing*.” He says it the way a cooper says *leaking*. “The soul was to come back empty. Yours came back with opinions in it. Do you understand what that does to a batch?”",
+        "He is describing the best thing about you as a defect, and he is doing it without any cruelty at all, and that is so much worse."
+      ],
+      "onEnter": {
+        "flags": {
+          "knowsWhyFailed": true
+        },
+        "hope": 1
+      },
+      "goto": "s1_judgment",
+      "continueText": "Keep him talking"
+    },
+    "s1_q_list": {
+      "title": "The Only Question He Won't Answer",
+      "text": [
+        "The pen stops.",
+        "He takes the spectacles off his forehead, and folds them, and takes out a square of grey cloth, and begins to clean them. He cleans both lenses. He checks them against the candlelight. He cleans them again.",
+        "He does not answer.",
+        "The silence goes on long enough that you understand you are not going to get an answer, and then long enough that you understand the silence *is* the answer, and then a little longer than that.",
+        "> “Leave,” he says, to the spectacles."
+      ],
+      "onEnter": {
+        "flags": {
+          "knowsAboutList": true
+        },
+        "fear": 2,
+        "journal": "I asked him who gave him the list. He cleaned his glasses for a very long time and said nothing."
+      },
+      "goto": "s1_cast_out",
+      "continueText": "Go on"
+    },
+    "s1_watch_hands": {
+      "title": "The Hands",
+      "text": [
+        "You say nothing, and watch his hands instead of his face, which is the first intelligent thing anyone has done in this room in a century."
+      ],
+      "choices": [
+        {
+          "text": "Read him.",
+          "roll": {
+            "trait": "instinct",
+            "difficulty": 14,
+            "experience": "Nobody Watches the Help"
+          },
+          "outcomes": {
+            "critical": {
+              "text": "The ledger has two hands in it. His, neat and cramped and tired. And another, in the margins — larger, confident, correcting him. Someone reviews this book. Someone writes in it after he does. And when he reaches the bottom of a column his hand goes, very briefly, to his own throat.",
+              "goto": "s1_judgment",
+              "effects": {
+                "flags": {
+                  "heardAboutList": true,
+                  "sawSecondHand": true
+                },
+                "hope": 2,
+                "journal": "Someone else writes in the Steward's ledger. He is afraid of them."
+              }
+            },
+            "successHope": {
+              "text": "There is a second hand in the ledger's margins. Bigger. Correcting him. He is not the author of this; he is the copyist.",
+              "goto": "s1_judgment",
+              "effects": {
+                "flags": {
+                  "heardAboutList": true,
+                  "sawSecondHand": true
+                },
+                "hope": 1
+              }
+            },
+            "successFear": {
+              "text": "There is a second hand in the margins, correcting his. And he catches you looking, and closes the ledger with one finger, and makes a small note somewhere you cannot see.",
+              "goto": "s1_judgment",
+              "effects": {
+                "flags": {
+                  "heardAboutList": true,
+                  "sawSecondHand": true,
+                  "steward_noticed": true
+                },
+                "fear": 1
+              }
+            },
+            "fail": {
+              "text": "Ink-stained fingers. Bitten nails. A man doing paperwork. Whatever is behind him, it isn't in his hands.",
+              "goto": "s1_judgment",
+              "effects": {
+                "stress": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "s1_attack": {
+      "title": "Across the Table",
+      "text": [
+        "You get two steps.",
+        "He does not stand, or flinch, or raise a hand. He watches you come with mild professional interest, the way you'd watch a kettle you already knew was going to boil.",
+        "Then the air in the chamber becomes the inside of a grave — the full weight of all that earth, all at once, pressing from every direction — and the flagstones come up to meet you, and your ribs make a sound.",
+        "> “Yes,” he says, from a long way above you. “That's the defect. That exactly.”",
+        "He rings a small brass bell on the table. He does it the way a man calls for the next appointment."
+      ],
+      "onEnter": {
+        "hp": 2,
+        "stress": 2,
+        "fear": 1,
+        "flags": {
+          "vashielStance": "attacked",
+          "defiedSteward": true
+        },
+        "journal": "I went for the Grave-Steward across his own table. I got two steps."
+      },
+      "allowDeath": false,
+      "goto": "s1_cast_out",
+      "continueText": "The floor opens"
+    },
+    "s1_cast_out": {
+      "title": "Cast Out",
+      "onEnter": {
+        "flags": {
+          "castOut": true
+        }
+      },
+      "redirect": [],
+      "text": [
+        {
+          "if": {
+            "flags": {
+              "vashielStance": "attacked"
+            }
+          },
+          "text": "He rings the bell again, for the look of the thing."
+        },
+        {
+          "if": {
+            "not": {
+              "flags": {
+                "vashielStance": "attacked"
+              }
+            }
+          },
+          "text": "“Now you leave,” he says. “You're contaminated stock. I don't reuse contaminated stock; it corrupts the batch.” And he rings a small brass bell on the table."
+        },
+        "> There is no falling. That's the strange part. The stone simply stops being under you, and then there is a long grey nothing that has no direction in it, and then there is grass.",
+        "> Dead grass. A hillside outside the cemetery wall, and above you the wall itself is thirty feet of black stone with no gate in it, and the light — the flat grey light you've been reading gravestones by for hours — the light is *going out.*",
+        "> Not setting. There is no sun to set. The grey is simply thinning, the way steam thins, and behind it there is a darkness that has texture.",
+        "> Somewhere very far off, across a plain of ash-coloured scrub, a bell begins to ring. Slowly. Like someone counting."
+      ],
+      "goto": "s1_umbra",
+      "continueText": "The dark comes down",
+      "art": {
+        "src": "art/scenes/the-plain.webp",
+        "alt": "A dead plain under a thinning grey sky.",
+        "credit": "Placeholder art"
+      }
+    },
+    "s1_umbra": {
+      "title": "The Umbra Wind",
+      "text": [
+        "The dark is not arriving. It is *standing up* — a motion that goes through the whole plain at once, a hundred yards of nothing getting taller and closer and more attentive.",
+        "You have no light. Nobody has light. The six of you are standing in a field in burial clothes and the thing coming across it does not need to hurry.",
+        "There is the bell. It is the only direction there is."
+      ],
+      "choices": [
+        {
+          "text": "Find the bell. Fix on the sound and move, now, before the grey is gone.",
+          "roll": {
+            "trait": "instinct",
+            "difficulty": 12
+          },
+          "outcomes": {
+            "critical": {
+              "text": "You get it immediately — not the direction of the sound but the direction of the *spaces between* the sound, which is a thing you apparently know how to do. You are moving before the others have finished turning round, and they follow you, and the dark closes on the place where you were standing.",
+              "goto": "s1_walk",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "ledTheWay": true
+                },
+                "journal": "I found the bell before the dark came down. The others followed me."
+              }
+            },
+            "successHope": {
+              "text": "East, and a little north. You start walking and the others come, and behind you the dark closes over the hillside with a sound like a held breath let go.",
+              "goto": "s1_walk",
+              "effects": {
+                "hope": 1,
+                "flags": {
+                  "ledTheWay": true
+                }
+              }
+            },
+            "successFear": {
+              "text": "East, and a little north — and you are moving, but not fast enough, and the edge of it goes over you on the way past.",
+              "goto": "s1_walk",
+              "effects": {
+                "hp": 1,
+                "stress": 1
+              }
+            },
+            "failFear": {
+              "text": "The sound is everywhere and nowhere. You pick a direction because a direction has to be picked, and the dark comes down on all six of you at once, and it is cold in a way that has intention in it, and it takes its time.",
+              "goto": "s1_walk",
+              "effects": {
+                "hp": 2,
+                "stress": 2,
+                "fear": 1,
+                "journal": "The dark went over us on the first night. It could have taken everything. It took a piece."
+              }
+            },
+            "failHope": {
+              "text": "You cannot find it. Somebody else does — the quietest of the six, who says “that way” and does not explain how they know — and you go, and the dark takes the hem of it.",
+              "goto": "s1_walk",
+              "effects": {
+                "hp": 1,
+                "stress": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Forget the bell. Get back over the wall. He has a door and a floor and a brass bell and *light*.",
+          "goto": "s1_wall",
+          "effects": {
+            "flags": {
+              "triedTheWall": true
+            }
+          }
+        }
+      ],
+      "art": {
+        "src": "art/scenes/the-plain.webp",
+        "alt": "A dead plain under a thinning grey sky.",
+        "credit": "Placeholder art"
+      }
+    },
+    "s1_wall": {
+      "title": "Thirty Feet of Black Stone",
+      "text": [
+        "There is no gate. There is no seam. There is no handhold in thirty feet of it, and the stone is slick and faintly warm, like something that has recently been breathing.",
+        "You get four feet up and come down badly.",
+        "And then — from the other side, impossibly close, in the tone of a man who has not looked up from his desk:",
+        "> “No.”",
+        "The dark finishes standing up behind you."
+      ],
+      "onEnter": {
+        "hp": 1,
+        "stress": 2,
+        "fear": 1,
+        "flags": {
+          "wallRefused": true
+        }
+      },
+      "goto": "s1_umbra_forced",
+      "continueText": "Run"
+    },
+    "s1_umbra_forced": {
+      "title": "Run",
+      "text": [
+        "You run toward the bell because the bell is the only thing in the world that is making a sound, and the dark comes with you for a while, interested, and then loses interest, which is worse.",
+        "It did not stop chasing you because you got away. It stopped because it knows where you are going and it is in no hurry."
+      ],
+      "onEnter": {
+        "hp": 1,
+        "stress": 1
+      },
+      "goto": "s1_walk",
+      "continueText": "Keep walking",
+      "art": {
+        "src": "art/scenes/the-plain.webp",
+        "alt": "A dead plain under a thinning grey sky.",
+        "credit": "Placeholder art"
+      }
+    },
+    "s1_walk": {
+      "title": "The Long Walk",
+      "text": [
+        "You walk for an hour. Then another.",
+        "Six people in grave-clothes crossing a dead plain toward a bell they can hear and cannot see, with a wall behind them that has no gate in it.",
+        "Nobody is talking. Everybody is carrying something they took from the Ossuary and has not mentioned.",
+        {
+          "if": {
+            "flags": {
+              "firstWordKept": true
+            }
+          },
+          "text": "And in your mouth, still, going round and round like a stone in a boot: **{firstWord}**."
+        },
+        {
+          "if": {
+            "flags": {
+              "swallowedName": true
+            }
+          },
+          "text": "And in your mouth, still unsaid, the name you would not give them. It has got heavier, not lighter."
+        },
+        "Ahead, the bell. Behind, the wall. Above, nothing at all.",
+        "This is the beginning of it."
+      ],
+      "aside": "End of Session One.",
+      "goto": "s2_threshold",
+      "continueText": "Session Two — The Bells of Mourncross",
+      "art": {
+        "src": "art/scenes/the-plain.webp",
+        "alt": "A dead plain under a thinning grey sky.",
+        "credit": "Placeholder art"
+      }
+    }
+  },
+  "art": {
+    "src": "art/scenes/ossuary.webp",
+    "credit": "Placeholder art"
+  }
+}

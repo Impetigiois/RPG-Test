@@ -1,0 +1,60 @@
+{
+  "characters": [
+    {
+      "id": "sable",
+      "name": "Sable Quorn",
+      "role": "Grave-Witch",
+      "pronoun": "she",
+      "blurb": "Buried with her hands tied, which somebody thought was necessary. She has never found out who was right about that.",
+      "traits": { "agility": 0, "strength": -1, "finesse": 1, "instinct": 2, "presence": 1, "knowledge": 1 },
+      "experiences": [
+        { "name": "Fragmented Visions", "bonus": 2 },
+        { "name": "I have been lied to before", "bonus": 2 }
+      ],
+      "maxStress": 6,
+      "maxHp": 6
+    },
+    {
+      "id": "brannoc",
+      "name": "Brannoc Vale",
+      "role": "Oathbroken",
+      "pronoun": "he",
+      "blurb": "Buried in armour he had not earned, under a name that was not quite his, with full honours.",
+      "traits": { "agility": 1, "strength": 2, "finesse": 0, "instinct": 1, "presence": 1, "knowledge": -1 },
+      "experiences": [
+        { "name": "Soldier's Discipline", "bonus": 2 },
+        { "name": "Unseen Past", "bonus": 2 }
+      ],
+      "maxStress": 6,
+      "maxHp": 7
+    },
+    {
+      "id": "pell",
+      "name": "Pell Ashgrove",
+      "role": "Cutpurse of the Lower Ward",
+      "pronoun": "they",
+      "blurb": "Buried in a shared plot with four strangers, three of whom were also called Pell. The paperwork was never good down there.",
+      "traits": { "agility": 2, "strength": -1, "finesse": 2, "instinct": 1, "presence": 0, "knowledge": 0 },
+      "experiences": [
+        { "name": "Nobody Watches the Help", "bonus": 2 },
+        { "name": "Fragmented Visions", "bonus": 2 }
+      ],
+      "maxStress": 7,
+      "maxHp": 5
+    },
+    {
+      "id": "onwen",
+      "name": "Onwen Mar",
+      "role": "Chandler, Retired",
+      "pronoun": "she",
+      "blurb": "Buried old, in her own bed first and the ground after, by people who loved her. The only one of the six for whom that is true.",
+      "traits": { "agility": -1, "strength": 0, "finesse": 1, "instinct": 1, "presence": 2, "knowledge": 2 },
+      "experiences": [
+        { "name": "A Long Life, Mostly Kind", "bonus": 2 },
+        { "name": "I know what a candle costs", "bonus": 2 }
+      ],
+      "maxStress": 5,
+      "maxHp": 6
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "_comment": "Hidden-ability roster. Until a companion is revealed, the player sees ONLY `name` and `epithet` — never traits, never abilities. `reveal` is the text shown after the fight that earns it. Reveal with the effect { \"revealCompanion\": \"id\" }.",
+
+  "companions": {
+
+    "sorrel": {
+      "name": "Sorrel",
+      "epithet": "the one who would not say why she volunteered",
+      "title": "Hedge-Surgeon of the Third Host",
+      "impression": "Forty-odd, grey at the temples, a satchel she will not let anyone else carry. She asked to come before Uthred finished the sentence.",
+      "abilities": [
+        { "name": "Field Mercy", "text": "Once a battle, she brings someone back from zero. She has done it before and she is fast about it, which is its own kind of terrible to watch." },
+        { "name": "She Knows the Rot", "text": "She recognised the Grey Hours by smell. She has seen it. Somewhere, before Harrowgate, she has seen it and buried people after." }
+      ],
+      "reveal": "She works on the wounded with her sleeves pinned back and her hands steady, and she is humming. Not nervously. The way a person hums at a task they have done a thousand times.\n\nShe has a Third Host surgeon's ink on the inside of her wrist. The Third Host was broken at Aurelene nine years ago and nobody walked out of it.\n\nShe catches you looking. She does not stop humming.",
+      "then": "She volunteered before Uthred finished asking because she already knew what was in that vial."
+    },
+
+    "cadoc": {
+      "name": "Cadoc",
+      "epithet": "the big one who has not spoken since the gate",
+      "title": "Quarryman",
+      "impression": "Enormous across the shoulders, and holds himself like a man expecting to be told to leave. Carries a quarryman's maul and no blade at all.",
+      "abilities": [
+        { "name": "Nothing Gets Past", "text": "He plants himself in a gap and the gap closes. Three of them came at him and three of them stopped." },
+        { "name": "He Will Not Strike First", "text": "Not reluctance. A rule. He waits to be swung at, every time, and it costs him blood every time, and he will not be talked out of it." }
+      ],
+      "reveal": "He does not move until something comes at him, and then he moves once.\n\nAfterwards he sits down heavily and starts cleaning the maul, and you see that he is bleeding from the arm, the side and above the eye, and every single one of those wounds is on the front of him and none of them needed to happen.\n\n“You could have hit them first,” somebody says.\n\nHe thinks about it for a long time. “No,” he says.",
+      "then": "Whatever he did before the quarry, he decided afterwards never to be the one who starts it."
+    },
+
+    "wren_oath": {
+      "name": "Gilly",
+      "epithet": "far too young, and nobody stopped her",
+      "title": "Fletcher's Girl",
+      "impression": "Nineteen at the outside. Turned up at the muster with her own bow and a face daring anyone to send her home.",
+      "abilities": [
+        { "name": "She Does Not Miss", "text": "Not an exaggeration and not luck. Eleven arrows, eleven. She counts them out loud as she looses, which is unbearable." },
+        { "name": "Too Young For It", "text": "She is fine during. She is not fine after. Somebody has to sit with her for an hour and it is going to be you." }
+      ],
+      "reveal": "Eleven arrows. She counts them out loud as she looses, *one, two, three*, in a flat bored voice like a girl counting stock, and when it is over there are eleven of them down and she is still standing with the bow half-drawn and nothing left to put in it.\n\nThen she sits down in the mud and shakes for an hour.\n\nYou sit with her, because nobody else will, and she does not want to be touched and does not want you to leave.",
+      "then": "She is the best shot in the column and she should not be here, and both of those are true at once, and neither cancels the other."
+    },
+
+    "ferrant": {
+      "name": "Ser Ferrant",
+      "epithet": "the only one of them wearing real armour",
+      "title": "Hearth-Knight of the Vane Estates",
+      "impression": "Polished, courteous, well-equipped, and the first to step forward. Addresses everyone as though there is a protocol for this.",
+      "abilities": [
+        { "name": "Trained For This", "text": "Genuinely good. Disciplined, economical, exactly as competent as the armour suggests." },
+        { "name": "A Vane Man", "text": "The crest under the surcoat is a house crest, and you have slept under that crest, and it is your husband's. He has been counting your column since Harrowgate." }
+      ],
+      "reveal": "He fights beautifully. That is the word for it, and it is not a compliment — there is nothing wasted and nothing felt, a man doing a trade he is very good at.\n\nAfterwards he cleans his blade and the surcoat rides up, and underneath it, stitched where a man puts the thing he actually serves, there is a crest.\n\nTwo keys crossed over a closed door.\n\nYou have slept under that crest. You have eaten under it for six years.",
+      "then": "He did not follow you from Harrowgate. He was waiting at Harrowgate."
+    },
+
+    "noose": {
+      "name": "The man called Noose",
+      "epithet": "Uthred let him out of the cell to come",
+      "title": "Formerly of the Aurelene Watch",
+      "impression": "Wiry, sunken, cheerful in a way that does not reach anything. Uthred unlocked a door for this one and would not say what he was in for.",
+      "abilities": [
+        { "name": "He Has Been in the Capital", "text": "He knows Aurelene's dead quarter — the ways in, which streets the undead do not use, where the wall is thin. Nobody else alive does." },
+        { "name": "What He Was In For", "text": "He killed four men in the Watch barracks the night Aurelene fell. He says they were already turned. He is not lying. He is also not telling the whole of it." }
+      ],
+      "reveal": "He fights like a man settling something, and when it is done he is laughing — not cruelly, just the high strange laugh of someone whose body has run out of other options.\n\nLater, by the fire, unprompted, he tells you what he was in for. Four men, in the Watch barracks, the night the capital fell. He tells it plainly and without excuse.\n\nHe says they were already turned when he did it.\n\nYou believe him. You also notice that he stops the story one sentence before it is finished, and goes to sleep, and that the unfinished sentence is the whole of him.",
+      "then": "He is the only person in this column who has been inside Aurelene since it fell, and Uthred knew that when he unlocked the door."
+    },
+
+    "bell": {
+      "name": "Bell",
+      "epithet": "says nothing, watches you specifically",
+      "title": "Nobody's",
+      "impression": "Androgynous, ageless, grey-clothed. Attached themself to the column outside Harrowgate and nobody can remember agreeing to it.",
+      "abilities": [
+        { "name": "Not Entirely Here", "text": "Blades reach them and then do not. Twice you watch it happen and twice your eye slides off the moment." },
+        { "name": "They Came For You", "text": "Not for the war, not for the vial, not for Uthred. They attached themself to this column the day you arrived in it, and they have been waiting to see what you are." }
+      ],
+      "reveal": "A sword goes through where they are standing and nothing happens. You see it. You see it twice, and both times your eye slides off the middle of the moment the way a hand slides off wet glass.\n\nAfterwards they come and sit in front of you, close, uninvited, and look at you with the frank unembarrassed attention of a cat.\n\n“There,” they say. It is the first word they have spoken. “That's what you are.”\n\nThey will not explain. They look extremely satisfied.",
+      "then": "They were never following the column. They were following you, and they have just had something confirmed."
+    }
+
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "core-death",
+  "title": "At Zero",
+  "_comment": "Reached automatically whenever HP fills, from any session. The engine stores where the character was in the flag __deathReturn, and the two survival outcomes send them back there with \"@__deathReturn\".",
+  "scenes": {
+    "death_move": {
+      "title": "At Zero",
+      "text": [
+        "Everything slows down, which is not a metaphor and not a kindness.",
+        "You have been here before. That is the part nobody else in this story gets to say. You have been all the way down and all the way out and all the way into the ground, and somebody dug you up and called it a mistake.",
+        "> So you know exactly what is on the other side of this, and it is a shelf, and a small labelled box, and a number in a ledger with a line drawn through it.",
+        "You get to decide what this is."
+      ],
+      "aside": "A Daggerheart Death Move. Choose one.",
+      "choices": [
+        {
+          "text": "**Blaze of Glory.** Go out doing something they will have to write down.",
+          "note": "You die. You take the moment with you.",
+          "goto": "death_blaze",
+          "effects": {
+            "flags": {
+              "deathMove": "blaze"
+            }
+          }
+        },
+        {
+          "text": "**Avoid Death.** Stay. Let it cost you something permanent.",
+          "note": "You survive, scarred, and you come back lesser.",
+          "goto": "death_avoid",
+          "effects": {
+            "flags": {
+              "deathMove": "avoid"
+            }
+          }
+        },
+        {
+          "text": "**Risk It All.** Duality dice. Everything on one roll.",
+          "note": "Hope saves you entirely. Fear does not.",
+          "roll": {
+            "trait": "instinct",
+            "difficulty": 1
+          },
+          "outcomes": {
+            "critical": {
+              "text": "Both dice come up the same number and something in the world *agrees with you*. You get up. All of it — the damage, the Stress, the cold in your shoulder, the taste of soil — gone, and you are standing, and whatever was about to finish you has to start over.",
+              "goto": "@__deathReturn",
+              "effects": {
+                "flags": {
+                  "deathMove": "risked",
+                  "critSurvival": true
+                },
+                "hp": -99,
+                "clearStress": true,
+                "hope": 3,
+                "journal": "I risked it all at zero and came up with matching dice."
+              }
+            },
+            "successHope": {
+              "text": "You get up. You should not be able to and you do, and you will spend a long time not thinking about why.",
+              "goto": "@__deathReturn",
+              "effects": {
+                "flags": {
+                  "deathMove": "risked"
+                },
+                "hp": -99,
+                "clearStress": true,
+                "hope": 1,
+                "journal": "I risked it all at zero and got up."
+              }
+            },
+            "successFear": {
+              "text": "The Fear die is higher. That is the entire ruling and there is no appeal written into it.",
+              "goto": "death_end",
+              "effects": {
+                "flags": {
+                  "deathMove": "risked_and_lost"
+                }
+              }
+            },
+            "fail": {
+              "text": "No.",
+              "goto": "death_end",
+              "effects": {
+                "flags": {
+                  "deathMove": "risked_and_lost"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "entry": true
+    },
+    "death_avoid": {
+      "title": "The Cost of Staying",
+      "text": [
+        "You stay.",
+        "It is not brave and it is not free. Something gets taken in exchange and you do not get to choose what, only to notice afterward which shelf it came off.",
+        "You come back up out of it slower than you went down, and the world is a slightly narrower place than it was this morning."
+      ],
+      "onEnter": {
+        "hp": -99,
+        "stress": 2,
+        "fear": 3,
+        "flags": {
+          "avoidedDeath": true
+        },
+        "journal": "I was at zero and I chose to stay. Something was taken for it."
+      },
+      "choices": [
+        {
+          "text": "What it took: the hand. It works, mostly. Not for fine things.",
+          "goto": "@__deathReturn",
+          "effects": {
+            "addExperience": {
+              "name": "It works, mostly",
+              "bonus": 2
+            },
+            "flags": {
+              "scar": "the hand"
+            }
+          }
+        },
+        {
+          "text": "What it took: sleep. You will not have a full night again.",
+          "goto": "@__deathReturn",
+          "effects": {
+            "addExperience": {
+              "name": "I am awake for all of it",
+              "bonus": 2
+            },
+            "flags": {
+              "scar": "sleep"
+            }
+          }
+        },
+        {
+          "text": "What it took: **{firstWord}**. You can still say it. You no longer know who it was.",
+          "requires": {
+            "flags": {
+              "firstWordKept": true
+            }
+          },
+          "showLocked": true,
+          "lockedText": "You never said the name out loud. There is nothing there to take.",
+          "goto": "@__deathReturn",
+          "effects": {
+            "addExperience": {
+              "name": "A name with nobody behind it",
+              "bonus": 2
+            },
+            "flags": {
+              "scar": "the name",
+              "lostTheName": true
+            },
+            "journal": "I kept my life and it took the name. I can still say it. I don't know who it was."
+          }
+        }
+      ]
+    },
+    "death_blaze": {
+      "title": "Blaze of Glory",
+      "text": [
+        "You stop defending anything.",
+        "There is a specific freedom in it that nobody who has not been in the ground can be told about. You are not going to survive the next thirty seconds, and that means the next thirty seconds are entirely yours — the first thing that has been entirely yours since the candles that cast no shadow.",
+        "So you spend them.",
+        "> Whatever is in front of you finds out what a soul that came back *arguing* was actually for."
+      ],
+      "goto": "death_end",
+      "continueText": "Go on"
+    },
+    "death_end": {
+      "title": "Struck Out",
+      "allowDeath": true,
+      "goto": "ending:unmade",
+      "text": [
+        "And then it is quiet, and it is not even cold.",
+        {
+          "if": {
+            "flags": {
+              "deathMove": "blaze"
+            }
+          },
+          "text": "Five people are going to argue for the rest of their lives about exactly what you did, and none of them will get it right, and all of them will tell it."
+        },
+        {
+          "if": {
+            "flags": {
+              "deathMove": "risked_and_lost"
+            }
+          },
+          "text": "Two dice, and neither of them was on your side, and that is the whole of it. You would do it again. You would not get a different answer."
+        }
+      ],
+      "continueText": "An ending"
+    }
+  }
+}

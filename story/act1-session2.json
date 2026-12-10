@@ -1,0 +1,518 @@
+{
+  "id": "session-02",
+  "title": "The Bells of Mourncross",
+  "scenes": {
+    "s2_threshold": {
+      "title": "The Threshold",
+      "text": [
+        "> Mourncross announces itself as a smell before it does as a shape: wet stone, and cold ash, and under both of those something sweet and wrong, like fruit left in a closed room.",
+        "> Then the shape. A city built where four roads met, walled in pale limestone, spires standing at angles that suggest the ground beneath them stopped agreeing with them some time ago.",
+        "> The gates are open. They have been open a long time. A cart stands in the gateway with its traces empty and its cargo still lashed down under a tarp gone to grey rags, and it has stood there long enough that grass has grown up through the spokes and died again.",
+        "> The bell is still ringing. It is inside."
+      ],
+      "goto": "s2_loop",
+      "continueText": "Go in"
+    },
+    "s2_loop": {
+      "title": "The Hour That Repeats",
+      "text": [
+        "The bell tolls, and the crowd pours back into the street, and none of them make any sound at all.",
+        "> A woman sets down a basket of bread on a stall that has not existed in ninety years, straightens, and looks east.",
+        "> Two boys race past your knees, and one of them goes *through* you, and there is a half-second in which you can taste his breakfast.",
+        "> A man on a rooftop is winding a mechanism, unhurried, checking a pocket-watch, winding it again.",
+        "> Everyone is looking east now. Every single one of them, mid-task, has turned to look east.",
+        "> The bell tolls. And it all begins again from the top, and the bread is back in the basket.",
+        "Nine thousand people died here inside the same forty minutes, and none of them have finished doing it."
+      ],
+      "choices": [
+        {
+          "text": "Work out what the pattern is for.",
+          "roll": {
+            "trait": "knowledge",
+            "difficulty": 13,
+            "experience": "Fragmented Visions"
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "The replay is silent because something *ate the sound*. Not metaphorically. The absence has edges. And the thing that ate it came from the east, on the day, and the city is not showing you a tragedy — it is showing you a warning, over and over, to nobody.",
+              "goto": "s2_statues",
+              "effects": {
+                "flags": {
+                  "understandsLoop": true
+                },
+                "hope": 1
+              }
+            },
+            "successFear": {
+              "text": "The replay is a warning, not a memory. And while you are working that out you find yourself walking in a ghost's path, matching its stride, its posture, its errand — and you have to be pulled out of it by somebody's hand on your collar.",
+              "goto": "s2_statues",
+              "effects": {
+                "flags": {
+                  "understandsLoop": true
+                },
+                "stress": 2
+              }
+            },
+            "fail": {
+              "text": "You get nothing except the growing certainty that the loop has noticed that there are six people in it who are out of step.",
+              "goto": "s2_statues",
+              "effects": {
+                "stress": 1,
+                "fear": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Don't study it. Walk through it. Find whoever is ringing that bell.",
+          "goto": "s2_statues",
+          "effects": {
+            "hope": 1
+          }
+        }
+      ]
+    },
+    "s2_statues": {
+      "title": "The Plaza of Nine Wardens",
+      "text": [
+        "A civic square, ringed with statuary. Nine plinths; seven statues.",
+        "> These were heroes, once. You can tell by the plinths, which are taller than they need to be, and by the way the sculptor gave every one of them the same expression — that particular sculpted confidence of people who did not commission the statue themselves.",
+        "> A firbolg in a cleric's stole, hands open at her sides, a crescent worked into the clasp at her throat. Someone has left wildflowers at her feet. They are fresh. Nothing in this city is fresh.",
+        "> A halfling, mid-stride, cloak caught in a wind that stopped blowing a century ago. The plinth's inscription has been chiselled out — not weathered away. *Chiselled.* Deliberately. And then, underneath, scratched in by hand, a different name.",
+        "> Two plinths are empty. The bolts are still in them, sheared off flush. Whatever stood there was taken down and taken *away*."
+      ],
+      "choices": [
+        {
+          "text": "Who were they?",
+          "roll": {
+            "trait": "knowledge",
+            "difficulty": 14
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "They are from before. Before the betrayal, before the Umbra, from an age when the Halcyon Domain still made heroes and put them on plinths and expected more of them. It doesn't anymore. Which means it *used* to be different. Which means it could be.",
+              "goto": "s2_corvane",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "sawTheOldAge": true
+                },
+                "journal": "The world used to make heroes. That means it could again."
+              }
+            },
+            "successFear": {
+              "text": "They are from before the betrayal — and the two empty plinths were not vandalised. The bolts are cut, not broken. Somebody came here with a cart and tools and a reason, and took two heroes away, and nobody stopped them because there was nobody left to stop them.",
+              "goto": "s2_corvane",
+              "effects": {
+                "hope": 1,
+                "fear": 1,
+                "flags": {
+                  "sawTheOldAge": true,
+                  "knowsStatuesTaken": true
+                }
+              }
+            },
+            "fail": {
+              "text": "Nothing. No recognition at all — and then the far worse thought, arriving uninvited: *these might have been people I could have met.*",
+              "goto": "s2_corvane",
+              "effects": {
+                "stress": 2
+              }
+            }
+          }
+        },
+        {
+          "text": "Take the wildflowers. Somebody put them there this week, and that somebody is alive.",
+          "goto": "s2_corvane",
+          "effects": {
+            "addItem": "fresh_wildflowers",
+            "flags": {
+              "tookFlowers": true
+            },
+            "hope": 1
+          }
+        },
+        {
+          "text": "Leave them be. Walk on toward the bell.",
+          "goto": "s2_corvane"
+        }
+      ]
+    },
+    "s2_corvane": {
+      "title": "Corvane the Bellwright",
+      "text": [
+        "> He is thirty feet up, on the bell tower's gallery, and he is the only figure in this city who is not looking east.",
+        "> He's looking at you.",
+        "> He raises one hand — not a wave. A *halt*. Then he points, very deliberately, down at the tower door, and then at his own throat, and shakes his head.",
+        "> He cannot speak. Whatever ate this city's sound ate his first.",
+        "Inside, the stairs go up forever, and at the top there is a man in a bellwright's apron with his hands wrapped in rags, pulling a rope that is down to its last three strands.",
+        "He has been doing this for ninety years. He does not know he's dead. He knows he isn't finished."
+      ],
+      "choices": [
+        {
+          "text": "Read him instead of questioning him. Whatever he wants, it is written on him.",
+          "roll": {
+            "trait": "instinct",
+            "difficulty": 13,
+            "experience": "A Long Life, Mostly Kind"
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "He is not warning anyone to run. He never was. The bell has only ever said one thing, for ninety years, in a city with nobody left to hear it: *I am still here. Somebody is still here. Count me.* And the thing that came out of the east on the day it happened never left. It has been walking Mourncross in the shape of a man ever since.",
+              "goto": "s2_rope",
+              "effects": {
+                "flags": {
+                  "readCorvane": true,
+                  "knowsTollingMan": true
+                },
+                "hope": 2
+              }
+            },
+            "successFear": {
+              "text": "He is not warning anyone. He is *counting himself*. And as you understand it, he understands that you understand, and the relief on his face is so total that his hands slacken on the rope, and one of the three strands goes.",
+              "goto": "s2_rope",
+              "effects": {
+                "flags": {
+                  "readCorvane": true,
+                  "knowsTollingMan": true
+                },
+                "fear": 2
+              }
+            },
+            "fail": {
+              "text": "He gestures. You guess. He gestures again, more urgently, and you guess wrong again, and he gives up on you and goes back to the rope with the particular dignity of a man who has been failed by people before.",
+              "goto": "s2_rope",
+              "effects": {
+                "stress": 2
+              }
+            }
+          }
+        },
+        {
+          "text": "Give him the wildflowers.",
+          "requires": {
+            "hasItem": "fresh_wildflowers"
+          },
+          "goto": "s2_flowers",
+          "effects": {
+            "removeItem": "fresh_wildflowers"
+          }
+        }
+      ]
+    },
+    "s2_flowers": {
+      "title": "Fresh Things",
+      "text": [
+        "You hold out the wildflowers.",
+        "He looks at them for a long moment. Then he takes one hand off the rope — which must cost him something enormous, you can see what it costs him — and he takes them, and he holds them against his apron, and he does not cry because whatever he is now cannot.",
+        "He has been the only thing in this city that was still happening. Somebody left flowers for a statue. Somebody, somewhere, is still putting fresh things in front of the dead.",
+        "He points at the rope. Then at you. Then he holds up one finger.",
+        "*Just for a while.*"
+      ],
+      "onEnter": {
+        "hope": 2,
+        "flags": {
+          "corvaneTrustsYou": true,
+          "knowsTollingMan": true
+        }
+      },
+      "goto": "s2_rope",
+      "continueText": "He is asking you for something"
+    },
+    "s2_rope": {
+      "title": "The Rope",
+      "text": [
+        "He holds it out.",
+        "That is all he wants. That is all he has ever wanted. Somebody else to hold the rope — not forever, just long enough for him to put his hands down and walk east and finally *see* the thing he spent ninety years warning a dead city about.",
+        "The rope has three strands left. Two, if you counted wrong.",
+        "If nobody takes it, it snaps, and the loop stops, and whatever the loop has been containing for ninety years stops being contained."
+      ],
+      "aside": "This is the choice the rest of the campaign will remember.",
+      "choices": [
+        {
+          "text": "Take the rope.",
+          "note": "Your friends go on without you. You stay here and ring.",
+          "goto": "s2_took_rope",
+          "effects": {
+            "flags": {
+              "tookRope": true
+            },
+            "clearStress": true,
+            "hope": 3,
+            "journal": "I took Corvane's rope. I stayed in the tower and rang while the others went east."
+          }
+        },
+        {
+          "text": "Refuse. You have been used by one dead institution already today.",
+          "goto": "s2_refused_rope",
+          "effects": {
+            "flags": {
+              "tookRope": false,
+              "refusedRope": true
+            },
+            "fear": 2
+          }
+        },
+        {
+          "text": "Cut it yourself. End the loop now, on your terms, while you are standing next to the only exit.",
+          "goto": "s2_cut_rope",
+          "effects": {
+            "flags": {
+              "cutRope": true,
+              "refusedRope": true
+            },
+            "fear": 3,
+            "stress": 1,
+            "journal": "I cut the bell-rope myself. I decided the city had rung long enough."
+          }
+        }
+      ]
+    },
+    "s2_took_rope": {
+      "title": "Somebody Is Still Here",
+      "text": [
+        "The rags are still warm from his hands.",
+        "He goes down the stairs without looking back, which is the kindest thing he could have done, and out across the plaza, and east, into the quarter that burned, and he does not come out of it.",
+        "You ring.",
+        "> You've been holding the rope so long your hands have stopped being hands and become a decision.",
+        "> But you've been *listening*. And what you understand, that nobody else in this city could, is that the bell isn't a warning. It never was. Corvane wasn't telling anybody to run.",
+        "> He was telling them: *I am still here. Somebody is still here. Count me.*",
+        "Below, in the streets, your five go east after him with their weapons out, and you watch them get small.",
+        "For the first time since you came out of the ground, somebody needed you for something."
+      ],
+      "onEnter": {
+        "flags": {
+          "knowsTollingMan": true,
+          "witness": true
+        },
+        "hope": 2
+      },
+      "goto": "s2_tolling_man",
+      "continueText": "And then, below, something notices the bell has changed hands"
+    },
+    "s2_refused_rope": {
+      "title": "The Last Strand",
+      "text": [
+        "You do not take it.",
+        "He looks at you. He does not plead — he has no voice to plead with, and in ninety years he has clearly done all the pleading there is. He simply turns back to the rope and goes on ringing, because that is what he does, and because you are the forty-first thing that has failed to be the answer.",
+        "You get eight steps down the stairs before you hear it.",
+        "The rope does not snap so much as *finish*. There is a tolling that does not stop when it should, a long smeared note going down and down, and then the whole city goes quiet in a way it has not been quiet in ninety years.",
+        "The crowds in the street stop mid-errand. All nine thousand of them. And then, one by one, from the east, they begin to turn around and look at *you*."
+      ],
+      "onEnter": {
+        "fear": 2,
+        "stress": 2,
+        "flags": {
+          "loopBroken": true
+        }
+      },
+      "goto": "s2_tolling_man",
+      "continueText": "And one of them is not a ghost"
+    },
+    "s2_cut_rope": {
+      "title": "Enough",
+      "text": [
+        "You take out whatever you have that is sharp and you cut it above his hands.",
+        "He does not fight you. That is what you will keep. He watches you do it with an expression you will be trying to name for the rest of your life, and the rope goes slack, and ninety years of someone else's duty puddles on the gallery floor.",
+        "The bell's last note goes out over the city and does not come back.",
+        "The crowds stop. All nine thousand, mid-errand, mid-stride, mid-scream. And then, together, they turn around and look east — and for the first time, so does Corvane.",
+        "He steps off the gallery. He does not fall; he simply stops being a man standing there, and the apron folds up onto the boards, and the rags are still warm.",
+        "The loop is over. Everything the loop was holding is now simply here, with you."
+      ],
+      "onEnter": {
+        "fear": 2,
+        "flags": {
+          "loopBroken": true,
+          "corvaneReleased": true
+        }
+      },
+      "goto": "s2_tolling_man",
+      "continueText": "Something comes up the stairs"
+    },
+    "s2_tolling_man": {
+      "title": "The Tolling Man",
+      "text": [
+        "> It comes out of the crowd in a shape that has been studying people and hasn't got it right — too tall, and too still between movements, and every time it takes a step there is a faint sound of a bell struck once, very far away.",
+        "> It is wearing a real coat. Somebody's. The buttons are done up wrong.",
+        "It has worn this city's last hour like a coat for ninety years, and the hour has stopped, and it has noticed you.",
+        {
+          "if": {
+            "flags": {
+              "tookRope": true
+            }
+          },
+          "text": "You are thirty feet up a tower with a rope in your hands and no way to defend yourself that does not involve letting go."
+        },
+        {
+          "if": {
+            "flags": {
+              "knowsTollingMan": true
+            }
+          },
+          "text": "You know what it is. You know it came out of the east on the day and never left. That is worth more right now than a weapon."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Run. West gate. Do not fight the thing that ate a city.",
+          "roll": {
+            "trait": "agility",
+            "difficulty": 13,
+            "experience": "Nobody Watches the Help"
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "You go through the replay like a thrown stone through a window — straight across the market, through the bread-woman, through the boys, out under the west arch with the grass-grown cart, and the bell-sound behind you gets further away and then stops bothering.",
+              "goto": "s2_exit",
+              "effects": {
+                "hope": 1
+              }
+            },
+            "successFear": {
+              "text": "You get out. It lets you. At the arch you look back and it is standing in the middle of the plaza with its head tilted, memorising the way you run, and you understand that it is not finished with this and never will be.",
+              "goto": "s2_exit",
+              "effects": {
+                "fear": 2,
+                "flags": {
+                  "tollingManLearnedYou": true
+                }
+              }
+            },
+            "fail": {
+              "text": "It gets a hand on you. Long, grey, and far too patient. You come away — somebody drags you away — but there is a cold in your shoulder now that is going to take a very long time to leave.",
+              "goto": "s2_exit",
+              "effects": {
+                "hp": 2,
+                "stress": 1,
+                "fear": 1,
+                "flags": {
+                  "tollingManTouchedYou": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "text": "Stand. Make it come to you. It has had ninety years of nobody saying no.",
+          "roll": {
+            "trait": "presence",
+            "difficulty": 15
+          },
+          "outcomes": {
+            "critical": {
+              "text": "You say no. Out loud, in a silent city, in a voice that is the only sound besides the bell. And the thing in the wrong coat *stops* — because nine thousand people never once did that, and it does not have a shape ready for it. It is still standing there working it out when you walk out of the west gate.",
+              "goto": "s2_exit",
+              "effects": {
+                "hope": 3,
+                "flags": {
+                  "defiedTollingMan": true
+                },
+                "journal": "I told the thing that ate Mourncross no, and it did not have an answer ready."
+              }
+            },
+            "successHope": {
+              "text": "You hold your ground and it balks — actually balks, a half-step back, the gesture of something that has only ever hunted people who were already running.",
+              "goto": "s2_exit",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "defiedTollingMan": true
+                }
+              }
+            },
+            "successFear": {
+              "text": "You hold. It stops. And then it opens its mouth and the bell-sound comes out of it in your own voice, saying your own name, and you hold anyway — but something has been taken off you and put in its pocket.",
+              "goto": "s2_exit",
+              "effects": {
+                "hope": 1,
+                "stress": 3,
+                "fear": 2,
+                "flags": {
+                  "tollingManLearnedYou": true
+                }
+              }
+            },
+            "fail": {
+              "text": "It takes you apart with an absence of effort that is the single most frightening thing that has happened to you since the grave. You are carried out of Mourncross by people whose names you do not know yet.",
+              "goto": "s2_exit",
+              "effects": {
+                "hp": 3,
+                "stress": 3,
+                "fear": 2
+              }
+            }
+          }
+        },
+        {
+          "text": "Keep ringing. Whatever it does to you, the bell does not stop on your watch.",
+          "requires": {
+            "flags": {
+              "tookRope": true
+            }
+          },
+          "goto": "s2_kept_ringing",
+          "effects": {
+            "flags": {
+              "keptRinging": true,
+              "witness": true
+            },
+            "hp": 2,
+            "hope": 3,
+            "journal": "It came up the tower and I did not stop ringing."
+          }
+        }
+      ]
+    },
+    "s2_kept_ringing": {
+      "title": "On Your Watch",
+      "text": [
+        "It comes up the stairs without hurrying. There is a lot of stair and it has all the time there is.",
+        "You ring.",
+        "It reaches the gallery and stands in the doorway and tilts its head, and the bell-sound in its chest and the bell-sound above you are briefly the same note, and something about that confuses it.",
+        "You ring.",
+        "It gets a hand on your shoulder and the cold goes through to the bone and you *ring*, and the tolling goes out over nine thousand people and lands on five of them who are running east across a plaza with their weapons out, and they turn around.",
+        "It is still there when they get up the stairs. It does not stay.",
+        "> What you will remember is not the cold, or the coat, or the sound. It is that you were counted. Somebody heard the bell and came."
+      ],
+      "onEnter": {
+        "flags": {
+          "sixOfUs": true
+        }
+      },
+      "goto": "s2_exit",
+      "continueText": "Leave Mourncross"
+    },
+    "s2_exit": {
+      "title": "The Western Gate",
+      "text": [
+        "> Beyond the western gate the road runs on into ash-coloured scrub, and the light behind you is thinning again, and you have perhaps an hour before the dark comes down.",
+        "> And out there — a mile off, maybe less — there are *lanterns*.",
+        "> Dozens of them. Strung on poles, swinging, moving slowly across the plain in a long ragged line. Red and gold and a green that no one in the Halcyon Domain has bothered making in ninety years.",
+        "> Faintly, on the wind, there is music. Someone is playing it badly and enjoying themselves enormously.",
+        {
+          "if": {
+            "flags": {
+              "loopBroken": true
+            }
+          },
+          "text": "Behind you, Mourncross is utterly silent. You did that. It is not clear yet whether it was a mercy."
+        },
+        {
+          "if": {
+            "flags": {
+              "tookRope": true
+            }
+          },
+          "text": "Behind you, Mourncross is still ringing. Somebody else has the rope now — one of the ghosts came up the stairs and took it out of your hands without being asked, and it was the bread-woman, and she had your face."
+        }
+      ],
+      "aside": "End of Session Two.",
+      "goto": "s3_road",
+      "continueText": "Session Three — The City Remembers You"
+    }
+  },
+  "art": {
+    "src": "art/scenes/mourncross.webp",
+    "credit": "Placeholder art"
+  }
+}

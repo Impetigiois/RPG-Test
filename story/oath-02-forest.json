@@ -1,0 +1,376 @@
+{
+  "id": "oath-02",
+  "title": "The Long Green Dark",
+
+  "scenes": {
+
+    "v2_flight": {
+      "title": "Eleven Miles",
+      "text": [
+        "You run badly for the first mile, which is the mile that nearly kills you.",
+        "Running in the dark through old woodland is not running. It is a series of collisions you survive. Branches arrive at face height out of nothing. The ground is never where your foot expects it. Twice you go down full length and the second time you lie there for three breaths with your mouth in the leaf mould seriously considering staying.",
+        "Then the dogs change pitch behind you and you get up.",
+        "> By the second mile you have learned. You stop running and start *moving* — hands out, feet low, taking the dark as a thing to be negotiated rather than beaten. It is slower. It is also the difference between arriving somewhere and being found at the bottom of a ditch with a broken leg.",
+        "> By the third mile you are thinking again, which is worse.",
+        "Because here is what you are thinking: there is no one to run to.",
+        "Your father is dead. Your brother took Vane money. The magistrate at Fenn drinks with Aldric twice a season. Every road out of this county goes to a town where your husband's name is a letter of credit, and you are a woman in a torn wedding dress with no story anyone will believe, and the one thing you can prove is that you climbed out of a window.",
+        { "if": { "flags": { "houseHeard": true } }, "text": "Two hundred people heard something. By morning two hundred people will have been told what they heard." },
+        "The dogs are closer."
+      ],
+      "aside": "The forest is a dwell hub. Every branch you take here teaches you something you will need later tonight.",
+      "choices": [
+        {
+          "text": "Listen. Work out how many are actually behind you.",
+          "goto": "v2_listen",
+          "once": true
+        },
+        {
+          "text": "Deal with the dress. It is pale and it is a flag.",
+          "goto": "v2_dress",
+          "once": true
+        },
+        {
+          "text": "Think about the dogs specifically. Dogs are a problem with a solution.",
+          "goto": "v2_dogs",
+          "once": true
+        },
+        {
+          "text": "Stop. Hands on your knees. Thirty seconds of being a person.",
+          "goto": "v2_breathe",
+          "once": true
+        },
+        {
+          "text": "Keep moving. The ground is rising toward something.",
+          "requires": { "visitedAnyOf": { "scenes": ["v2_listen", "v2_dress", "v2_dogs", "v2_breathe"], "min": 2 } },
+          "showLocked": true,
+          "lockedText": "Not yet. You are not thinking clearly enough to choose a direction.",
+          "goto": "v2_hollow"
+        }
+      ]
+    },
+
+    "v2_listen": {
+      "title": "Counting Them",
+      "text": [
+        "You put your back against an oak and make yourself be still, which costs more than the running did.",
+        "Two dogs. You were right about that — lymers, deep-voiced, tracking rather than coursing, which means they are following your scent and not your sound, which means stopping does not help you.",
+        "Men: five, possibly six. Spread wide. Calling to each other at intervals in flat working voices, no urgency in it, the way men call across a field at harvest.",
+        "And one of the voices is the older one from the bedroom. You would know it anywhere now. He is somewhere off to your left and slightly ahead of you, which should not be possible, which means he has not been following your trail at all — he has been working out where you must come out and going there.",
+        "> That is the one to worry about. The dogs are a machine. He is a man who has thought about this.",
+        "Five men, two dogs, eleven miles, and one of them is smarter than you are tired."
+      ],
+      "onEnter": { "flags": { "countedPursuers": true }, "hope": 2 },
+      "goto": "v2_flight",
+      "continueText": "Move"
+    },
+
+    "v2_dress": {
+      "title": "The Dress",
+      "text": [
+        "Pale grey silk, cut for a hall, and in this darkness you are a moving smudge of light that any one of them could see at sixty yards.",
+        "You take the fruit knife to it — or your teeth and both hands, if you left the knife in the house — and you cut it down to something you can move in: skirt off at the knee, the long sleeves gone, the whole of it dragged through the nearest patch of wet leaf-mould and mud until it is the colour of the ground.",
+        "It is freezing. It is also the first decision you have made tonight that was entirely competent, and standing there in the dark covered in mud you feel something you have not felt in six years, which is *useful*.",
+        { "if": { "hasItem": "riding_cloak" }, "text": "The riding cloak over the top of it makes you a shape rather than a woman." },
+        { "if": { "lacksItem": "riding_cloak" }, "text": "You have no cloak. He took it off your back going out of the window. You will be cold all night and you will not die of it." }
+      ],
+      "onEnter": { "flags": { "cutTheDress": true }, "hope": 2, "stress": -1 },
+      "goto": "v2_flight",
+      "continueText": "Move"
+    },
+
+    "v2_dogs": {
+      "title": "A Problem With a Solution",
+      "text": [
+        "You were a merchant's daughter in a county that hunted, and you spent more of your childhood around kennels than any Vane would consider seemly, and the thing you know about lymers is this: they are following a scent trail on the ground, and a scent trail on the ground can be interrupted.",
+        "Water interrupts it. Not perfectly, not forever, but enough to cost a handler twenty minutes.",
+        "You can hear water. You have been hearing it for a while without listening to it — off to the right, down the slope, the small constant noise of a beck running over stones.",
+        "> Twenty minutes is not escape. Twenty minutes is twenty minutes.",
+        "There is also the other thing you know about dogs, which you are not going to think about yet, which is that a dog that is frightened enough stops working entirely."
+      ],
+      "onEnter": { "flags": { "knowsAboutDogs": true, "heardWater": true }, "hope": 2 },
+      "goto": "v2_flight",
+      "continueText": "Move"
+    },
+
+    "v2_breathe": {
+      "title": "Thirty Seconds",
+      "text": [
+        "You stop and put your hands on your knees and let yourself be a person for half a minute.",
+        "Your palms are open from the slates and full of grit. Your right side, where the roof hit you, has gone from pain to a deep warm wrongness that you are choosing not to investigate. Your mouth tastes of iron.",
+        "And underneath all of that there is a feeling you were not expecting and do not know what to do with.",
+        "> You are not grieving.",
+        "> Your husband of six years tried to have you killed tonight and you are *not grieving*, and in thirty seconds of honesty in a dark wood you understand that this is because you have been grieving him steadily for about four years and tonight simply finished it.",
+        "What you feel is lighter than grief and much worse: it is *relief*, and it has arrived early, and there is going to be a bill.",
+        "Thirty seconds. Stand up."
+      ],
+      "onEnter": { "flags": { "didTheMath": true }, "hope": 3, "stress": -2 },
+      "goto": "v2_flight",
+      "continueText": "Stand up"
+    },
+
+    "v2_hollow": {
+      "title": "The Hollow",
+      "redirect": [],
+      "text": [
+        "The ground has been rising for a while and now it stops and drops away, and you come over the lip of it into a hollow in the woods about forty yards across.",
+        "It is old. You know that before you know anything else about it, the way you know a church is a church.",
+        "> There are stones. Not a circle — nothing so tidy — a scatter of grey uprights, most of them leaning, a few fallen and grown over, arranged around a low mound at the centre with its turf broken open on one side where badgers or time have been at it.",
+        "> A barrow. Somebody put somebody here, a very long time ago, and nobody has been back.",
+        "> It is quieter in here than it should be. The wood behind you has wind in it. This hollow does not.",
+        { "if": { "flags": { "gift": "voice" } }, "text": "And the open-window feeling you had all evening at Greywater — the draught, the attention — is here too, enormously, like walking into a room where forty people have just stopped talking." },
+        { "if": { "flags": { "gift": "sight" } }, "text": "And you have the strong, specific, physically unpleasant sense of a moment that has not happened yet standing just behind your left shoulder, waiting." },
+        { "if": { "flags": { "gift": "unmaking" } }, "text": "And every hair on your arms is up, and the stones nearest you have a hairline crack running through them that you are fairly sure was not there when you came over the lip." },
+        { "if": { "flags": { "gift": "breath" } }, "text": "And you are so tired, and the hollow is so quiet, and some part of you says very reasonably that you could lie down on that mound and give it all back and be finished." },
+        "Behind you, up the slope, a dog gives tongue and another answers it.",
+        "You have maybe two minutes."
+      ],
+      "onEnter": { "flags": { "foundTheBarrow": true }, "fear": 2 },
+      "choices": [
+        {
+          "text": "Go down to the beck and break the scent. Leave this place alone.",
+          "requires": { "flags": { "heardWater": true } },
+          "showLocked": true,
+          "lockedText": "You never worked out where the water was.",
+          "goto": "v2_water",
+          "once": true
+        },
+        {
+          "text": "Hide. Get in among the fallen stones and let them go past.",
+          "goto": "v2_hide",
+          "once": true
+        },
+        {
+          "text": "Go to the mound. Whatever is in this hollow, go and stand on top of it.",
+          "goto": "v2_mound",
+          "once": true
+        },
+        {
+          "text": "Keep running. Straight through and out the other side.",
+          "goto": "v2_run_through",
+          "once": true
+        }
+      ]
+    },
+
+    "v2_water": {
+      "title": "The Beck",
+      "text": [
+        "The beck is six inches deep and four feet wide and so cold that the first step empties your lungs.",
+        "You go down it rather than across it — a hundred yards, two hundred, feet going numb and then stupid, slipping on rounded stones, hands out against the banks. It takes a long time and it is the most miserable thing you have ever done.",
+        "At the two-hundred-yard mark you climb out on the same side you went in, walk thirty yards up the bank, and then go back in and carry on downstream, because you once heard a huntsman say that the trick is not the water, it is making them check both banks twice.",
+        "Behind and above you, the dogs arrive at the place where your trail stops. There is a long confused silence, and then a man's voice saying something short, and then both dogs start casting in circles.",
+        "> Twenty minutes. Maybe thirty.",
+        "You come out of that water with no feeling below the knee and buy yourself half an hour, and it is the best trade of your life."
+      ],
+      "onEnter": {
+        "flags": { "brokeTheScent": true }, "hope": 3, "stress": 1, "hp": 1,
+        "journal": "I went down the beck two hundred yards in the dark and bought half an hour."
+      },
+      "goto": "v2_closing",
+      "continueText": "On"
+    },
+
+    "v2_hide": {
+      "title": "Among the Stones",
+      "text": [
+        "You wedge yourself into the gap between a fallen upright and the earth bank behind it, pull the dark over you, and stop existing.",
+        "They come over the lip four minutes later."
+      ],
+      "choices": [
+        {
+          "text": "Be absolutely still.",
+          "roll": { "trait": "instinct", "difficulty": 14, "experience": "Six years of being underestimated" },
+          "outcomes": {
+            "triumph": {
+              "text": "Three men walk within nine feet of you. One of them stops and stands with his boot almost against your hand, and turns slowly, and looks at the place you are, and does not see you — and the dogs, who should have had you in a heartbeat, will not come down into the hollow at all. They stand on the lip and whine and will not come down, and after a while the men swear at them and go.",
+              "goto": "v2_dogs_wont",
+              "effects": { "hope": 3, "flags": { "dogsRefused": true } }
+            },
+            "successFair": {
+              "text": "They come through and go on. And the dogs — the dogs stop at the lip of the hollow and will not come down, and are shouted at, and still will not come down.",
+              "goto": "v2_dogs_wont",
+              "effects": { "hope": 2, "flags": { "dogsRefused": true } }
+            },
+            "successIll": {
+              "text": "They go past. But the older one does not; he stops on the lip and stands there for a very long time looking down into the hollow with his head tilted, at nothing, at you, and then he says — to nobody, conversationally — *“All right.”* And goes.",
+              "goto": "v2_dogs_wont",
+              "effects": { "hope": 1, "fear": 3, "stress": 2, "flags": { "dogsRefused": true, "heKnows": true } }
+            },
+            "fail": {
+              "text": "A boot finds your ankle in the dark. There is a half-second in which neither of you understands what has happened, and you spend it better than he does.",
+              "goto": "v2_caught",
+              "effects": { "fear": 2, "stress": 2 }
+            }
+          }
+        }
+      ]
+    },
+
+    "v2_dogs_wont": {
+      "title": "They Would Not Come Down",
+      "text": [
+        "You lie in the cold for a long time after the voices have gone.",
+        "And when you finally crawl out of the gap, filthy and shaking, with the hollow entirely to yourself, the thing you cannot put down is this:",
+        "> The dogs would not come down.",
+        "> Two trained lymers with a hot trail, standing at the lip of a hollow, whining, refusing, and being shouted at by men who could not understand it.",
+        "You look around at the leaning stones and the broken mound with the turf open on one side.",
+        "You are in here. The dogs would not come in here.",
+        "> It did not occur to you — it does not occur to you now, not quite, it is a thought standing just outside the door of your mind waiting to be let in — that the dogs were not refusing the hollow."
+      ],
+      "onEnter": { "flags": { "sawTheDogsRefuse": true }, "hope": 2, "fear": 2 },
+      "goto": "v2_closing",
+      "continueText": "On"
+    },
+
+    "v2_mound": {
+      "title": "Stand On Top of It",
+      "text": [
+        "There is no reason to do this. You do it anyway, and it is the second decision tonight that comes from the part of you that spent six years in a drawer.",
+        "The mound is waist-high and twenty feet across and the turf gives underfoot like something breathing. You climb it with your opened palms and stand on the top of it in a torn muddy dress in the middle of the night with five men and two dogs coming over the lip in ninety seconds.",
+        "Nothing happens.",
+        "Then everything does."
+      ],
+      "choices": [
+        {
+          "text": "Whatever is here — ask it for help. Out loud. Like a madwoman.",
+          "roll": { "trait": "presence", "difficulty": 13, "experience": "They are waiting to be told" },
+          "outcomes": {
+            "triumph": {
+              "text": "You do not get the sentence out.\n\nYou get two words into it and the hollow *answers* — not in sound, there is no sound at all, the silence gets deeper and deeper until it is a pressure on the eardrums — and something that has been under this mound since before there was a Greywater Hall rolls over and gives you its whole attention.\n\nIt is not kind. It is not unkind. It is *old*, and it is interested, and the interest of it is nearly enough to stop your heart.\n\nWhen the men come over the lip ninety seconds later, their dogs scatter, and two of the five are sick where they stand, and not one of them comes down into the hollow. They go the long way round. They go the long way round and they do not discuss it.",
+              "goto": "v2_dogs_wont",
+              "effects": {
+                "hope": 4, "fear": 4, "stress": 2,
+                "flags": { "wokeTheBarrow": true, "giftKnown": true, "dogsRefused": true },
+                "addExperience": { "name": "Something old is interested in me", "bonus": 2 },
+                "journal": "I stood on the barrow and asked for help and something enormous under it rolled over and looked at me."
+              }
+            },
+            "successFair": {
+              "text": "Something hears you.\n\nThere is no voice and no shape and nothing you could describe to another person. There is only the sudden absolute certainty of being *attended to*, in a dark wood, by something very large that has been asleep.\n\nThe dogs come over the lip, take one lungful of this hollow, and will not come down.",
+              "goto": "v2_dogs_wont",
+              "effects": {
+                "hope": 3, "fear": 3, "stress": 1,
+                "flags": { "wokeTheBarrow": true, "dogsRefused": true },
+                "journal": "I asked the barrow for help and something attended to me."
+              }
+            },
+            "successIll": {
+              "text": "Something hears you, and helps, and takes an interest in you that does not stop when the men have gone.\n\nThe dogs will not come down. The men go the long way round. And for the rest of the night — and, though you do not know it yet, for a considerable time after — you will have the sense of being accompanied.",
+              "goto": "v2_dogs_wont",
+              "effects": {
+                "hope": 2, "fear": 4, "stress": 2,
+                "flags": { "wokeTheBarrow": true, "dogsRefused": true, "accompanied": true },
+                "journal": "Something in the barrow helped me and has not stopped paying attention."
+              }
+            },
+            "fail": {
+              "text": "You stand on a mound of earth in the dark and say please to nobody, and nobody answers, and you are a thirty-one-year-old woman in a ruined dress talking to a hill.\n\nThe shame of it is quite bad. The dogs are worse.",
+              "goto": "v2_caught",
+              "effects": { "stress": 3, "fear": 2 }
+            }
+          }
+        },
+        {
+          "text": "Don't ask. Get off the mound and hide among the stones like a sensible person.",
+          "goto": "v2_hide"
+        }
+      ]
+    },
+
+    "v2_run_through": {
+      "title": "Straight Through",
+      "text": [
+        "You do not stop. You go down into the hollow and across it and up the far side at a flat scramble, past the leaning stones, past the broken mound, with the cold dead air of the place going by you on both sides.",
+        "Halfway across, for no reason, every hair on your body stands up.",
+        "You do not stop for that either.",
+        "Behind you the dogs come over the lip — and then do not follow. You hear them check. You hear a man shout at them twice. You hear, distinctly, the sound of two trained hounds deciding that whatever is in that hollow is worse than whatever their handler will do to them.",
+        "You are three hundred yards away before you register that you got out of there because something let you, and by then you are not going back to find out what."
+      ],
+      "onEnter": { "flags": { "dogsRefused": true, "ranPast": true }, "hope": 2, "fear": 2, "stress": 1 },
+      "goto": "v2_closing",
+      "continueText": "On"
+    },
+
+    "v2_caught": {
+      "title": "Found",
+      "text": [
+        "A hand in your hair and the ground arriving and a man's weight on your back, and a voice above you — the older one, the one from the bedroom, not even out of breath — saying: *“There we are.”*",
+        "He is not cruel about it. He never is. That is somehow the whole horror of the man.",
+        "You have one thing left and it is not strength and it is not cleverness."
+      ],
+      "onEnter": { "hp": 2, "stress": 3, "fear": 2 },
+      "choices": [
+        {
+          "text": "Let go of whatever you have been holding shut since the crypt.",
+          "requires": { "anyFlag": { "giftStirred": true, "giftKnown": true, "foundTheBarrow": true } },
+          "goto": "v2_unleash",
+          "showLocked": true,
+          "lockedText": "There is nothing in you. There never was."
+        },
+        {
+          "text": "Fight him. Teeth, nails, knees — all of it, all at once.",
+          "roll": { "trait": "strength", "difficulty": 15 },
+          "outcomes": {
+            "successFair": {
+              "text": "You get your head back into his face and something in him gives with a crunch, and his grip opens, and you are up and gone into the dark before he has finished deciding how angry to be.",
+              "goto": "v2_closing",
+              "effects": { "hope": 3, "hp": 1, "flags": { "foughtFree": true } }
+            },
+            "successIll": {
+              "text": "You get away. It costs you: he keeps a handful of your hair and gives you a boot in the ribs on the way out that you will feel for a month.",
+              "goto": "v2_closing",
+              "effects": { "hope": 1, "hp": 3, "stress": 2, "flags": { "foughtFree": true } }
+            },
+            "fail": {
+              "text": "He absorbs all of it with the patience of a man moving furniture, and then puts a knee in your back and begins, unhurriedly, to tie your wrists.",
+              "goto": "v2_unleash",
+              "effects": { "hp": 2, "stress": 3, "fear": 3 }
+            }
+          }
+        }
+      ]
+    },
+
+    "v2_unleash": {
+      "title": "Whatever This Is",
+      "text": [
+        "You stop holding it shut.",
+        { "if": { "flags": { "gift": "voice" } }, "text": "There is a wood full of graves in this county and you have just told all of them, at once, without words, that you are on the ground with a man's knee in your back.\n\nThe man on top of you makes a small sound. Then he gets off you very carefully and stands up and begins to back away, looking not at you but past you, at the dark between the trees, which has begun to be considerably more occupied than dark usually is." },
+        { "if": { "flags": { "gift": "sight" } }, "text": "The next six seconds arrive all at once and in the wrong order, and you move through them like a woman walking through a room she grew up in: his weight shifting here, his left hand going there, the gap opening *there* — and you are through it and up and forty feet away before his hand closes on the ground where you were." },
+        { "if": { "flags": { "gift": "unmaking" } }, "text": "You are face-down in the leaf mould with a man kneeling on your spine and you stop apologising for being frightened.\n\nThe oak behind you comes apart. Eighty feet of it, two hundred years old, splitting from the root up with a noise like the sky tearing, and the man on your back is no longer on your back because he is twenty feet away and the world is full of falling wood." },
+        { "if": { "flags": { "gift": "breath" } }, "text": "You get a hand round his ankle, which is all you can reach.\n\nAnd you take.\n\nIt comes out of him and into you in a rush — warmth, strength, years, you have no idea what you are taking, only that there is a great deal of it and that you need it — and he goes down on his side in the leaves, wheezing, suddenly grey, suddenly thin, and you stand up feeling *magnificent*, which is the most frightening thing that has happened all night." },
+        "Then you run.",
+        "> And somewhere in the running it occurs to you to wonder how long a husband has to have known about a thing like this before he decides it is easier to have his wife fall out of a window."
+      ],
+      "onEnter": {
+        "flags": { "usedTheGift": true, "giftKnown": true },
+        "hope": 4, "fear": 4, "stress": 2,
+        "addExperience": { "name": "I don't know what I am", "bonus": 2 },
+        "journal": "He had me on the ground and I did something I cannot explain, and got up, and ran."
+      },
+      "goto": "v2_closing",
+      "continueText": "Run"
+    },
+
+    "v2_closing": {
+      "title": "The Grey Hour",
+      "text": [
+        "The night ends the way nights end when you have been awake for all of one: not with dawn, but with a slow grudging admission by the sky that it is going to be morning eventually.",
+        "You have been walking for hours. Somewhere behind you the dogs gave up, or were called off, or lost you at the water. You stopped being able to tell the difference around the sixth mile.",
+        "The woods thin. There is a stone wall, and then a lane with a cart-rut in it, and then — down the slope, in the bottom of a shallow valley, with smoke standing straight up from forty chimneys in the still air — a town.",
+        "> It is not a large town. There is a church, and a market square, and a bridge, and a gaol with a slate roof, and the ordinary unbeautiful sprawl of a place where several hundred people have agreed to live near each other.",
+        "> There is a board at the top of the lane. **HARROWGATE**, and under it, in smaller and much newer paint: *BY ORDER — NO TRAVELLERS AFTER DARK. NO EXCEPTIONS. U. ODELL, SHERIFF.*",
+        "You look down at yourself.",
+        "Mud to the thigh. A dress cut off at the knee and dragged through a bog. Both palms open and crusted. Something wrong with your right side. Your hair is a disaster and there is a quantity of someone else's blood on you that you have not previously noticed and cannot immediately account for.",
+        { "if": { "hasItem": "your_own_money" }, "text": "In the lining of what is left of your dress: your own money. Not much. Enough to be a person with a reason to be somewhere." },
+        { "if": { "lacksItem": "your_own_money" }, "text": "You have nothing at all. Not a coin, not a name you dare use, not a story that holds." },
+        "Somewhere down there a blacksmith starts work.",
+        "You are about to walk into a strange town in daylight looking like this, and the first person who stops you is going to be the law."
+      ],
+      "aside": "End of Session Two.",
+      "goto": "v3_gate",
+      "continueText": "Session Three — Uthred the Honest"
+    }
+
+  }
+}

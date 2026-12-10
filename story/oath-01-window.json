@@ -1,0 +1,1277 @@
+{
+  "id": "oath-01",
+  "title": "The Window",
+  "seal": true,
+  "_comment": "DEPTH PATTERN. v1_hall is a dwell hub: five optional branches that each return to it, plus one exit that only unlocks after two. One 'scene' on the map is twenty minutes at the table. Copy this shape.",
+  "scenes": {
+    "v1_hall": {
+      "title": "Greywater Hall",
+      "text": [
+        "> The wedding has reached the hour where the good wine is gone and nobody has admitted it yet.",
+        "> Greywater Hall was built to impress people who are no longer alive to be impressed, and it has gone to seed in the specific way of a house whose family married better than it did. The tapestries are good. The hooks holding them are new. Somebody has been selling things.",
+        "> Two hundred guests. Four long tables. A roast that was carried in whole and has been reduced, over three hours, to architecture.",
+        "> Your husband is at the high table, six places away from you, where the seating plan put him. You have been Lady Vane for six years and you have learned to read a seating plan the way a sailor reads cloud.",
+        "> Six places is not a slight. Six places is a decision that was made in a room you were not in.",
+        {
+          "if": {
+            "flags": {
+              "gift": "sight"
+            }
+          },
+          "text": "There is a glass somewhere behind you that is going to fall. You know this the way you know a word is on the tip of your tongue, and you have known it for about four minutes, and it has not fallen yet, and this is so ordinary to you that you have stopped noticing you do it."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "voice"
+            }
+          },
+          "text": "Below this hall, two floors down, there is a family crypt with eleven Vanes in it. You have been aware of them all evening the way you are aware of a window being open somewhere in a house. Not a sound. A draught."
+        },
+        "There is an hour of this left. Possibly two."
+      ],
+      "aside": "Stay a while. The things you notice here you will need later, and some of them you only get one chance at.",
+      "choices": [
+        {
+          "text": "Watch Aldric.",
+          "note": "Your husband. Six years, and you still do this when you are bored.",
+          "goto": "v1_aldric",
+          "once": true
+        },
+        {
+          "text": "Read the room.",
+          "note": "Who is here. Who is not. Who keeps looking at the doors.",
+          "goto": "v1_room",
+          "once": true
+        },
+        {
+          "text": "Find Corvin and his bride.",
+          "note": "It is their wedding. Somebody should talk to them.",
+          "goto": "v1_bride",
+          "once": true
+        },
+        {
+          "text": "Sit with your own hands a moment.",
+          "note": "Six years. Count them if you like.",
+          "goto": "v1_self",
+          "once": true
+        },
+        {
+          "text": "Go down to the crypt. You have been aware of it all night.",
+          "requires": {
+            "flags": {
+              "gift": "voice"
+            }
+          },
+          "goto": "v1_crypt",
+          "once": true
+        },
+        {
+          "text": "Go up. You have had enough of this room.",
+          "requires": {
+            "visitedAnyOf": {
+              "scenes": [
+                "v1_aldric",
+                "v1_room",
+                "v1_bride",
+                "v1_self",
+                "v1_crypt"
+              ],
+              "min": 2
+            }
+          },
+          "showLocked": true,
+          "lockedText": "Not yet. You have not finished looking.",
+          "goto": "v1_toast"
+        }
+      ]
+    },
+    "v1_aldric": {
+      "title": "Lord Aldric Vane",
+      "text": [
+        "He is a handsome man who has learned to be handsome on purpose, which is a different and lesser thing.",
+        "Tonight he is doing the version of himself he does for his own family: slightly louder, hand on shoulders, a laugh he deploys rather than has. He is good at it. People leave conversations with him feeling that it went well.",
+        "You watch him for a while, out of long habit, the way you would watch weather.",
+        "And then you notice that he is not drinking.",
+        "He has a cup. He lifts it when the table lifts theirs. He has been doing this for three hours with a competence that would fool anyone who had not sat across a table from him for six years, and the level in that cup has not moved.",
+        "> Aldric Vane drinks at weddings. Aldric Vane drinks at weddings the way a bell rings at noon.",
+        "Twice in the last hour he has looked at the doors at the north end of the hall. Not at anyone. At the doors.",
+        "He catches you watching and smiles at you — a real one, warm, the one from the first year — and raises the cup he is not drinking from, and something in your chest turns over and lands badly."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawAldricSober": true
+        },
+        "fear": 1
+      },
+      "choices": [
+        {
+          "text": "Smile back. Whatever this is, do not let him see you counting.",
+          "goto": "v1_hall",
+          "effects": {
+            "hope": 1,
+            "flags": {
+              "playedItCool": true
+            }
+          }
+        },
+        {
+          "text": "Hold his eye a beat too long. Let him wonder.",
+          "goto": "v1_hall",
+          "effects": {
+            "stress": 1,
+            "fear": 1,
+            "flags": {
+              "heldHisEye": true
+            }
+          }
+        },
+        {
+          "text": "Look away first. You are tired of being the one who looks.",
+          "goto": "v1_hall",
+          "effects": {
+            "stress": 1
+          }
+        }
+      ]
+    },
+    "v1_room": {
+      "title": "Two Hundred Guests",
+      "text": [
+        "You were raised to read a room and you married into a family that never once asked whether you could.",
+        "So: two hundred. Four tables. And the arithmetic is wrong.",
+        "The Vane cousins are here in force, which is expected at a Vane wedding. The bride's people are here, thin on the ground, looking like a family that has been outspent. The local gentry, the usual clergy, a tableful of Greywater tenants eating as though the plates will be taken away.",
+        "What is wrong is the servants.",
+        "> There are too many men and not enough women, and the men are the wrong shape. Shoulders. Hands. One of them has been carrying the same empty jug past the same table for forty minutes and has not once been told off for it, in a house whose steward has told *you* off, twice, for less.",
+        "> And they are not drinking either.",
+        "Six of them. You count six, and then you stop counting because counting is a thing people can see you doing.",
+        "Nobody else in this hall has noticed. Two hundred people, and the thing is standing in plain sight holding an empty jug."
+      ],
+      "onEnter": {
+        "flags": {
+          "countedTheMen": true
+        },
+        "fear": 1,
+        "stress": 1
+      },
+      "choices": [
+        {
+          "text": "Warn someone. Anyone. The steward, the bride's father, a priest.",
+          "goto": "v1_warn",
+          "once": true
+        },
+        {
+          "text": "Say nothing. Work out where the doors are.",
+          "goto": "v1_hall",
+          "effects": {
+            "hope": 2,
+            "flags": {
+              "mappedTheExits": true
+            },
+            "journal": "I counted six men who were not servants, and I did not say a word. I found the doors instead."
+          }
+        },
+        {
+          "text": "Tell yourself you are being ridiculous. You have been ridiculous before.",
+          "goto": "v1_hall",
+          "effects": {
+            "stress": 2,
+            "flags": {
+              "talkedYourselfDown": true
+            }
+          }
+        }
+      ]
+    },
+    "v1_warn": {
+      "title": "Being Reasonable About It",
+      "text": [
+        "You find the steward by the serving screen and you say it carefully, the way you have learned to say things carefully, with the edges filed off so that a man can hear them.",
+        "He listens. He is not rude. He is in fact extremely polite, and that is how you know how this is going to go before he opens his mouth.",
+        "“Extra hands from the Vane estate, my lady. Came up with his lordship's party.” A small bow. “For the occasion.”",
+        "“They came with Aldric.”",
+        "“Yes, my lady.”",
+        "He waits, pleasantly, for you to be finished. Behind him a man with shoulders carries an empty jug past a table.",
+        "> They came with Aldric.",
+        "You thank him. You hear yourself apologise for taking up his evening, which is a thing you do, which you have done for six years, and which you are going to think about later at considerable length."
+      ],
+      "onEnter": {
+        "flags": {
+          "theyCameWithAldric": true
+        },
+        "fear": 2,
+        "stress": 1,
+        "journal": "The six men came up with Aldric's party. The steward told me so, politely, as though it settled the matter."
+      },
+      "goto": "v1_hall",
+      "continueText": "Go back to your seat"
+    },
+    "v1_bride": {
+      "title": "Corvin and Jesse",
+      "text": [
+        "Ser Corvin Vane is twenty-four and drunk and so happy that it is almost difficult to be near. He embraces you, which nobody in this family does, and calls you cousin, which nobody in this family does either.",
+        "His bride is called Jesse. She is a Greywater, which is to say she is the reason a Vane is standing in this hall at all, and she has the slightly stunned look of a woman who has just discovered how much of today was about money.",
+        "She is kind to you. You are not used to it and you handle it badly.",
+        "“You're the one who came in with Aldric,” she says. Not unkindly — placing you. “He talks about you.”",
+        "“Does he.”",
+        "“He said—” and she stops, and the stop is the loudest thing that has happened all evening. She picks up a different sentence and puts it down where the first one was. “He said you'd like the north rooms. He had them opened for you.”",
+        "> He had them opened for you.",
+        "> Not *for us*.",
+        "Corvin says something about horses. The moment goes past. Jesse is looking at you with an expression you cannot read, and then somebody's uncle arrives and it is gone."
+      ],
+      "onEnter": {
+        "flags": {
+          "metJesse": true,
+          "northRooms": true
+        },
+        "fear": 1
+      },
+      "choices": [
+        {
+          "text": "Ask her — directly, now, while Corvin is talking about horses — what Aldric said.",
+          "goto": "v1_jesse_truth",
+          "once": true
+        },
+        {
+          "text": "Let it go. She is a bride at her own wedding and this is not her burden.",
+          "goto": "v1_hall",
+          "effects": {
+            "hope": 1,
+            "flags": {
+              "sparedJesse": true
+            }
+          }
+        }
+      ]
+    },
+    "v1_jesse_truth": {
+      "title": "What Jesse Nearly Said",
+      "text": [
+        "You ask her plainly, and you watch a young woman decide, in about two seconds, whether to be loyal to the family she married into this morning.",
+        "“He asked which rooms had the long drop,” she says. Very fast, very quiet, not looking at you. “For the view. He said for the view.”",
+        "And then she laughs at something Corvin has said, loudly, and turns away, and does not look at you again for the rest of the evening.",
+        "The north rooms are on the third floor. The north side of Greywater Hall goes down past a kitchen roof into the kitchen yard, and below that the ground falls away again toward the treeline, and all of that together is what a builder would call a long drop and what a careful man would call a problem.",
+        "He asked which rooms had the long drop."
+      ],
+      "onEnter": {
+        "flags": {
+          "knowsTheDrop": true
+        },
+        "fear": 2,
+        "hope": 2,
+        "journal": "Jesse told me Aldric asked which rooms had the long drop. I am in the north rooms on the third floor."
+      },
+      "goto": "v1_hall",
+      "continueText": "Go back to your seat"
+    },
+    "v1_self": {
+      "title": "Six Years",
+      "text": [
+        "Your hands are on the table in front of you and you look at them, which is a thing you do at this sort of event, because there is nowhere else to put your attention that does not have a person in it.",
+        "They are good hands. They have done nothing in six years.",
+        "That is not self-pity; it is an inventory. Before House Vane you could do things. Not grand things — you were not grand — but there were tasks you were trusted with and people who came to you for them, and somewhere between the betrothal and the second winter all of that got quietly folded up and put away in the manner of furniture that does not suit the room.",
+        {
+          "if": {
+            "flags": {
+              "gift": "voice"
+            }
+          },
+          "text": "There was a season when the fever went through the low town and you spent it in the dying-house, and you were not frightened once, and the gravediggers' children would not come within ten feet of you and would not say why."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "sight"
+            }
+          },
+          "text": "There was a cart on the Mill Road when you were nine and you pulled a boy out of its way a full two seconds before there was anything to pull him out of the way of, and his mother thanked you and then looked at you strangely for the rest of her life."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "unmaking"
+            }
+          },
+          "text": "There was a night in your father's house when a man came into your room who should not have been there, and in the morning the door of that room was in pieces on the floor and nobody could account for it, and the man had left the county."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "breath"
+            }
+          },
+          "text": "There was an old woman in your father's gatehouse who was given a winter to live and had four, and you sat with her most evenings, and on the last one she held your wrist and said *that's enough now, love* and let go of it herself."
+        },
+        "You have never put these things in a row before. You are not putting them in a row now. They are simply all in the room at once, for no reason, on a Tuesday, at a wedding.",
+        "> You are thirty-one years old and you have the distinct and unwelcome sense of being a tool that was put in a drawer."
+      ],
+      "onEnter": {
+        "flags": {
+          "tookInventory": true
+        },
+        "hope": 2
+      },
+      "goto": "v1_hall",
+      "continueText": "Put your hands back in your lap"
+    },
+    "v1_crypt": {
+      "title": "Eleven Vanes",
+      "text": [
+        "You go down because you have been feeling the open window of it all evening and you would like, just once, to stop pretending you do not.",
+        "The stair is behind the chapel screen. Nobody stops you. You are a Vane by marriage and this is a Vane house and the great advantage of being decorative is that nobody asks where you are going.",
+        "> Eleven of them, in two rows, under a low vault that smells of cold stone and old candle.",
+        "> And the feeling you have had all evening — the draught, the open-window sense of something on the other side of a wall — gets very much stronger down here, and resolves, and it is not a draught at all.",
+        "> It is attention.",
+        "> Eleven dead Vanes are paying attention to you, and have been all evening, and the moment you come down the stair the quality of it changes completely: from the idle attention of something half-asleep to the sudden focused attention of something that has sat up.",
+        "You stand at the bottom of the stair for a long moment with your hand on the cold rail.",
+        "Nothing moves. Nothing in this crypt is going to move. That is not what this is.",
+        "The feeling is not threat. You turn it over carefully, because you have been wrong about things before, and no — it is not threat. If you had to put a word to it, and you do not want to, the word would be *expectant*.",
+        "They are waiting for you to say something."
+      ],
+      "onEnter": {
+        "flags": {
+          "wentDown": true
+        },
+        "hope": 2,
+        "stress": 1
+      },
+      "choices": [
+        {
+          "text": "Say something.",
+          "note": "Out loud. In a crypt. Like a madwoman.",
+          "goto": "v1_crypt_speak",
+          "once": true
+        },
+        {
+          "text": "Go back up. You came down to prove there was nothing here and you are going to leave believing that.",
+          "goto": "v1_hall",
+          "effects": {
+            "stress": 2,
+            "fear": 1,
+            "flags": {
+              "refusedTheCrypt": true
+            }
+          }
+        }
+      ]
+    },
+    "v1_crypt_speak": {
+      "title": "The Quiet Voice",
+      "text": [
+        "You feel ridiculous and you do it anyway, which is the most you have done in six years.",
+        "“I don't know what you want.”",
+        "Your voice in the vault is small and flat and the stone takes it without an echo.",
+        "Nothing answers. Of course nothing answers; they are eleven dead people in boxes and you are a woman who has had two cups of indifferent wine.",
+        "But the attention *sharpens*. All of it, all at once, like a room of people turning their heads.",
+        "And you understand — not in words, there are no words in it, it arrives the way a smell arrives — that they are not waiting for you to ask them anything.",
+        "> They are waiting to be told what to do.",
+        "> They have been waiting a long time. Some of them have been waiting ninety years. And they are not the only ones, and this is not the only crypt, and the feeling going out from you in this moment does not stop at the walls of Greywater Hall — it goes out and out across a county full of graveyards like a lamp being lit in a dark field, and every single thing in the dark that has been waiting to be told what to do turns its head toward it.",
+        "You shut it off. You do not know how you do that either. You shut it off the way you would clap a hand over your own mouth, and you are on your knees on the crypt floor with your heart going like a bird, and upstairs somebody is laughing at a joke.",
+        "Six years in a drawer.",
+        "Oh, you think. *Oh.*"
+      ],
+      "onEnter": {
+        "flags": {
+          "spokeToTheDead": true,
+          "giftStirred": true
+        },
+        "hope": 3,
+        "fear": 3,
+        "stress": 2,
+        "addExperience": {
+          "name": "They are waiting to be told",
+          "bonus": 2
+        },
+        "journal": "I spoke in the crypt and eleven dead Vanes turned their heads. It went further than the walls. I shut it off and I don't know how."
+      },
+      "goto": "v1_hall",
+      "continueText": "Go back up to the wedding"
+    },
+    "v1_toast": {
+      "title": "The Toast",
+      "text": [
+        "You are halfway to the stair when the hall quiets, because Aldric is standing up.",
+        "He is good at this. He has the room in four words and he keeps it, and he says the right thing about Corvin, and the right thing about Jesse, and the right thing about the two houses, and every one of them lands.",
+        "Then he says: “And to my wife, who hates these.”",
+        "Two hundred faces turn to you. There is a warm laugh, because it is affectionate, because it is true, because he has said it with exactly the right amount of fondness.",
+        "“Six years,” he says, “and she has never once complained about an evening like this. Not once. She just goes very quiet, and gets through it, and in the morning she is kind about it.”",
+        "The laugh is softer this time. Somebody at the bride's table says *aw*.",
+        "> He is looking at you with his whole face, down the length of a room full of people, and he is telling the truth. That is what you will keep. Every word of that was true and he meant all of it.",
+        "“To Lilith,” he says, “who deserves better than us.”",
+        "Two hundred people drink to you.",
+        "He does not."
+      ],
+      "onEnter": {
+        "fear": 2,
+        "stress": 1,
+        "flags": {
+          "theToast": true
+        }
+      },
+      "choices": [
+        {
+          "text": "Go up now. Immediately. Do not finish the applause.",
+          "goto": "v1_stairs",
+          "effects": {
+            "hope": 1,
+            "flags": {
+              "leftEarly": true
+            }
+          }
+        },
+        {
+          "text": "Stay until the end of it. Smile. Let him have the room.",
+          "goto": "v1_stairs",
+          "effects": {
+            "stress": 2,
+            "flags": {
+              "stayedForIt": true
+            }
+          }
+        },
+        {
+          "text": "Walk the length of the hall and kiss him in front of all of them.",
+          "note": "Make him do it with his hands full.",
+          "goto": "v1_kiss",
+          "once": true
+        }
+      ]
+    },
+    "v1_kiss": {
+      "title": "In Front of All of Them",
+      "text": [
+        "You cross the hall. Two hundred people make the noise two hundred people make, and Corvin bangs the table, and you take your husband's face in both hands and kiss him.",
+        "He kisses you back. He is startled for about a quarter of a second and then he is entirely with you, because he is good at this and because — and this is the part that will take you years — because he wanted to.",
+        "Up close he smells of the same cedar he has smelled of for six years.",
+        "Up close you can see that his pupils are enormous and his hands are shaking very slightly and he is not drunk at all.",
+        "He puts his forehead against yours, which he has not done in two years, and says — quietly, under the noise, meant only for you:",
+        "> “Go up. I'll come and find you.”",
+        "And you understand, with the awful clarity of a lamp being lit, that he is telling you the truth about that as well."
+      ],
+      "onEnter": {
+        "flags": {
+          "kissedHim": true
+        },
+        "hope": 2,
+        "fear": 2,
+        "stress": 2,
+        "journal": "I kissed him in front of two hundred people and he told me to go up and wait for him, and he meant it."
+      },
+      "goto": "v1_stairs",
+      "continueText": "Go up"
+    },
+    "v1_stairs": {
+      "title": "Three Flights",
+      "text": [
+        "The noise of the hall drops away behind you one flight at a time, which is the pleasantest thing that has happened all evening.",
+        "First floor: guest rooms, candle-lit, a maid with an armful of linen who stands aside.",
+        "Second floor: dark. Nobody has bothered. The Greywaters are selling the tapestry hooks; they are not lighting the second floor for two hundred people.",
+        "Third floor: the north rooms.",
+        {
+          "if": {
+            "flags": {
+              "knowsTheDrop": true
+            }
+          },
+          "text": "*He asked which rooms had the long drop.* You go up anyway, because the alternative is to stand on a stairwell all night being wrong."
+        },
+        {
+          "if": {
+            "flags": {
+              "mappedTheExits": true
+            }
+          },
+          "text": "You went over the doors twice downstairs. Up here there is one stair, one corridor, and whatever is behind the room door. That is not a map. That is a funnel."
+        },
+        "The corridor is long and cold and has one lamp at the far end, which somebody lit recently, because it is still tall.",
+        "Your door is the third."
+      ],
+      "choices": [
+        {
+          "text": "Go in.",
+          "goto": "v1_chamber"
+        },
+        {
+          "text": "Don't. Go back down and sit in the hall until dawn with two hundred witnesses.",
+          "goto": "v1_refuse_room",
+          "once": true
+        }
+      ]
+    },
+    "v1_refuse_room": {
+      "title": "Two Hundred Witnesses",
+      "text": [
+        "It is the sensible thing. You turn around.",
+        "There is a man at the top of the stair.",
+        "He is not doing anything. He is standing on the half-landing with his hands loose at his sides, in the livery of a Vane estate servant, and he has the shoulders, and he looks at you the way a man looks at a job.",
+        "“My lady,” he says. “Everything all right?”",
+        "The corridor behind you is long and cold and ends in a lamp. The stair in front of you has him on it.",
+        "You have a choice of directions and one of them is not a direction."
+      ],
+      "onEnter": {
+        "fear": 2,
+        "stress": 2,
+        "flags": {
+          "sawHimOnTheStair": true
+        },
+        "hope": 1
+      },
+      "goto": "v1_chamber",
+      "continueText": "Go to your room, calmly, as though nothing has happened"
+    },
+    "v1_chamber": {
+      "title": "The North Room",
+      "text": [
+        "It is a good room. That is the first insult.",
+        "Fire lit, bed turned down, your travelling case unpacked by someone else's hands and your things laid out in an arrangement that is not yours. A jug of wine and two cups on the table by the window. Two.",
+        "The window is tall and old and opens inward on a latch, and beyond it there is black air, and three floors down the kitchen roof, and beyond that the yard, and beyond that the ground falling away to the treeline.",
+        "> A long drop. For the view.",
+        "You have perhaps a few minutes. You do not know how many. Use them."
+      ],
+      "aside": "Everything you do here, you will be glad of or regret inside ten minutes.",
+      "choices": [
+        {
+          "text": "The window. Open it now, quietly, before anything else.",
+          "goto": "v1_do_window",
+          "once": true
+        },
+        {
+          "text": "The door. Is there a bolt, and will it hold?",
+          "goto": "v1_do_door",
+          "once": true
+        },
+        {
+          "text": "Your things. Take what you will need to live outdoors.",
+          "goto": "v1_do_pack",
+          "once": true
+        },
+        {
+          "text": "The wine. Two cups.",
+          "goto": "v1_do_wine",
+          "once": true
+        },
+        {
+          "text": "Stop. Sit down on the bed and wait for your husband, and find out if you are mad.",
+          "goto": "v1_wait",
+          "once": true
+        },
+        {
+          "text": "Footsteps in the corridor.",
+          "requires": {
+            "visitedAnyOf": {
+              "scenes": [
+                "v1_do_window",
+                "v1_do_door",
+                "v1_do_pack",
+                "v1_do_wine",
+                "v1_wait"
+              ],
+              "min": 2
+            }
+          },
+          "showLocked": true,
+          "lockedText": "Not yet. You still have a moment.",
+          "goto": "v1_assassins"
+        }
+      ]
+    },
+    "v1_do_window": {
+      "title": "The Latch",
+      "text": [
+        "You open it first because some part of you that has been quiet for six years has started giving orders, and the first order it gave was *the window*.",
+        "The latch is old and stiff and gives with a crack that sounds enormous. Cold comes in. Below, the kitchen roof is a slope of wet slate about twelve feet down and eight feet out — not a drop you would survive well, but not a drop you would die of either, if you went at it deliberately and not in a panic.",
+        "Beyond the roof: the yard. Beyond the yard: a wall, a gate, and then the long black mass of the Greywater woods, close enough to reach at a hard run.",
+        "You leave it open an inch. It will not be noticed. You will not have to fight a latch twice."
+      ],
+      "onEnter": {
+        "flags": {
+          "windowOpen": true
+        },
+        "hope": 2
+      },
+      "goto": "v1_chamber",
+      "continueText": "What else"
+    },
+    "v1_do_door": {
+      "title": "The Bolt",
+      "text": [
+        "There is a bolt. It is a good one — iron, solid, the sort of thing a house fits when it has guests worth robbing.",
+        "It has been removed.",
+        "Not broken. *Removed*, this week, by someone with a screwdriver and no particular hurry, and the four holes are still there in the wood with the dust not yet settled in them.",
+        "The door closes. The door does not lock.",
+        "You stand looking at four small holes in a door frame for slightly longer than is useful."
+      ],
+      "onEnter": {
+        "flags": {
+          "boltGone": true
+        },
+        "fear": 2,
+        "stress": 1,
+        "hope": 1
+      },
+      "goto": "v1_chamber",
+      "continueText": "What else"
+    },
+    "v1_do_pack": {
+      "title": "What You Can Carry",
+      "text": [
+        "Six years of being dressed by other people has left you with a wardrobe in which almost nothing is any use.",
+        "You find: a riding cloak, heavy, hooded, dark. Good boots — the only truly good thing you own, because you chose them yourself, three years ago, in an act of small rebellion nobody noticed. A fruit knife from the travelling case.",
+        "And in the lining of the case, where you have kept it since the second winter without ever once examining why you keep it somewhere he would not look, a purse of your own money."
+      ],
+      "onEnter": {
+        "addItem": [
+          "riding_cloak",
+          "good_boots",
+          "fruit_knife",
+          "your_own_money"
+        ],
+        "flags": {
+          "packed": true
+        },
+        "hope": 2
+      },
+      "goto": "v1_chamber",
+      "continueText": "What else"
+    },
+    "v1_do_wine": {
+      "title": "Two Cups",
+      "text": [
+        "Somebody has set out two cups and poured neither.",
+        "You pick up the jug and smell it and it smells of wine. You tip a little into a cup and hold it to the firelight and it looks like wine.",
+        {
+          "if": {
+            "flags": {
+              "gift": "sight"
+            }
+          },
+          "text": "And your hand will not bring it any closer to your mouth. It simply will not. You stand there with your arm half-lifted, arguing with your own elbow, and you lose."
+        },
+        {
+          "if": {
+            "not": {
+              "flags": {
+                "gift": "sight"
+              }
+            }
+          },
+          "text": "You put it down without drinking it, and you could not tell anyone why, and you will be alive in ten minutes."
+        },
+        "Then you look at the second cup for a while.",
+        "> He was going to come up. He was going to come up and pour two cups and sit in that chair, and whatever was going to happen was going to happen with him in the room.",
+        "You tip both cups out of the window and refill them from the jug, and set them back exactly as they were, because if anyone looks at this table they should see a table nobody has touched."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawTheCups": true
+        },
+        "hope": 1,
+        "fear": 1,
+        "stress": 1
+      },
+      "goto": "v1_chamber",
+      "continueText": "What else"
+    },
+    "v1_wait": {
+      "title": "Find Out If You Are Mad",
+      "text": [
+        "You sit down on the edge of the bed with your hands in your lap, like a woman waiting for her husband, which is what you are.",
+        "The fire ticks. Below, very faintly, two hundred people are singing something.",
+        "You go through it one more time, honestly, giving him every possible benefit: a man who does not drink at a wedding because he is worried about the estate. Extra servants because it is a large party. A missing bolt because an old house is an old house. A question about the view because it is a good view.",
+        "It holds together. It genuinely does. You could live inside that version for another six years.",
+        "And then you think about Jesse's face when she stopped her sentence, and about the fact that you have just spent four minutes constructing an innocent explanation for your own husband, at a wedding, in a room with no bolt on the door.",
+        "> Women do not do that for men who are safe.",
+        "You stand up."
+      ],
+      "onEnter": {
+        "hope": 2,
+        "stress": 1,
+        "flags": {
+          "decided": true
+        }
+      },
+      "goto": "v1_chamber",
+      "continueText": "Move"
+    },
+    "v1_assassins": {
+      "title": "Footsteps",
+      "text": [
+        "More than one set, and they are not hurrying, and that is the detail that tells you everything: men who are hurrying are afraid of being stopped.",
+        "The door opens without a knock.",
+        "> Three of them. The one with the empty jug is in front, and he does not have the jug now, and in the better light of the room he is about fifty and has a face like a man who has been doing a dull job for a long time.",
+        "> He looks at the bed, which is empty. Then at the window, which is open an inch. Then at you, standing by the table with a riding cloak over your arm.",
+        "> “Ah,” he says. Not alarmed. Mildly put out, the way a man is put out when a task is going to take longer than he had allowed for.",
+        "> “My lady, I'm going to need you to sit down.”",
+        "Behind him the second one closes the door, and the third one does not come in at all, and you understand that the third one is in the corridor because somebody has to be in the corridor.",
+        "Nobody has drawn anything yet. They are still hoping this is the easy version."
+      ],
+      "onEnter": {
+        "fear": 3,
+        "flags": {
+          "theyCame": true
+        }
+      },
+      "aside": "The Omen system: d20 + trait against the Difficulty asks whether it works. The d6 asks what it costs. They are not the same question.",
+      "choices": [
+        {
+          "text": "Go for the window. Now, while they are still being polite.",
+          "roll": {
+            "trait": "agility",
+            "difficulty": 13,
+            "experience": "I flinch before it happens",
+            "bonus": 0
+          },
+          "outcomes": {
+            "triumph": {
+              "text": "You are moving before the sentence is finished and you go through that window like something thrown. The oldest one gets a hand to your cloak and the cloak comes away in his fist, and then there is cold air and twelve feet of it.",
+              "goto": "v1_roof",
+              "effects": {
+                "hope": 3,
+                "removeItem": "riding_cloak",
+                "flags": {
+                  "cleanExit": true
+                },
+                "journal": "I went out the window before he finished telling me to sit down."
+              }
+            },
+            "successFair": {
+              "text": "Three steps and you are through it. Somebody shouts — properly shouts, the politeness gone all at once — and the night takes you.",
+              "goto": "v1_roof",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "cleanExit": true
+                }
+              }
+            },
+            "successIll": {
+              "text": "You get through. The frame takes a strip out of your forearm on the way and the oldest one gets his hand into your hair for half a second, and half a second of that is enough to tell you exactly how strong he is.",
+              "goto": "v1_roof",
+              "effects": {
+                "hp": 1,
+                "stress": 1,
+                "fear": 2
+              }
+            },
+            "failFair": {
+              "text": "He is faster than a man his age has any right to be and he gets between you and the window without appearing to hurry. But he has had to *move*, and the room has stopped being orderly, and his two friends are now in each other's way.",
+              "goto": "v1_struggle",
+              "effects": {
+                "stress": 2,
+                "hope": 1
+              }
+            },
+            "failIll": {
+              "text": "He catches you across the room and puts you into the table, and the jug goes over, and the two cups you so carefully refilled go with it.",
+              "goto": "v1_struggle",
+              "effects": {
+                "hp": 2,
+                "stress": 2,
+                "fear": 2
+              }
+            },
+            "ruin": {
+              "text": "Your foot finds the one place on the floor where somebody has left a travelling case, and the room turns over, and he is on you before you have finished understanding that you are down.",
+              "goto": "v1_struggle",
+              "effects": {
+                "hp": 3,
+                "stress": 3,
+                "fear": 3
+              }
+            }
+          }
+        },
+        {
+          "text": "Sit down. Do exactly as he says, and listen, and find out who sent them.",
+          "goto": "v1_sit",
+          "once": true
+        },
+        {
+          "text": "Scream. Two hundred people are one floor and one ceiling away.",
+          "roll": {
+            "trait": "presence",
+            "difficulty": 15,
+            "experience": "Six years of being underestimated"
+          },
+          "outcomes": {
+            "triumph": {
+              "text": "The sound that comes out of you is not a scream. You do not know what it is. It goes down through the floor of that house and two hundred people stop singing at once, and the man in front of you takes an actual step backwards — and somewhere below, far below, under the chapel, eleven dead Vanes sit up.",
+              "goto": "v1_struggle",
+              "effects": {
+                "hope": 3,
+                "fear": 3,
+                "flags": {
+                  "screamed": true,
+                  "giftStirred": true,
+                  "houseHeard": true
+                }
+              }
+            },
+            "successFair": {
+              "text": "You get a good one out — a real one, the kind that empties a room — and below you the singing ragged out and stops. Somebody down there heard that. The oldest man's face changes for the first time all evening.",
+              "goto": "v1_struggle",
+              "effects": {
+                "hope": 2,
+                "fear": 1,
+                "flags": {
+                  "screamed": true,
+                  "houseHeard": true
+                }
+              }
+            },
+            "successIll": {
+              "text": "You get it out and the singing stops — and then, a moment later, two hundred people laugh. Somebody has said something. Somebody down there has explained you away, smoothly, in a warm carrying voice you have been married to for six years.",
+              "goto": "v1_struggle",
+              "effects": {
+                "stress": 3,
+                "fear": 3,
+                "flags": {
+                  "screamed": true,
+                  "aldricCovered": true
+                },
+                "journal": "I screamed and he explained me away and they laughed."
+              }
+            },
+            "fail": {
+              "text": "A hand gets over your mouth before you have the breath in. He does it without violence, almost gently, the way you would stop a child from touching a kettle.",
+              "goto": "v1_struggle",
+              "effects": {
+                "stress": 2,
+                "fear": 2,
+                "hp": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "v1_sit": {
+      "title": "The Easy Version",
+      "text": [
+        "You sit down.",
+        "The relief in the room is immediate and almost embarrassing. The second man unclenches. The older one nods at you, actually approvingly, as though you have been sensible about a difficult matter.",
+        "“Thank you, my lady. This'll be quick and it won't be unpleasant.”",
+        "He pours a cup from the jug and holds it out to you and he is *kind* about it, and that is the worst thing that has happened in six years.",
+        "“Is it him,” you say.",
+        "He considers whether to answer. He has the air of a man who has been told not to, and who has also been doing this for twenty years and has his own ideas about dignity.",
+        "“It's not personal, my lady.”",
+        "“That isn't what I asked.”",
+        "> “No,” he agrees. “It isn't.”",
+        "He holds the cup. You take it, because your hands have decided to take it, and the wine in it is the wine you poured yourself ten minutes ago out of a jug you tested.",
+        "And he does not know that. And he is watching you drink it with the patient attention of a man waiting for a kettle.",
+        "So you drink it."
+      ],
+      "onEnter": {
+        "flags": {
+          "drankIt": true,
+          "sawHisFace": true
+        },
+        "hope": 2,
+        "fear": 2,
+        "stress": 2,
+        "journal": "I sat down and drank the wine, because I had already poured out the poisoned cup and refilled it myself, and he did not know."
+      },
+      "goto": "v1_play_dead",
+      "continueText": "Count to thirty"
+    },
+    "v1_play_dead": {
+      "title": "Count to Thirty",
+      "text": [
+        "You have no idea how long it is supposed to take. You have no idea what it is supposed to look like.",
+        "So you give it twenty seconds, and then you put the cup down badly, and then you stop being careful about your breathing.",
+        "It is the worst piece of acting ever performed and it works completely, because three men in a room have been told what they are going to see and are therefore seeing it.",
+        "> “There,” says the older one, to nobody. “That's that.”",
+        "Hands under your arms. The floor going past. They are taking you to the window — of course they are taking you to the window, that is the whole shape of it, a wife who had too much at a wedding and leaned out too far at a long drop.",
+        "Cold air on your face.",
+        "And then a voice from the corridor, quite calm, says: “Is it done?” — and it is your husband's, and the hands holding you both tighten slightly in the presence of an employer.",
+        "You have about one second."
+      ],
+      "onEnter": {
+        "fear": 2,
+        "hope": 3,
+        "flags": {
+          "heardHisVoice": true
+        }
+      },
+      "choices": [
+        {
+          "text": "Go. Out of their hands and out of the window under your own power.",
+          "goto": "v1_roof",
+          "effects": {
+            "hope": 3,
+            "stress": 1,
+            "flags": {
+              "wentOutFromTheirHands": true
+            },
+            "journal": "They carried me to the window and I heard him ask if it was done, and I went out of their hands under my own power."
+          }
+        },
+        {
+          "text": "Open your eyes first. Make him look at you.",
+          "goto": "v1_look_at_him",
+          "once": true
+        }
+      ]
+    },
+    "v1_look_at_him": {
+      "title": "Make Him Look",
+      "text": [
+        "You open your eyes.",
+        "Aldric is in the doorway with a wine cup in his hand, the one he has been carrying all night and not drinking from, and the lamplight is behind him so you cannot see his face properly, and you will spend years deciding what was on it.",
+        "You are three feet from a window, in the hands of two men, looking at your husband.",
+        "Nobody says anything for about a second and a half.",
+        "> Then he says, quietly, almost gently — and this is the thing you will carry, this is the sentence that will be in the room with you for the rest of your life —",
+        "> “Oh, *Lilith*. You were supposed to drink it.”",
+        "Not: *you're alive.* Not: *stop.* Not: *I'm sorry.*",
+        "**You were supposed to drink it.** As though you had been clumsy. As though you had let him down.",
+        "Something in you that has been folded up and put in a drawer for six years comes out of the drawer."
+      ],
+      "onEnter": {
+        "flags": {
+          "lookedAtHim": true,
+          "theSentence": true,
+          "giftStirred": true
+        },
+        "hope": 4,
+        "fear": 2,
+        "stress": 2,
+        "addExperience": {
+          "name": "You were supposed to drink it",
+          "bonus": 2
+        },
+        "journal": "I made him look at me. He said: you were supposed to drink it."
+      },
+      "goto": "v1_roof",
+      "continueText": "Go out of the window"
+    },
+    "v1_struggle": {
+      "title": "Close Work",
+      "text": [
+        "It is not a fight. You have never been in a fight and this is not one — it is three men trying to get hold of a woman in a small room with furniture in it, and it is ugly and close and undignified and extremely fast.",
+        "What you have: a fruit knife, a window, a table, and the fact that they want this quiet.",
+        "What they have: everything else."
+      ],
+      "choices": [
+        {
+          "text": "The fruit knife. Not to kill. To make this loud and expensive.",
+          "requires": {
+            "hasItem": "fruit_knife"
+          },
+          "showLocked": true,
+          "lockedText": "You left it in the case.",
+          "roll": {
+            "trait": "finesse",
+            "difficulty": 12
+          },
+          "outcomes": {
+            "triumph": {
+              "text": "Four inches of fruit knife into the meat of a forearm, and the sound he makes is not quiet at all, and the other one lets go of you to deal with it. The room is suddenly a mess and a mess is all you wanted.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "hope": 3,
+                "flags": {
+                  "drewBlood": true
+                }
+              }
+            },
+            "successFair": {
+              "text": "You get him across the hand and he swears and lets go, and for one entire second nobody is holding you.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "drewBlood": true
+                }
+              }
+            },
+            "successIll": {
+              "text": "You get him, and he takes it off you and throws it in the fire, and now they are not being polite anymore.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "removeItem": "fruit_knife",
+                "hp": 1,
+                "fear": 2,
+                "flags": {
+                  "drewBlood": true
+                }
+              }
+            },
+            "fail": {
+              "text": "He catches your wrist on the way in, the way you would catch a thrown apple, and you watch a man who does this for a living be extremely unimpressed by you.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "hp": 2,
+                "stress": 2,
+                "removeItem": "fruit_knife"
+              }
+            }
+          }
+        },
+        {
+          "text": "The table. Put it between you and them and shove it at their knees.",
+          "roll": {
+            "trait": "strength",
+            "difficulty": 11
+          },
+          "outcomes": {
+            "successFair": {
+              "text": "It goes over into the second man's shins with the jug and both cups on it, and in a house where the whole point is quiet, the noise is practically a weapon.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "madeNoise": true
+                }
+              }
+            },
+            "successIll": {
+              "text": "Over it goes, loud and ruinous — and the oldest one simply steps over the wreck without changing pace, because he has done this in worse rooms than this.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "hope": 1,
+                "fear": 2,
+                "flags": {
+                  "madeNoise": true
+                }
+              }
+            },
+            "fail": {
+              "text": "You get it six inches and discover that a loaded oak table is a loaded oak table.",
+              "goto": "v1_window_dash",
+              "effects": {
+                "stress": 2,
+                "hp": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Nothing clever. Put your head down and go at the window.",
+          "goto": "v1_window_dash",
+          "effects": {
+            "stress": 1,
+            "hope": 1
+          }
+        },
+        {
+          "text": "Whatever is in you — the thing in the crypt, the thing you shut off — stop holding it shut.",
+          "requires": {
+            "flags": {
+              "giftStirred": true
+            }
+          },
+          "showLocked": true,
+          "lockedText": "There is nothing in you. You are a woman in a room.",
+          "goto": "v1_let_go",
+          "once": true
+        }
+      ]
+    },
+    "v1_let_go": {
+      "title": "Stop Holding It Shut",
+      "text": [
+        "You stop holding it shut.",
+        {
+          "if": {
+            "flags": {
+              "gift": "voice"
+            }
+          },
+          "text": "Two floors down, in a vault that smells of cold stone and old candle, eleven lids move.\n\nNothing comes up the stairs. It does not need to. What comes up the stairs is the *sound* — a slow grinding of stone on stone, directly beneath this house, going on and on, and the three men in this room with you stop dead and look at the floor."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "sight"
+            }
+          },
+          "text": "The next four seconds arrive early and out of order and all at once: the older man's left hand, the younger one's weight going onto his back foot, the one in the corridor beginning to turn. You watch all of it happen before any of it happens, and then it happens, and you are already not where you were."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "unmaking"
+            }
+          },
+          "text": "You are more frightened than you have ever been in your life, and you stop apologising for it.\n\nThe window frame comes apart. Not breaks — *comes apart*, glass and lead and old oak giving up all at once and going outward into the night with a sound like a held breath released, leaving a hole in the wall of Greywater Hall the size of a door."
+        },
+        {
+          "if": {
+            "flags": {
+              "gift": "breath"
+            }
+          },
+          "text": "You take hold of the oldest man's wrist, which is the last thing anyone in the room expects, and something goes out of you and into him and then comes back carrying more than it left with.\n\nHe sits down on the floor. He is not hurt. He is just suddenly, completely, eighty years old and tired past all bearing, and he says, wonderingly, *“oh, that's not fair”*, and does not get up."
+        },
+        "The room has stopped. You have perhaps two seconds of a world that does not know what to do about you.",
+        "> You have no idea what you just did. You have no idea how. The only thing you know, standing in the wreck of a guest room in your cousin-in-law's house, is that it came out of you and it was always in there and *six years*—",
+        "Go. Go now."
+      ],
+      "onEnter": {
+        "flags": {
+          "usedTheGift": true,
+          "giftKnown": true
+        },
+        "hope": 4,
+        "fear": 3,
+        "stress": 3,
+        "addExperience": {
+          "name": "I don't know what I am",
+          "bonus": 2
+        },
+        "journal": "I stopped holding it shut and something enormous happened and I do not know what I did."
+      },
+      "goto": "v1_roof",
+      "continueText": "Out"
+    },
+    "v1_window_dash": {
+      "title": "Twelve Feet of Cold Air",
+      "text": [
+        "Three strides and the sill under your hands and then nothing under you at all."
+      ],
+      "goto": "v1_roof",
+      "continueText": "Fall"
+    },
+    "v1_roof": {
+      "title": "The Kitchen Roof",
+      "text": [
+        "Twelve feet onto wet slate at an angle, and you do not land so much as arrive.",
+        "The roof takes most of it and your right side takes the rest, and you slide — gathering speed, scrabbling, taking the skin off both palms — and go off the bottom edge into the kitchen yard, into a stack of empty crates, which is the single luckiest thing that has happened to you all night.",
+        "> You lie in the broken crates for one second, looking up at a rectangle of warm light three floors above you with a man's head and shoulders in it.",
+        "> He does not shout. That is how you know how serious this is. A shout would wake the hall.",
+        "> He simply turns and says something to the room behind him, and withdraws, and the window stays lit and empty.",
+        "They are coming down the stairs. There are more of them than three. And you have perhaps ninety seconds before the first of them is in this yard."
+      ],
+      "onEnter": {
+        "hp": 1,
+        "stress": 2,
+        "flags": {
+          "outOfTheHouse": true
+        }
+      },
+      "choices": [
+        {
+          "text": "The gate. Straight across the yard, out, and run for the treeline.",
+          "goto": "v1_treeline",
+          "effects": {
+            "hope": 1,
+            "flags": {
+              "wentStraight": true
+            }
+          }
+        },
+        {
+          "text": "Not the gate — the stable. Take a horse and make distance.",
+          "roll": {
+            "trait": "instinct",
+            "difficulty": 14
+          },
+          "outcomes": {
+            "successFair": {
+              "text": "Saddleless, bridleless, on a stranger's gelding in a yard full of torchlight — but mounted, and moving, and through the gate before anyone has thought to close it.",
+              "goto": "v1_treeline",
+              "effects": {
+                "hope": 3,
+                "flags": {
+                  "tookAHorse": true
+                },
+                "journal": "I took a horse out of Greywater's yard with no saddle."
+              }
+            },
+            "successIll": {
+              "text": "You get a horse. The horse screams, the yard wakes up, and you go out of that gate with the whole household behind you knowing exactly which way you went.",
+              "goto": "v1_treeline",
+              "effects": {
+                "hope": 2,
+                "fear": 3,
+                "flags": {
+                  "tookAHorse": true,
+                  "loudExit": true
+                }
+              }
+            },
+            "fail": {
+              "text": "Horses know. This one takes one look at a bleeding woman coming fast out of the dark and will not have any part of it, and you lose thirty seconds you did not have.",
+              "goto": "v1_treeline",
+              "effects": {
+                "stress": 2,
+                "fear": 2,
+                "flags": {
+                  "lostTime": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "text": "The chapel. Get down to the crypt and tell them to hold the stair.",
+          "requires": {
+            "flags": {
+              "spokeToTheDead": true
+            }
+          },
+          "showLocked": true,
+          "lockedText": "You never went down. You do not know what is under this house.",
+          "goto": "v1_crypt_hold",
+          "once": true
+        }
+      ]
+    },
+    "v1_crypt_hold": {
+      "title": "Tell Them to Hold the Stair",
+      "text": [
+        "It is the maddest thing you will ever do and you do it at a dead run, around the outside of the house, in through the chapel door, down the stair behind the screen, into the cold and the candle-smell.",
+        "Eleven Vanes. All that patient expectant attention, sat up and waiting, for ninety years, for someone to tell them what to do.",
+        "You do not have a speech. You have about four seconds and no breath.",
+        "> “Hold the stair,” you say.",
+        "And then you go back up and out, and behind you something very large and very old begins, slowly and without any hurry at all, to do what it was told.",
+        "You are across the yard and over the wall when the screaming starts in the house. It goes on for a long time. It does not sound like fighting.",
+        "You will think about this for the rest of your life, and you will not be sorry, and the not being sorry will be the part you think about."
+      ],
+      "onEnter": {
+        "flags": {
+          "toldThemToHold": true,
+          "giftKnown": true,
+          "usedTheGift": true
+        },
+        "hope": 4,
+        "fear": 4,
+        "stress": 2,
+        "addExperience": {
+          "name": "Hold the stair",
+          "bonus": 2
+        },
+        "journal": "I told eleven dead Vanes to hold the stair and they did it. I am not sorry. That is the part I think about."
+      },
+      "goto": "v1_treeline",
+      "continueText": "Over the wall"
+    },
+    "v1_treeline": {
+      "title": "The Treeline",
+      "text": [
+        "The Greywater woods start at a dry-stone wall and do not stop for eleven miles.",
+        "You go over the wall badly, with your palms open and your right side not working properly, and the trees take you in the way water takes in a dropped stone — one moment there is a field and a burning house behind you, and the next there is nothing in the world but black trunks and the sound of your own breathing.",
+        "Behind you, dogs.",
+        "Not hunting dogs. Greywater keeps lymers for the deer and you can hear them now, two of them, and under the dogs the flat unhurried voices of men who have done this before and are not in a hurry because the woods are eleven miles across and a woman in wedding shoes is a woman in wedding shoes.",
+        {
+          "if": {
+            "hasItem": "good_boots"
+          },
+          "text": "You are not in wedding shoes. You chose those boots yourself three years ago in an act of small rebellion nobody noticed, and tonight they are going to be the reason you live."
+        },
+        {
+          "if": {
+            "lacksItem": "good_boots"
+          },
+          "text": "You are in wedding shoes. Silk, thin-soled, dyed to match a dress you are also still wearing. Eleven miles."
+        },
+        "> Somewhere behind you, in a hall full of two hundred witnesses, your husband is explaining that his wife has had rather too much and has gone up to lie down.",
+        "> He has all night to be believed.",
+        "> You have all night to be somewhere else."
+      ],
+      "aside": "End of Session One.",
+      "goto": "v2_flight",
+      "continueText": "Session Two — The Long Green Dark"
+    }
+  }
+}

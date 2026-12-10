@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of the Umbra</title>
+<meta name="claude:search" content="A dark fantasy branching narrative RPG played in the browser: you choose a character, read atmospheric prose, and pick choices that set flags and change later scenes. It uses Daggerheart duality dice — two d12, one Hope and one Fear — with five outcome branches per roll, plus Hope, Fear, Stress and HP tracked in a side rail. Four sessions and seven endings, in an ash-and-ember dark theme. Like a text adventure, interactive fiction, choose-your-own-adventure or visual novel without pictures.">
+<meta name="description" content="A branching Daggerheart story in the Age of Umbra. Six souls came back from the grave arguing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <!-- ===== narration column ===== -->
+  <main class="stage" id="stage" data-mode="boot">
+    <figure class="scenery" id="scenery" hidden></figure>
+
+    <header class="stagehead">
+      <p class="chapter" id="chapter-title"></p>
+      <h1 class="scene" id="scene-title">Loading…</h1>
+    </header>
+
+    <div class="prose" id="prose"></div>
+
+    <div class="choices" id="choices"></div>
+
+    <ul class="notes" id="notes" aria-live="polite"></ul>
+  </main>
+
+  <!-- ===== character rail ===== -->
+  <aside class="rail">
+    <div class="stats">
+      <div class="stat stat--hope">
+        <b id="stat-hope">2</b><label>Hope</label>
+      </div>
+      <div class="stat stat--fear">
+        <b id="stat-fear">2</b><label>Fear</label>
+      </div>
+      <div class="stat stat--stress">
+        <b id="stat-stress">0/6</b><label>Stress</label>
+      </div>
+      <div class="stat stat--hp">
+        <b id="stat-hp">0/6</b><label>HP</label>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet"></div>
+
+    <footer class="railfoot">
+      <button id="btn-restart" class="tinybtn" type="button">Start over</button>
+    </footer>
+  </aside>
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/main.js"></script>
+<script type="module">
+  document.getElementById('btn-restart').addEventListener('click', () => {
+    if (confirm('Abandon this run and start over?')) window.__umbra.reset();
+  });
+</script>
+</body>
+</html>

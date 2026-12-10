@@ -1,0 +1,84 @@
+{
+  "title": "Echoes of the Umbra",
+  "seals": true,
+  "_comment": "Each campaign is self-contained: its own characters, chapters, endings, dice system and stat names. Adding a whole new story is adding one entry here.",
+  "campaigns": [
+    {
+      "id": "umbra",
+      "title": "Echoes of the Umbra",
+      "kicker": "Act One · Tier 1",
+      "blurb": "You wake in a necromancer's ossuary standing over your own grave, and the man who raised you writes you off as a clerical error. Four sessions, seven endings.",
+      "length": "~25 min",
+      "system": "duality",
+      "castTitle": "Six Came Back Arguing",
+      "castBlurb": "The Grave-Steward's ledger has six names in it that will not sit still. Choose one. You will not be told why you were selected, because the man who selected you was working from a list he did not write.",
+      "start": "s1_waking",
+      "characters": "story/characters.json",
+      "endings": "story/endings.json",
+      "chapters": [
+        {
+          "id": "session-01",
+          "file": "story/act1-session1.json"
+        },
+        {
+          "id": "session-02",
+          "file": "story/act1-session2.json"
+        },
+        {
+          "id": "session-03",
+          "file": "story/act1-session3.json"
+        },
+        {
+          "id": "session-04",
+          "file": "story/act1-session4.json"
+        },
+        {
+          "id": "core-death",
+          "file": "story/core-death.json"
+        }
+      ]
+    },
+    {
+      "id": "oath",
+      "title": "The Vial and the Oath",
+      "kicker": "Act One · The Omen System",
+      "blurb": "Your husband tried to have you killed at his cousin's wedding. You went out of a window. Eleven days later you are walking to a dead city beside a man who has never told you a lie and never told you the truth.",
+      "length": "~45 min",
+      "system": "omen",
+      "stats": {
+        "hope": "Resolve",
+        "fear": "Dread",
+        "stress": "Strain",
+        "hp": "Wounds"
+      },
+      "castTitle": "Who Were You, Before?",
+      "castBlurb": "All four of these are Lilith. What differs is who she was before House Vane, and what she has been carrying for six years without ever once putting the pieces in a row.",
+      "start": "v1_hall",
+      "characters": "story/oath-characters.json",
+      "endings": "story/oath-endings.json",
+      "companions": "story/oath-companions.json",
+      "chapters": [
+        {
+          "id": "oath-00",
+          "file": "story/oath-00-edge.json"
+        },
+        {
+          "id": "oath-01",
+          "file": "story/oath-01-window.json"
+        },
+        {
+          "id": "oath-02",
+          "file": "story/oath-02-forest.json"
+        },
+        {
+          "id": "oath-03",
+          "file": "story/oath-03-harrowgate.json"
+        },
+        {
+          "id": "oath-04",
+          "file": "story/oath-04-crossroads.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "id": "oath-04",
+  "title": "The Crossroads",
+
+  "scenes": {
+
+    "v4_road": {
+      "title": "Nine Days On",
+      "text": [
+        "The worst road in the world turns out to be mostly boredom, which nobody warns you about.",
+        "Nine days of walking. Cold mornings, bad feet, a stew every night out of one pot. Two villages that were still villages. One that was not, and which you went around at a distance of a mile without discussing it.",
+        "You have learned things. Not from asking — you have tried asking and it does not work on these people — but from nine days of eating out of the same pot.",
+        { "if": { "hasCompanion": "sorrel" }, "text": "Sorrel will not let anyone else carry her satchel and sleeps with her hand on it." },
+        { "if": { "hasCompanion": "cadoc" }, "text": "Cadoc has said eleven words in nine days and four of them were *I'll take that watch*." },
+        { "if": { "hasCompanion": "wren_oath" }, "text": "Gilly talks constantly and is nineteen and nobody has yet managed to say the thing they all want to say to her." },
+        { "if": { "hasCompanion": "ferrant" }, "text": "Ser Ferrant is unfailingly courteous, takes the worst watch without being asked, and has twice been first to spot a thing on the road. He is, by any measure, the best of them." },
+        { "if": { "hasCompanion": "noose" }, "text": "Noose laughs at things that are not funny and has not once asked where they are going, which is either incuriosity or the opposite." },
+        { "if": { "hasCompanion": "bell" }, "text": "Bell has not eaten. You have watched for nine days and Bell has not eaten, and nobody else appears to have noticed, and you have stopped bringing it up." },
+        "And Uthred checks his inside pocket every twenty minutes and does not know he is doing it.",
+        "> Tonight you are camped at a crossroads where the Fenn road meets the old north way, two days short of Aurelene, close enough that the sky in the south has a wrongness to it after dark that nobody comments on.",
+        "> There is a milestone. Somebody has knocked the top off it.",
+        "You have an evening. Use it."
+      ],
+      "aside": "Last quiet night. Everything after this is the end of the act.",
+      "choices": [
+        {
+          "text": "Sit with Uthred by the fire.",
+          "goto": "v4_fire",
+          "once": true
+        },
+        {
+          "text": "Try, one more time, to get a straight answer out of one of them.",
+          "requires": { "minCompanions": 1 },
+          "goto": "v4_company",
+          "once": true
+        },
+        {
+          "text": "Go off alone and find out what you are.",
+          "goto": "v4_alone",
+          "once": true
+        },
+        {
+          "text": "Look at the vial again while he is asleep.",
+          "goto": "v4_steal_look",
+          "once": true
+        },
+        {
+          "text": "Sleep. Something wakes you before dawn.",
+          "requires": { "visitedAnyOf": { "scenes": ["v4_fire", "v4_company", "v4_alone", "v4_steal_look"], "min": 2 } },
+          "showLocked": true,
+          "lockedText": "Not yet. This is the last quiet night there is.",
+          "goto": "v4_ambush"
+        }
+      ]
+    },
+
+    "v4_fire": {
+      "title": "The Fire",
+      "text": [
+        "He is sitting with his back against the broken milestone and he makes room without being asked.",
+        "For a while neither of you says anything, which with him is comfortable, which you have stopped finding surprising.",
+        "“Can I ask you something,” you say, “and you can say no.”",
+        "“That's the arrangement.”",
+        "> “If the magister's wrong. If you open that in the mint and it isn't what he says it is.”",
+        "He is quiet for a long time.",
+        "“Then I've killed everyone in Aurelene who's still alive,” he says. “There's four or five thousand, they reckon. Hiding in cellars. Been hiding eight weeks.”",
+        "> “And you're going to do it anyway.”",
+        "> “I'm going to do it anyway.”",
+        "He turns his cup around, which is a thing he does.",
+        "“I've thought about it every day since Harrowgate,” he says. “And what I keep coming back to is: I've got no way to test it, and no time to find one, and in two days the host walks into that city and dies in the streets. So it's a bad bottle and thirty thousand dead, or it's a good bottle and it's over.”",
+        "“That's not a choice. That's a coin.”",
+        "“Aye,” he says. “It's a coin. But somebody's got to be the one that flips it, and it may as well be a man with nothing behind him.”",
+        "> *A man with nothing behind him.*",
+        "> He says it easily. It is the single most practised sentence you have ever heard him say, and you have spent six years in a house where everything was practised, and you know the sound.",
+        "You let it go. You will think about that later and you will not forgive yourself for letting it go."
+      ],
+      "onEnter": { "flags": { "nothingBehindHim": true }, "hope": 2, "fear": 2 },
+      "goto": "v4_road",
+      "continueText": "Sit a while longer"
+    },
+
+    "v4_company": {
+      "title": "Nine Days and Nothing",
+      "text": [
+        "You try. You have been trying for nine days and tonight you try properly, going round the fire one at a time with the open friendly questions that work on everybody.",
+        "They work on nobody here.",
+        { "if": { "hasCompanion": "sorrel" }, "text": "Sorrel says she was a midwife at Fenn and changes the subject so smoothly you do not notice for an hour that she has done it." },
+        { "if": { "hasCompanion": "cadoc" }, "text": "Cadoc says “quarry”, which is true, and is also the entire answer." },
+        { "if": { "hasCompanion": "wren_oath" }, "text": "Gilly tells you absolutely everything about herself for forty minutes and at the end of it you know her dog's name and nothing else." },
+        { "if": { "hasCompanion": "ferrant" }, "text": "Ser Ferrant tells you about his training, his horse, his first campaign and his opinions on the host at Calder Moor, charmingly and at length, and declines — courteously, twice — to say which house he served." },
+        { "if": { "hasCompanion": "noose" }, "text": "Noose says, cheerfully, “you don't want to know, missus,” and goes to sleep, and he is not wrong." },
+        { "if": { "hasCompanion": "bell" }, "text": "Bell looks at you for eleven seconds without blinking and then turns away, and that is the whole exchange, and it is somehow the most informative one." },
+        "> Here is what you actually have: four people you are going to walk into a dead city beside, and you could not tell a stranger one true thing about any of them.",
+        "You picked them in a market square off nothing but faces. You are going to find out what they are at exactly the moment it matters and not a moment before, and so is Uthred, and so are they.",
+        "That is not a mistake you made. That is just what people are."
+      ],
+      "onEnter": { "hope": 1, "stress": 1 },
+      "goto": "v4_road",
+      "continueText": "Let them be"
+    },
+
+    "v4_alone": {
+      "title": "Find Out What You Are",
+      "text": [
+        "You go two hundred yards up the old north way, out of the firelight, and stand in the dark on purpose for the first time since the Greywater woods.",
+        "Nine days you have been not thinking about this. Nine days of being Mara Sedge or Anneth Carrow or just Lilith, a woman on a road, carrying nothing.",
+        "Right. So.",
+        { "if": { "flags": { "gift": "voice" } }, "text": "You stand still and you stop pretending you cannot feel them.\n\nThere is a burial ground three-quarters of a mile east behind a hedge. There are two people under the crossroads itself, which is what crossroads are for and why nobody likes them. There is something very large and very confused eleven miles south, and beyond that, at the edge of what you can feel, there is **Aurelene** — and it is not a city, it is a *weight*, it is a pressure on that whole side of your mind like standing beside the sea.\n\nAnd all of it, every single one of them, from the two under the crossroads to the thing that is a city, turns toward you the moment you stop pretending.\n\nWaiting to be told." },
+        { "if": { "flags": { "gift": "sight" } }, "text": "You stand still and you stop flinching away from it, and let the thing that has been arriving early all your life arrive properly.\n\nIt is not the future. You understand that now. It is not prophecy and it is not a vision. It is simply that you are *slightly ahead*, by a second or two, always, and you have spent thirty-one years apologising for it and calling it nerves.\n\nTwo seconds is not much.\n\nTwo seconds is the difference between a woman who drinks the wine and a woman who does not." },
+        { "if": { "flags": { "gift": "unmaking" } }, "text": "You stand still and you let yourself be frightened on purpose, which you have been training out of yourself since you were nine.\n\nThe hedge beside you comes apart. Not burns, not falls — *unmakes*, forty feet of blackthorn going to grey dust in the time it takes to breathe out, and the smell afterwards is the smell of a room where something has been very recently taken away.\n\nYou look at your own hands in the dark for a long time.\n\nAldric knew. That is the thought that arrives and will not leave. Aldric lived with this for six years and one day he worked out what it was and then he asked a man which rooms had the long drop." },
+        { "if": { "flags": { "gift": "breath" } }, "text": "You stand still and you stop being polite about it.\n\nEverything alive within forty feet of you lights up like lamps. A fox under the hedge. Beetles in the grass, hundreds of them, each one a small warm nothing. The horses picketed back at the camp. Six people around a fire — five bright and steady and one of them, Bell, not there at all, which is a thing you are going to have to deal with eventually.\n\nAnd you could take any of it. That is not a temptation; it is a fact, sitting in your hands, as plain as the weight of a cup.\n\nYou take nothing. You stand in a hedge in the dark for twenty minutes deciding not to, and then you go back to the fire, and nobody knows you have just had the most important conversation of your life." },
+        "> Six years in a drawer.",
+        "> You are going to need to be very careful about who finds out, and you are two days from a city where it will not be possible to be careful."
+      ],
+      "onEnter": {
+        "flags": { "giftKnown": true, "knowsHerself": true },
+        "hope": 4, "fear": 2,
+        "addExperience": { "name": "I know what I am now", "bonus": 2 },
+        "journal": "I went out into the dark and stopped pretending. I know what I am. I do not know what to do with it."
+      },
+      "goto": "v4_road",
+      "continueText": "Go back to the fire"
+    },
+
+    "v4_steal_look": {
+      "title": "While He Sleeps",
+      "text": [
+        "He sleeps on his back with one hand across the inside pocket, which makes it difficult, and which also tells you something about nine days of checking it.",
+        "You get it out. You are not proud of how easily. Six years of a house where you had to know things nobody would tell you has left you with a set of skills no one ever taught you on purpose.",
+        "A finger-length of glass. Wax seal, unbroken. Contents the colour of nothing.",
+        { "if": { "flags": { "suspectsTheVial": true } }, "text": "And the same response as in the kitchen, immediate and awful: the part of you that the dead answer to, recognising kin." },
+        { "if": { "not": { "flags": { "suspectsTheVial": true } } }, "text": "And now that you are holding it, with nine days of road in you and the thing in you awake — now, for the first time, you feel it.\n\nIt is not a solvent. Whatever is in this bottle is not a *cure* for anything; it is a very great deal of something, folded up very small, and the part of you that noticed eleven Vanes through two floors of stone looks at it and finds it *familiar*." },
+        "You could open it here. You could put it in the fire. You could walk two hundred yards and bury it and say nothing.",
+        "You could also be a frightened woman who has not slept properly in nine days, wrecking the only plan anyone has, on a feeling.",
+        "> In his sleep, Uthred's hand moves to the empty pocket and finds it empty and he makes a small unhappy sound without waking."
+      ],
+      "onEnter": { "flags": { "suspectsTheVial": true, "heldItAgain": true }, "fear": 2, "stress": 2 },
+      "choices": [
+        {
+          "text": "Put it back. Exactly where it was. You are not certain enough to decide this for thirty thousand people.",
+          "goto": "v4_road",
+          "effects": { "hope": 2, "flags": { "putItBack": true } }
+        },
+        {
+          "text": "Take it. Not destroy it — take it. Then the coin is yours to flip.",
+          "goto": "v4_road",
+          "effects": {
+            "addItem": "the_vial", "hope": 2, "fear": 3,
+            "flags": { "stoleTheVial": true },
+            "journal": "I took the vial out of his coat while he slept."
+          }
+        },
+        {
+          "text": "Wake him. Put it in his hand and tell him what you felt, again, properly.",
+          "goto": "v4_wake_him",
+          "once": true
+        }
+      ]
+    },
+
+    "v4_wake_him": {
+      "title": "Wake Him",
+      "text": [
+        "You wake a sleeping lawman by holding out the thing you have just taken out of his coat, which is a decision.",
+        "He does not shout. He looks at the vial, and then at you, and sits up slowly.",
+        "You tell him. Properly this time — not the careful kitchen version with the edges filed off, but the whole thing: the crypt under Greywater, the eleven of them sitting up, the hollow in the woods and the dogs that would not come down, and what happened in your hands when you picked that bottle off his table.",
+        "It takes a long time. He does not interrupt once.",
+        "> At the end of it he says: “Right.”",
+        "> And then: “Why didn't you tell me nine days ago?”",
+        "> “Because you'd have thought I was mad.”",
+        "> “I'd have thought you were frightened,” he says. “Which you are. Those aren't the same and I'd not have mixed them up.”",
+        "He turns the vial over once and gives it back to you, which you were not expecting at all.",
+        "“You carry it,” he says. “You're the one who can feel the thing. If you tell me to put it in the river, I'll put it in the river, and I'll have to live with thirty thousand men on Calder Moor, and that's mine to live with and not yours.”",
+        "> “Why would you do that?”",
+        "> He is quiet for a moment.",
+        "> “Because I've been carrying it nine days on an old man's word,” he says. “And I've never once liked him. And I didn't want to say that out loud, because it's not a reason, it's a feeling about a person.” He almost smiles. “You taught me that was worth saying out loud. In a kitchen. Before you knew me.”"
+      ],
+      "onEnter": {
+        "flags": { "toldHimEverything": true, "heTrustsYou": true },
+        "addItem": "the_vial",
+        "hope": 4, "clearStress": true,
+        "addExperience": { "name": "He gave it to me", "bonus": 2 },
+        "journal": "I told Uthred everything and he gave me the vial and said he never liked the magister."
+      },
+      "goto": "v4_road",
+      "continueText": "Try to sleep"
+    },
+
+    "v4_ambush": {
+      "title": "Before Dawn",
+      "text": [
+        "What wakes you is the horses — not a noise they make, the noise they stop making.",
+        "> Riders on the Fenn road. Six of them, coming up in the grey, not hurrying, in the manner of men who have known exactly where you were for two days.",
+        "> Livery. You know it before you can see it properly, the way you know a voice through a wall.",
+        "> Two keys crossed over a closed door.",
+        "They come into the firelight and the lead one takes his helm off and it is the older man from the bedroom at Greywater Hall, with a healing break across the bridge of his nose, and he looks at you the way a man looks at a job that has gone on longer than he allowed for.",
+        "> “My lady,” he says. “You've led us a dance.”",
+        "Uthred is up. Uthred is between you and them, and he has not drawn, and his voice when it comes is a thing you have not heard before — flat, carrying, the voice of a man giving an order to people who are going to obey it.",
+        "> “Six of you on eight of us, at dawn, on open ground. Go home.”",
+        "> And the older man looks at him. And something happens in his face.",
+        "> “…*Sir* Uthred?”"
+      ],
+      "onEnter": { "flags": { "ambushed": true, "sirUthred": true }, "fear": 3 },
+      "aside": "Nobody has time to deal with that sentence. That is the point of it.",
+      "choices": [
+        {
+          "text": "Fight. Deal with the word *sir* when there are fewer people on horses.",
+          "goto": "v4_fight",
+          "effects": { "flags": { "foughtFirst": true } }
+        },
+        {
+          "text": "“Sir?” Say it out loud. Now. In front of everyone.",
+          "goto": "v4_say_it",
+          "once": true
+        },
+        {
+          "text": "Step out from behind him and face them yourself.",
+          "goto": "v4_face_them",
+          "once": true
+        }
+      ]
+    },
+
+    "v4_say_it": {
+      "title": "Sir",
+      "text": [
+        "“*Sir* Uthred,” you say.",
+        "Nobody moves. Six horsemen and eight people on foot and a fire going out, and the whole crossroads waits.",
+        "Uthred does not turn around. He keeps his eyes on the riders, and he says — clearly, so that everyone can hear it, because he has never once lied to you and is not going to start at the worst possible moment:",
+        "> “Aye.”",
+        "> “Sir Uthred Odell. Sworn of the Thrice-Given Word. Hearth-knight of the Vane estates, eleven years.”",
+        "> A pause.",
+        "> “To your husband's father, and then to your husband.”",
+        "The older man on the horse is actually, visibly, relieved. He thinks this is over.",
+        "He is the only one who does."
+      ],
+      "onEnter": {
+        "flags": { "oathRevealed": true, "revealedByAsking": true },
+        "fear": 4, "stress": 3,
+        "journal": "Uthred is Sir Uthred Odell. Sworn of the Thrice-Given Word. Eleven years a hearth-knight of House Vane. Sworn to my husband."
+      },
+      "goto": "v4_fight",
+      "continueText": "And then the first arrow"
+    },
+
+    "v4_face_them": {
+      "title": "Step Out",
+      "text": [
+        "You come out from behind the sheriff of Harrowgate and stand on open ground in front of six of your husband's men at dawn, which is a thing the woman at the wedding could not have done.",
+        "“He sent six,” you say. “He sent three the first time.”",
+        "The older man inclines his head, conceding the point with something that is almost professional courtesy.",
+        "“He did, my lady.”",
+        "“And what are your orders?”",
+        "> “Bring you home.”",
+        "> “And if I won't come?”",
+        "> He does not answer that, which is the answer, and everybody at this crossroads knows it."
+      ],
+      "onEnter": { "hope": 3, "fear": 2, "flags": { "facedThem": true } },
+      "goto": "v4_fight",
+      "continueText": "And then the first arrow"
+    },
+
+    "v4_fight": {
+      "title": "The Crossroads",
+      "text": [
+        "It starts the way these things start, which is badly and all at once and without anybody deciding.",
+        "> Six mounted men against eight on foot at a crossroads in the grey light, and here is the thing nobody tells you about a fight: you do not see it. You get fragments. A horse's shoulder. Somebody's back. The extraordinary noise.",
+        "What you will remember afterwards is not the fighting.",
+        "What you will remember is that you watched four strangers you chose off their faces in a market square become, in the space of ninety seconds, entirely themselves."
+      ],
+      "aside": "Here is where you find out what you picked.",
+      "choices": [
+        {
+          "text": "Fight. Whatever you have — use it.",
+          "roll": { "trait": "instinct", "difficulty": 14, "experience": "I know what I am now" },
+          "outcomes": {
+            "triumph": {
+              "text": "You do not decide to do it. It comes out of you the way the scream came out at Greywater, and two of the horses go over backwards, and the men on them do not get up, and the rest of it is noise.",
+              "goto": "v4_after",
+              "effects": { "hope": 3, "flags": { "usedItInTheOpen": true, "wonClean": true }, "journal": "I used it in front of everyone." }
+            },
+            "successFair": {
+              "text": "You are two seconds ahead of everything, or the dead at the crossroads sit up, or a horse comes apart under its rider — whatever it is you are, it is enough, and it is the reason this goes the way it goes.",
+              "goto": "v4_after",
+              "effects": { "hope": 2, "flags": { "usedItInTheOpen": true } }
+            },
+            "successIll": {
+              "text": "It works and everybody sees it, and when it is over there is a pause in which eight people look at you and nobody says anything at all, and that pause is going to be in every conversation you have for the rest of this journey.",
+              "goto": "v4_after",
+              "effects": { "hope": 1, "fear": 3, "stress": 2, "flags": { "usedItInTheOpen": true, "theyAllSaw": true } }
+            },
+            "fail": {
+              "text": "Nothing comes. You stand in the middle of a fight with your hands open and the great unrealised thing inside you does absolutely nothing at all, and a horse puts you on the ground.",
+              "goto": "v4_after",
+              "effects": { "hp": 3, "stress": 3, "fear": 2 }
+            },
+            "ruin": {
+              "text": "Something comes, and it is not what you wanted, and it does not stop when you want it to.\n\nWhen it is over, one of the people standing too close to you is also on the ground, and they were on your side.",
+              "goto": "v4_after",
+              "effects": { "hp": 2, "stress": 3, "fear": 4, "flags": { "itGotAway": true }, "journal": "It got away from me and one of ours went down." }
+            }
+          }
+        },
+        {
+          "text": "Don't fight. Get to Uthred and watch what he does.",
+          "goto": "v4_watch_fight",
+          "once": true
+        }
+      ]
+    },
+
+    "v4_watch_fight": {
+      "title": "Watch What He Does",
+      "text": [
+        "You do not fight. You get behind the broken milestone and you watch Sir Uthred Odell, Sworn of the Thrice-Given Word, hearth-knight of the Vane estates for eleven years.",
+        "> He is not a sheriff with a sword.",
+        "> He goes through six mounted men the way a millwheel goes through water — not fast, not showy, no wasted motion anywhere in it, and he is talking the entire time. Giving orders. Names. *Left. Cadoc, hold. Down.* He has done this with a company behind him a hundred times and his mouth does it without his permission.",
+        "And twice — you see it twice — he has a man cold and does not take him.",
+        "He puts them down. He does not finish them. Six of your husband's men and he breaks four of them and kills none, and at the end he is standing in the middle of a crossroads full of groaning people with his sword down at his side, breathing hard, looking at the older man from the bedroom at Greywater Hall, who is sitting in the mud holding his arm.",
+        "> “Go home, Tam,” he says.",
+        "> *Tam.* He knows his name."
+      ],
+      "onEnter": {
+        "flags": { "sawHimFight": true, "knowsHisName": true, "oathRevealed": true },
+        "hope": 2, "fear": 3,
+        "journal": "He went through six men without killing one and he knew the lead man's name. Tam."
+      },
+      "goto": "v4_after",
+      "continueText": "After"
+    },
+
+    "v4_after": {
+      "title": "Ninety Seconds Later",
+      "text": [
+        "It is over in about ninety seconds, which is the other thing nobody tells you.",
+        "The riders are down or gone. Somebody is making a noise that will be in your head for years. The sun is coming up and nobody has noticed.",
+        "And one at a time, in the grey light, the strangers you picked in a market square stop being strangers.",
+        { "if": { "flags": { "itGotAway": true } }, "text": "One of yours is on the ground and it was not the riders who put them there." }
+      ],
+      "aside": "This is what you chose. You had no way of knowing, and now you do.",
+      "choices": [
+        { "text": "Sorrel.", "requires": { "hasCompanion": "sorrel" }, "goto": "v4_rev_sorrel", "once": true },
+        { "text": "Cadoc.", "requires": { "hasCompanion": "cadoc" }, "goto": "v4_rev_cadoc", "once": true },
+        { "text": "Gilly.", "requires": { "hasCompanion": "wren_oath" }, "goto": "v4_rev_gilly", "once": true },
+        { "text": "Ser Ferrant.", "requires": { "hasCompanion": "ferrant" }, "goto": "v4_rev_ferrant", "once": true },
+        { "text": "Noose.", "requires": { "hasCompanion": "noose" }, "goto": "v4_rev_noose", "once": true },
+        { "text": "Bell.", "requires": { "hasCompanion": "bell" }, "goto": "v4_rev_bell", "once": true },
+        {
+          "text": "And then Uthred.",
+          "goto": "v4_oath",
+          "requires": { "visitedAnyOf": { "scenes": ["v4_rev_sorrel", "v4_rev_cadoc", "v4_rev_gilly", "v4_rev_ferrant", "v4_rev_noose", "v4_rev_bell"], "min": 2 } },
+          "showLocked": true,
+          "lockedText": "Look at your people first."
+        }
+      ]
+    },
+
+    "v4_rev_sorrel": {
+      "title": "Sorrel",
+      "text": [
+        "She works on the wounded with her sleeves pinned back and her hands steady, and she is humming. Not nervously. The way a person hums at a task they have done a thousand times.",
+        "Somebody on the ground has stopped breathing and she brings them back, and she is *fast* about it, and it is its own kind of terrible to watch.",
+        "Her sleeve has ridden up. On the inside of her wrist there is a surgeon's ink: the mark of the Third Host.",
+        "The Third Host was broken at Aurelene nine years ago and nobody walked out of it.",
+        "She catches you looking. She does not stop humming.",
+        "> Later, when she has a moment, she says — not to you exactly, to the air — *“I knew what that bottle was the minute he said the word solvent.”*",
+        "> And then: *“That's why I came.”*"
+      ],
+      "onEnter": { "revealCompanion": "sorrel", "hope": 2, "flags": { "sorrelKnows": true } },
+      "goto": "v4_after",
+      "continueText": "Who else"
+    },
+
+    "v4_rev_cadoc": {
+      "title": "Cadoc",
+      "text": [
+        "He did not move until something came at him, and then he moved once, and three of them stopped.",
+        "Afterwards he sits down heavily and starts cleaning the maul, and you see that he is bleeding from the arm, the side and above the eye, and every single one of those wounds is on the front of him and none of them needed to happen.",
+        "“You could have hit them first,” somebody says.",
+        "He thinks about it for a long time.",
+        "> “No,” he says.",
+        "That is the whole conversation. Whatever he did before the quarry, he decided afterwards never to be the one who starts it, and he is going to bleed for that decision for the rest of his life, and he has made his peace with the arithmetic."
+      ],
+      "onEnter": { "revealCompanion": "cadoc", "hope": 2 },
+      "goto": "v4_after",
+      "continueText": "Who else"
+    },
+
+    "v4_rev_gilly": {
+      "title": "Gilly",
+      "text": [
+        "Eleven arrows.",
+        "She counted them out loud as she loosed — *one, two, three* — in a flat bored voice like a girl counting stock, and when it was over there were eleven of them down and she was still standing with the bow half-drawn and nothing left to put in it.",
+        "Then she sits down in the mud and shakes for an hour.",
+        "You sit with her, because nobody else will. She does not want to be touched and she does not want you to leave, and those are both true at once and you manage it somehow.",
+        "> She is the best shot in this column and she is nineteen and she should not be here, and none of those cancel out."
+      ],
+      "onEnter": { "revealCompanion": "wren_oath", "hope": 2, "stress": 1 },
+      "goto": "v4_after",
+      "continueText": "Who else"
+    },
+
+    "v4_rev_ferrant": {
+      "title": "Ser Ferrant",
+      "text": [
+        "He fights beautifully. That is the word for it, and it is not a compliment — there is nothing wasted and nothing felt, a man doing a trade he is very good at.",
+        "Afterwards he cleans his blade, and the surcoat rides up, and underneath it, stitched where a man puts the thing he actually serves, there is a crest.",
+        "> Two keys crossed over a closed door.",
+        "You have slept under that crest. You have eaten under it for six years.",
+        "He sees you see it. He does not reach for anything. He straightens up and gives you a small, correct, entirely sincere bow.",
+        "> “My lady,” he says. “I was to see you came to no harm on the road.”",
+        "> “By whom?”",
+        "> “By your husband.”",
+        "And the awful thing — the thing you will turn over for weeks — is that he is telling the truth, and he has been telling it all along, and he genuinely does not seem to understand why you have gone white.",
+        "He did not follow you from Harrowgate.",
+        "He was *waiting* at Harrowgate."
+      ],
+      "onEnter": {
+        "revealCompanion": "ferrant",
+        "flags": { "ferrantRevealed": true, "aldricKnewAllAlong": true },
+        "fear": 4, "stress": 2,
+        "journal": "Ferrant wears my husband's crest under his surcoat. He was waiting at Harrowgate before I got there."
+      },
+      "goto": "v4_after",
+      "continueText": "Who else"
+    },
+
+    "v4_rev_noose": {
+      "title": "The Man Called Noose",
+      "text": [
+        "He fights like a man settling something, and when it is done he is laughing — not cruelly, just the high strange laugh of someone whose body has run out of other options.",
+        "Later, by the fire, unprompted, he tells you what he was in for.",
+        "Four men. In the Watch barracks. The night Aurelene fell.",
+        "He tells it plainly and without excuse, and he says they were already turned when he did it, and you believe him.",
+        "> You also notice that he stops the story one sentence before it is finished, and goes to sleep.",
+        "> The unfinished sentence is the whole of him.",
+        "He is the only person in this column who has been inside Aurelene since it fell. He knows the dead quarter, which streets they do not use, where the wall is thin.",
+        "Uthred unlocked a door for this man. Uthred knew all of that when he did it."
+      ],
+      "onEnter": { "revealCompanion": "noose", "hope": 3, "flags": { "nooseKnowsTheCity": true } },
+      "goto": "v4_after",
+      "continueText": "Who else"
+    },
+
+    "v4_rev_bell": {
+      "title": "Bell",
+      "text": [
+        "A sword goes through where they are standing and nothing happens.",
+        "You see it. You see it twice, and both times your eye slides off the middle of the moment the way a hand slides off wet glass.",
+        "Afterwards they come and sit down in front of you, close, uninvited, and look at you with the frank unembarrassed attention of a cat.",
+        "> “There,” they say.",
+        "It is the first word Bell has spoken in nine days.",
+        "> “That's what you are.”",
+        "They will not explain. They look extremely satisfied. They were never following this column.",
+        "They have been following *you*, since Harrowgate, and they have just had something confirmed."
+      ],
+      "onEnter": { "revealCompanion": "bell", "hope": 1, "fear": 3, "flags": { "bellKnows": true } },
+      "goto": "v4_after",
+      "continueText": "Who else"
+    },
+
+    "v4_oath": {
+      "title": "The Thrice-Given Word",
+      "text": [
+        "And then Uthred.",
+        "He is sitting on the broken milestone with his forearms on his knees and his sword across them, and he has been waiting for you to come to him, and he does not make you ask.",
+        "> “Eleven years,” he says. “Hearth-knight of the Vane estates. Sworn of the Thrice-Given Word, which is an order of nine men, of which I was the least. Sworn to your husband's father, and when he died, to your husband.”",
+        "> “I left four years ago. I never broke the oath — you can't, that's rather the point of it — I just stopped being somewhere he needed me, and he let me go, and I went and painted a sign in a town of four hundred people.”",
+        "“You knew who I was,” you say. “On the bridge.”",
+        "> “I knew your name the second you said it.”",
+        "> “And you said nothing.”",
+        "> “I said I'd not lie to you,” he says. “And I didn't. Not once, not in anything. I told you there was a door and I told you I'd not open it, and I said it straight out so you'd know it was there.”",
+        "And the worst of it, the absolute worst of it, standing in the mud at a crossroads two days from Aurelene, is that this is *true*.",
+        "He told you. On the first morning, over eggs, he looked you in the face and said: *I'll tell you anything you ask me about this town, this war, that sign, or what I had for dinner. I'll not lie to you once. But I'm not going to tell you about before.*",
+        "He put the door in front of you and described it and you walked past it for nine days.",
+        "> “Why did you help me?”",
+        "> He is quiet for a while.",
+        "> “Because he sent men to a wedding,” he says. “And a man I gave my word to doesn't do that. So either I was wrong about him for eleven years, or he's not the man I swore to anymore.”",
+        "> “And I can't work out which it is. And I've been walking nine days trying to, and in two days I've got to go into a dead city, and I would very much like to have that settled first.”",
+        "He looks up at you.",
+        "> “So. You tell me what you want to do about me. And whatever it is, that's what happens.”"
+      ],
+      "onEnter": {
+        "flags": { "oathRevealed": true, "theConversation": true },
+        "fear": 2, "stress": 2,
+        "addExperience": { "name": "He told me there was a door", "bonus": 2 },
+        "journal": "Uthred: eleven years sworn to House Vane. He knew my name on the bridge. He never lied — he told me there was a door and I walked past it for nine days."
+      },
+      "goto": "v4_crossroads",
+      "continueText": "The crossroads"
+    },
+
+    "v4_crossroads": {
+      "title": "Two Roads and a Bottle",
+      "text": [
+        "So here you are, at an actual crossroads, which is almost too neat.",
+        "The Fenn road goes south-east to Aurelene: two days, a dead city, a bottle that a nice old man swears is the end of the war.",
+        "The old north way goes to Calder Moor: four days, thirty thousand men and nine of the lesser gods walking with them, who march at the turn of the month and who nobody can warn in time unless somebody starts now.",
+        "And there is a man sitting on a broken milestone waiting to be told what he is.",
+        { "if": { "flags": { "ferrantRevealed": true } }, "text": "And there is a knight in your husband's livery standing eight feet away, who has done nothing wrong, who saved two of your people an hour ago, and who will write to Greywater Hall the moment there is a post road." },
+        { "if": { "hasItem": "the_vial" }, "text": "And the vial is in your pocket, because he gave it to you." },
+        { "if": { "lacksItem": "the_vial" }, "text": "And the vial is in his coat, in the inside pocket, which he has checked twice since the fighting stopped." },
+        "> Six years ago you were handed a seating plan and told where to sit.",
+        "> Nobody is telling you anything now."
+      ],
+      "aside": "This is the end of the act. What you choose here is what the next one is about.",
+      "choices": [
+        {
+          "text": "Aurelene. Keep going. Open the bottle and find out.",
+          "goto": "ending:the_coin",
+          "effects": { "flags": { "choseAurelene": true } }
+        },
+        {
+          "text": "Calder Moor. Turn north and warn thirty thousand men about a magister nobody has checked.",
+          "goto": "ending:the_warning",
+          "effects": { "flags": { "choseCalder": true } }
+        },
+        {
+          "text": "Destroy the vial here, at the crossroads, in front of all of them.",
+          "goto": "ending:the_refusal",
+          "effects": { "flags": { "choseDestroy": true } }
+        },
+        {
+          "text": "Go back. Not to Harrowgate — to Greywater Hall, and your husband, and the question of who told Ysmar where to find a sworn Vane knight with nothing left to lose.",
+          "goto": "ending:the_return",
+          "effects": { "flags": { "choseReturn": true } }
+        },
+        {
+          "text": "None of it. Walk away from all four of these people and be nobody, somewhere else, alive.",
+          "goto": "ending:the_window",
+          "effects": { "flags": { "choseAway": true } }
+        }
+      ]
+    }
+
+  }
+}

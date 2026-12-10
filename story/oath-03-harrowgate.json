@@ -1,0 +1,546 @@
+{
+  "id": "oath-03",
+  "title": "Uthred the Honest",
+
+  "scenes": {
+
+    "v3_gate": {
+      "title": "By Order",
+      "text": [
+        "You get as far as the bridge.",
+        "The man waiting at the other end of it is somewhere past forty, built like a door, in a coat that was good once and has been mended by someone careful. No helm. No shield. A plain arming sword on his hip that he is not touching.",
+        "He has been watching you come down the lane for a full four minutes and has not moved from where he is standing, which is exactly in the middle of the bridge.",
+        "> “Morning,” he says.",
+        "You are covered in mud and somebody's blood, in half a dress, at seven in the morning, at the only crossing into his town.",
+        "“Morning,” you say.",
+        "He considers that. He does not reach for the sword, or shout for anyone, or ask you to state your business.",
+        "> “Right,” he says. “Before you tell me anything — I'd rather you didn't start with a lie. Not for my sake. It's just that I'll know, and then we'll both have to live with it, and I'd like us to get on.”"
+      ],
+      "aside": "He means it. That is going to be the whole problem with him.",
+      "choices": [
+        {
+          "text": "The truth. All of it. You have nothing left to trade with.",
+          "goto": "v3_truth",
+          "effects": { "flags": { "toldUthredTruth": true }, "hope": 2 }
+        },
+        {
+          "text": "Part of the truth. Attacked on the road, got away, no names.",
+          "goto": "v3_partial",
+          "effects": { "flags": { "toldUthredPart": true } }
+        },
+        {
+          "text": "Nothing. Let him make of you what he likes.",
+          "goto": "v3_silence",
+          "effects": { "flags": { "toldUthredNothing": true }, "stress": 1 }
+        },
+        {
+          "text": "A clean, complete, well-built lie. You are good at those. Six years of practice.",
+          "roll": { "trait": "presence", "difficulty": 16, "experience": "Six years of being underestimated" },
+          "outcomes": {
+            "successFair": {
+              "text": "You build him a merchant's widow out of nothing, robbed on the Fenn road, and it is a good one — detailed in the right places, vague in the right places, grief in exactly the right amount.\n\nHe listens to the whole thing. He nods along. And at the end he says, pleasantly: *“That's very good. Come and have some breakfast and we'll try again.”*",
+              "goto": "v3_partial",
+              "effects": { "flags": { "triedToLie": true, "toldUthredPart": true }, "hope": 1, "fear": 1 }
+            },
+            "fail": {
+              "text": "You get three sentences in and hear yourself from the outside, and so does he, and the kindness with which he waits for you to finish is unbearable.\n\n*“Right,”* he says, when you stop. *“Let's go and sit down.”*",
+              "goto": "v3_partial",
+              "effects": { "flags": { "triedToLie": true, "toldUthredPart": true }, "stress": 2 }
+            }
+          }
+        }
+      ]
+    },
+
+    "v3_truth": {
+      "title": "All of It",
+      "text": [
+        "You tell a stranger on a bridge that your husband tried to have you killed at a wedding.",
+        "You tell him the name. You watch him hear the name — there is something, a flicker, gone before you can hold it — and you keep going: the north rooms, the bolt taken off the door with a screwdriver, the six men who came up with Aldric's party, the long drop, the window, the kitchen roof, the dogs.",
+        "You do not tell him about the crypt. You are not mad.",
+        "He listens to all of it standing in the middle of his bridge with his hands at his sides, and he does not interrupt once, and when you run out he is quiet for long enough that you think you have lost.",
+        "> “Lord Aldric Vane,” he says.",
+        "> “Yes.”",
+        "> “Who has eleven manors and the magistrate at Fenn in his pocket.”",
+        "> “Yes.”",
+        "He nods slowly, several times, like a man adding a column of figures he does not like the shape of.",
+        "“Right,” he says. “Well. You'll want breakfast.”"
+      ],
+      "onEnter": { "flags": { "uthredKnowsTheName": true }, "hope": 3 },
+      "goto": "v3_kitchen",
+      "continueText": "Follow him"
+    },
+
+    "v3_partial": {
+      "title": "As Much As You Can",
+      "text": [
+        "You give him attacked on the road, got away through the woods, and no names at all.",
+        "He accepts it without a flicker. He does not push. He does not ask the obvious follow-up, which is *who*, and the not-asking is so deliberate that it may as well be a question.",
+        "“All right,” he says. “Then here's mine. I'm Uthred Odell. I'm the sheriff here, which means I'm the law, the gaoler, the fire watch and whoever has to tell a family their boy isn't coming back. There are four hundred and nine people in Harrowgate and I know all their names and most of their business.”",
+        "“And I don't much care who you are, provided you're not here to make my number four hundred and eight.”",
+        "> He turns and starts walking into town without checking whether you follow, which is either a great deal of trust or a very good way of finding out something about you.",
+        "“Come on,” he says over his shoulder. “You'll want breakfast.”"
+      ],
+      "goto": "v3_kitchen",
+      "continueText": "Follow him"
+    },
+
+    "v3_silence": {
+      "title": "Nothing At All",
+      "text": [
+        "You say nothing.",
+        "You stand on a bridge in the cold covered in another person's blood and look at a man whose job it is to deal with people like you, and you give him absolutely nothing, because everything you have is a liability and you have finally worked out that silence is the only thing you own.",
+        "He waits a good while.",
+        "Then he nods, as though you have in fact answered, and something in his face settles.",
+        "> “That's fair,” he says. “That's probably the sensible thing. I'd have done the same.”",
+        "He steps aside to let you past, which puts him between you and the way back, and you both notice.",
+        "“There's a kitchen at the gaol-house and a fire in it,” he says. “You don't have to say a word in it. But you're going to fall over in about ten minutes and I'd rather it happened indoors.”"
+      ],
+      "onEnter": { "hope": 2, "flags": { "uthredRespectsSilence": true } },
+      "goto": "v3_kitchen",
+      "continueText": "Go indoors"
+    },
+
+    "v3_kitchen": {
+      "title": "The Gaol-House Kitchen",
+      "text": [
+        "It is a small warm room behind the cells with a good fire and a bad table, and the sheriff of Harrowgate makes you breakfast himself because there is nobody else to do it.",
+        "Eggs. Black bread. Butter. Small beer in a cup with a chip out of it. You eat all of it in a manner that would appal every person who has ever had dinner with Lady Vane, and he does not comment, and he does not watch you do it.",
+        "Instead he sits at the other end of the table, cleaning his sword, which he does without looking at it.",
+        "> He is good at it. Not showily. The way a man is good at a thing he has done ten thousand times — the blade across the knee, the cloth, the particular small turn at the point, the check along the edge with the pad of the thumb and not the ball.",
+        "> That is not a watchman's habit. Watchmen carry a sword. They do not maintain one like that.",
+        "You have a little while here. He does not seem inclined to hurry you."
+      ],
+      "aside": "Everything you learn in this kitchen matters later. Some of it matters very much.",
+      "choices": [
+        {
+          "text": "Ask him about the sword.",
+          "goto": "v3_sword",
+          "once": true
+        },
+        {
+          "text": "Ask about the sign on the lane. *No travellers after dark. No exceptions.*",
+          "goto": "v3_sign",
+          "once": true
+        },
+        {
+          "text": "Ask what news there is. You have been in a wood.",
+          "goto": "v3_news",
+          "once": true
+        },
+        {
+          "text": "Ask why he is helping you.",
+          "goto": "v3_why",
+          "once": true
+        },
+        {
+          "text": "Ask him for a name. Not his — a new one, for you.",
+          "goto": "v3_newname",
+          "once": true
+        },
+        {
+          "text": "Say nothing and let the fire do its work.",
+          "requires": { "visitedAnyOf": { "scenes": ["v3_sword", "v3_sign", "v3_news", "v3_why", "v3_newname"], "min": 2 } },
+          "showLocked": true,
+          "lockedText": "You have questions. Ask them while he is willing.",
+          "goto": "v3_ysmar"
+        }
+      ]
+    },
+
+    "v3_sword": {
+      "title": "The Sword",
+      "text": [
+        "“You were a soldier,” you say.",
+        "The cloth does not stop moving. “I was.”",
+        "“Which war?”",
+        "> “The one before this one.” A small turn at the point. “There's always one before this one.”",
+        "You wait, because you have spent six years at tables where waiting is the only move available to you, and you have become extremely good at it.",
+        "It does not work on him. He finishes the blade, and sights down it, and puts it away, and then he looks up and gives you a plain unbothered smile.",
+        "“You're very good at that,” he says. “The waiting. Somebody taught you that or you learned it the hard way. Either way — no.”",
+        "> “No?”",
+        "> “No. I'll tell you anything you ask me about this town, this war, that sign, or what I had for dinner. I'll not lie to you once. But I'm not going to tell you about before, and I'd rather say that straight out than dance you round it.”",
+        "It is, you realise, the single most honest thing anyone has said to you in six years.",
+        "It is also, obviously, a door with something behind it."
+      ],
+      "onEnter": { "flags": { "askedTheSword": true, "noticedTheSoldier": true }, "hope": 1, "fear": 1 },
+      "goto": "v3_kitchen",
+      "continueText": "Let it go. For now."
+    },
+
+    "v3_sign": {
+      "title": "No Exceptions",
+      "text": [
+        "“The sign,” you say. “No travellers after dark.”",
+        "“Ah.” He puts the cloth down. “That one I'll answer properly, and you won't like it.”",
+        "> “Three weeks back we had a family come down the Fenn road at dusk. Man, wife, two children, a cart. Ordinary. Tired. We put them in the barn by the church because the inn was full.”",
+        "> “In the morning there were six of them in that barn.”",
+        "He says it the way you would report a flood.",
+        "“The two extra had been walking with them since Aurelene and the family hadn't noticed, because you don't, not at first, not if they're keeping it close. By the time anybody understood, we'd lost the youngest child and a man called Tam Rees who went in to help.”",
+        "“So: no travellers after dark. No exceptions. I wrote it myself and I painted it myself and I've turned away a midwife and a man carrying his own mother since.”",
+        "> He looks up.",
+        "> “You came in at seven in the morning. That's the only reason we're having breakfast.”"
+      ],
+      "onEnter": { "flags": { "knowsTheRule": true, "knowsUndeadSpread": true }, "fear": 2 },
+      "goto": "v3_kitchen",
+      "continueText": "Ask something else"
+    },
+
+    "v3_news": {
+      "title": "The War",
+      "text": [
+        "“I've been in a wood,” you say. “What's happened?”",
+        "He pours himself the last of the small beer and sits back, and for the first time looks tired rather than watchful.",
+        "> “Aurelene's gone. Eight weeks now. The capital of the world and it belongs to the dead, and the way it went wasn't a siege — there wasn't a siege. It went from the inside in about a night and a half.”",
+        "> “Everything south of the Fenn is theirs or is going to be. Not armies. That's what people get wrong. There's no front line. It's more like a damp.”",
+        "“And the gods?”",
+        "“The lesser gods have got themselves a host. Up northwest, at Calder Moor — every temple militia and sworn company and levy they could scrape, nine of the little gods walking with it in person, which nobody alive has seen before.”",
+        "He turns his cup around on the table.",
+        "“They march on Aurelene at the turn of the month. Thirty thousand, they say. And they'll get there, and they'll go in, and then they'll be thirty thousand in a city that eats people, and I've not met a man yet who can tell me what happens after that.”",
+        "> “And Harrowgate?”",
+        "> “Harrowgate is four hundred and nine people between Calder Moor and the capital,” he says. “We're on the road. That's all we are. We're on the road.”"
+      ],
+      "onEnter": {
+        "flags": { "knowsTheWar": true, "knowsAurelene": true, "knowsTheHost": true },
+        "fear": 2,
+        "journal": "Aurelene fell eight weeks ago. The lesser gods have thirty thousand at Calder Moor and march at the turn of the month. Harrowgate is on the road."
+      },
+      "goto": "v3_kitchen",
+      "continueText": "Ask something else"
+    },
+
+    "v3_why": {
+      "title": "Why Are You Helping Me",
+      "text": [
+        "He thinks about it. That is the thing about him — he actually thinks about it, visibly, for several seconds, rather than producing the answer a man is supposed to produce.",
+        "> “Two reasons,” he says. “One's good and one isn't.”",
+        "> “The good one is that you came down that lane under your own power with your hands open and you didn't try to get past me, and in my experience people who mean harm do it differently.”",
+        "“And the bad one?”",
+        "He turns the cup around again.",
+        "“The bad one is that I've got a thing to do,” he says. “A big one. And I've been putting it off for nine days, and I think I've been putting it off because I was waiting for a reason to believe it was worth doing. And then you walked onto my bridge.”",
+        "> He looks faintly embarrassed about it.",
+        "> “That's not fair on you. You're not a sign. You're a woman who's had a very bad night. But you asked, and I said I wouldn't lie to you.”"
+      ],
+      "onEnter": { "flags": { "askedWhy": true, "knowsHeHasATask": true }, "hope": 2 },
+      "goto": "v3_kitchen",
+      "continueText": "Ask something else"
+    },
+
+    "v3_newname": {
+      "title": "A Name",
+      "text": [
+        "“I need a name,” you say. “Not yours. One for me. Mine is a problem.”",
+        "“It is,” he agrees, without asking what it is, which tells you he has already guessed or already knows.",
+        "He considers it with the seriousness of a man being asked to name a child.",
+        "“Something nobody chose,” he says. “Trades are safest. Nobody looks twice at a trade.”"
+      ],
+      "choices": [
+        {
+          "text": "**Mara Sedge.** A widow. Widows are invisible.",
+          "goto": "v3_kitchen",
+          "effects": { "flags": { "alias": "Mara Sedge" }, "hope": 2, "journal": "I am Mara Sedge now." }
+        },
+        {
+          "text": "**Anneth Carrow.** A chandler's daughter from the coast.",
+          "goto": "v3_kitchen",
+          "effects": { "flags": { "alias": "Anneth Carrow" }, "hope": 2, "journal": "I am Anneth Carrow now." }
+        },
+        {
+          "text": "**Lilith.** Just Lilith. No house, no husband, no second name.",
+          "note": "Riskier. Also yours.",
+          "goto": "v3_kitchen",
+          "effects": { "flags": { "alias": "Lilith", "keptHerName": true }, "hope": 3, "fear": 2, "journal": "I kept my own name and dropped his." }
+        }
+      ]
+    },
+
+    "v3_ysmar": {
+      "title": "Magister Ysmar",
+      "text": [
+        "There is a knock at the kitchen door at nine o'clock and Uthred's whole body changes.",
+        "Not fear. Something more like a man seeing a bill arrive.",
+        "The person who comes in is old and grey and small and entirely unremarkable, in a travelling coat gone shiny at the elbows, and he beams at you both with enormous warmth and apologises for the hour.",
+        "> “Magister Ysmar,” Uthred says. “This is—” and he stops, because he has promised not to lie and he does not know what you want him to say.",
+        { "if": { "flags": { "alias": "Lilith" } }, "text": "“Lilith,” you say." },
+        { "if": { "not": { "flags": { "keptHerName": true } } }, "text": "You give the name you chose, and it comes out of your mouth easily, which is interesting." },
+        "“Delighted,” says Ysmar, and means it, and shakes your hand with both of his. His hands are warm and dry and perfectly ordinary.",
+        "> He is, as far as you can tell with every instinct you own, a nice old man.",
+        "“Nine days, Sheriff,” he says cheerfully, sitting down uninvited. “Nine days, and the host marches at the turn of the month, and it's eleven days to Aurelene on a good road.”",
+        "Uthred does not answer.",
+        "Ysmar reaches into his coat and sets something on the bad table between the three of you.",
+        "> It is a glass vial the length of a finger, stoppered with wax, and whatever is in it is the colour of nothing at all."
+      ],
+      "onEnter": { "flags": { "metYsmar": true }, "fear": 2 },
+      "aside": "Look at everything. You will not get this table again.",
+      "choices": [
+        {
+          "text": "Ask what it is.",
+          "goto": "v3_vial",
+          "once": true
+        },
+        {
+          "text": "Say nothing. Watch Ysmar instead of the vial.",
+          "goto": "v3_watch_ysmar",
+          "once": true
+        },
+        {
+          "text": "Watch Uthred. He has not looked at the vial once since it came out.",
+          "goto": "v3_watch_uthred",
+          "once": true
+        },
+        {
+          "text": "Pick it up.",
+          "requires": { "visitedAnyOf": { "scenes": ["v3_vial", "v3_watch_ysmar", "v3_watch_uthred"], "min": 1 } },
+          "showLocked": true,
+          "lockedText": "Not yet. Find out what it is first.",
+          "goto": "v3_touch_vial",
+          "once": true
+        },
+        {
+          "text": "Enough. Let them finish their business.",
+          "requires": { "visitedAnyOf": { "scenes": ["v3_vial", "v3_watch_ysmar", "v3_watch_uthred", "v3_touch_vial"], "min": 2 } },
+          "showLocked": true,
+          "lockedText": "You are not finished looking.",
+          "goto": "v3_decision"
+        }
+      ]
+    },
+
+    "v3_vial": {
+      "title": "What It Is",
+      "text": [
+        "“It is the end of the war,” says Ysmar, simply.",
+        "He says it without any drama at all, which is far more convincing than drama would have been.",
+        "> “The dead in Aurelene are held together by a thing I will not bore you with — call it a tether. Every one of them is tied into it, and the knot of it is under the old mint, where the city's foundation stone is. This” — he taps the vial, once — “cuts the knot.”",
+        "> “All of them?”",
+        "> “All of them. Everything in the city that is walking and should not be. In about an hour.”",
+        "“And the living?”",
+        "“Unharmed.” He spreads his hands. “It is not a poison, madam. It is a solvent. It dissolves a binding. There is nothing in there that can hurt a living thing — I would not have handled it, and I certainly would not have put it in a sheriff's kitchen.”",
+        "He is not lying. You would stake a great deal on that. He is a nice old man telling the truth with his whole face, and the thing on the table is the colour of nothing at all.",
+        "> “One man can carry it in,” he says. “A host of thirty thousand cannot. That is the whole of it, and that is why it has to be him, and that is why I have been coming back to this kitchen for nine days.”"
+      ],
+      "onEnter": { "flags": { "knowsTheClaim": true }, "fear": 1 },
+      "goto": "v3_ysmar",
+      "continueText": "Keep looking"
+    },
+
+    "v3_watch_ysmar": {
+      "title": "Watching the Magister",
+      "text": [
+        "You stop listening to what he is saying and start watching how he says it, which is a skill you did not know you had until a man in a bedroom offered you a cup of wine.",
+        "He is relaxed. Genuinely. His hands are still. He meets your eyes and Uthred's in a fair rotation. He laughs in the right places and his laugh goes all the way up to his eyes.",
+        "There is one thing.",
+        "> When he set the vial down, he set it down with the pad of his finger on the glass and his thumb on the wax — and then, afterwards, while talking, he wiped that hand on his coat.",
+        "> Once. Unhurriedly. Without looking at it.",
+        "It is nothing. People wipe their hands. The room is warm and he is old and his palms sweat.",
+        "You file it anyway, in the place where you have started filing things, which is a place you did not have a week ago.",
+        { "if": { "flags": { "gift": "sight" } }, "text": "And underneath all of it, very faintly, like the sense of a glass that is going to fall: something in this kitchen is going to go very badly wrong, and it has not started yet, and it is not going to start today." }
+      ],
+      "onEnter": { "flags": { "sawHimWipeHisHand": true }, "hope": 2, "fear": 1 },
+      "goto": "v3_ysmar",
+      "continueText": "Keep looking"
+    },
+
+    "v3_watch_uthred": {
+      "title": "Watching the Sheriff",
+      "text": [
+        "Uthred Odell has not looked at the vial since it came out of the coat.",
+        "Not once. He is sitting four feet from the end of a war and his eyes have been on the fire, the window, the magister's face and his own hands, in rotation, for ten minutes.",
+        "> That is not disbelief. A man who did not believe would be staring at it.",
+        "> That is a man who has already decided and does not want to look at the thing he has decided to pick up.",
+        "When Ysmar says *that is why it has to be him*, Uthred's jaw moves very slightly.",
+        "And then he says — to you, not to Ysmar, which surprises everyone in the room including him:",
+        "“I've been nine days finding a reason not to.”",
+        "“And?”",
+        "> “And there isn't one,” he says. “That's the trouble. I've looked. There's four hundred and nine people in this town and thirty thousand on Calder Moor and a city full of the dead, and there's a man in my kitchen with a bottle that stops it, and every single reason I've come up with for not going has turned out to be *I don't want to*.”",
+        "He finally looks at the vial.",
+        "“That's not a reason,” he says. “That's just a feeling about myself.”"
+      ],
+      "onEnter": { "flags": { "sawHimDecide": true }, "hope": 2 },
+      "goto": "v3_ysmar",
+      "continueText": "Keep looking"
+    },
+
+    "v3_touch_vial": {
+      "title": "Pick It Up",
+      "text": [
+        "Nobody stops you. Ysmar watches with friendly interest. Uthred watches the way a man watches someone handle a horse he knows better than they do.",
+        "It is a finger-length of glass, warm from the magister's coat, and it weighs almost nothing, and whatever is inside does not slosh.",
+        { "if": { "flags": { "gift": "voice" } }, "text": "And the thing in you that noticed eleven Vanes through two floors of stone at a wedding — the thing that feels a graveyard the way skin feels a draught — looks at what is in this vial.\n\nAnd likes it.\n\nIt is a small, awful, immediate response, like a dog hearing a word it knows. Whatever is in this glass, the part of you that the dead answer to recognises it as *kin*.\n\nYou put it down very carefully." },
+        { "if": { "flags": { "gift": "sight" } }, "text": "And for a quarter of a second you are somewhere else: a street you have never seen, at night, in a city, and people are coming out of the houses on both sides and they are *living* people and they are holding their throats.\n\nThen you are in a kitchen holding a bottle, and the old man is smiling at you." },
+        { "if": { "flags": { "gift": "unmaking" } }, "text": "And the glass creaks.\n\nNot cracks. Creaks — the sound a thing makes just before — and you put it down on the table faster than is polite, and the three of you look at it.\n\n“Cold hands,” says Ysmar pleasantly." },
+        { "if": { "flags": { "gift": "breath" } }, "text": "And the room goes a long way away, and the thing in you that knows exactly how much life is in everything within arm's reach — the old woman in the gatehouse, the horse that should have gone — reports, flatly, that there is nothing alive in this bottle and that there is going to be a great deal less alive near it later.\n\nIt is not a warning. It is an estimate." },
+        "> You have no evidence. You have no argument. You have the word of a nice old man against a feeling you cannot name in front of two people who have never seen you before today.",
+        "You put the vial back on the table exactly where it was."
+      ],
+      "onEnter": {
+        "flags": { "touchedTheVial": true, "suspectsTheVial": true },
+        "fear": 3, "hope": 2, "stress": 1,
+        "addExperience": { "name": "I have held it in my hand", "bonus": 2 },
+        "journal": "I picked up the vial. Something in me recognised what is in it and it was not a cure."
+      },
+      "goto": "v3_ysmar",
+      "continueText": "Put it down"
+    },
+
+    "v3_decision": {
+      "title": "Nine Days",
+      "text": [
+        "Uthred Odell picks up the vial, and the room changes, and everybody in it knows that something has just become irreversible.",
+        "“I'll want men,” he says.",
+        "“Of course.”",
+        "“Not soldiers. There aren't any. I'll want whoever in this town will come, and I'll not press anybody, and I'll tell every one of them exactly where they're going and what it is.”",
+        "Ysmar inclines his head. “You are called the Honest,” he says, “and I see it is not a joke.”",
+        "> “It's not a compliment either,” says Uthred. “It's a thing people call you when you've got no other qualities worth the trouble.”",
+        "He puts the vial in an inside pocket and buttons it.",
+        "Then he turns to you.",
+        "> “You'll want to be somewhere that isn't here,” he says. “Aldric Vane's men will come down that lane in a day or two, and I'll stand on the bridge and lie to them, which'll be a first, and they'll go away and come back with a writ.”",
+        "> “We leave at noon. Eleven days to Aurelene. It is the worst road in the world and there is nothing at the end of it but a city full of the dead.”",
+        "> “You'd be welcome. I'd not blame you for anything.”"
+      ],
+      "onEnter": { "flags": { "uthredHasTheVial": true } },
+      "choices": [
+        {
+          "text": "Go with him. You have nowhere else and he has told you no lies.",
+          "goto": "v3_muster",
+          "effects": { "flags": { "joinedUthred": true }, "hope": 2 }
+        },
+        {
+          "text": "Go with him — and say, now, in front of the magister, that you do not trust that bottle.",
+          "requires": { "flags": { "suspectsTheVial": true } },
+          "showLocked": true,
+          "lockedText": "You have nothing to say about it. You never touched it.",
+          "goto": "v3_speak_up",
+          "once": true
+        },
+        {
+          "text": "Go with him, and say nothing about the bottle, and watch.",
+          "requires": { "flags": { "suspectsTheVial": true } },
+          "showLocked": true,
+          "lockedText": "You have nothing to say about it.",
+          "goto": "v3_muster",
+          "effects": {
+            "flags": { "joinedUthred": true, "keptSuspicionQuiet": true },
+            "hope": 1, "fear": 2,
+            "journal": "I did not tell them what I felt when I held the vial. I am going to watch instead."
+          }
+        }
+      ]
+    },
+
+    "v3_speak_up": {
+      "title": "Say It Out Loud",
+      "text": [
+        "You say it badly, because there is no good way to say it.",
+        "You say that you held it, and that something in you — and here you have to stop, because the end of that sentence is *something in me that talks to the dead* and you are not going to say that in a kitchen — that something in you is certain that bottle is not what the magister says it is.",
+        "There is a short silence.",
+        "Ysmar is not offended. That is the worst part. He is *concerned*, kindly, the way a doctor is concerned.",
+        "> “Madam,” he says gently, “you have been awake for thirty hours and somebody tried to kill you last night. I would be astonished if you weren't certain of several things.”",
+        "And it is so reasonable, and so kind, and so exactly what you would say if you were him, that you feel the ground go out from under the whole thing.",
+        "Uthred has not said anything.",
+        "You look at him and he is looking at you, and he does not look dismissive at all. He looks like a man filing something away.",
+        "> “Right,” he says, eventually, to nobody in particular. “Noon.”",
+        "That is all he says. But as Ysmar is leaving, Uthred holds the door, and watches the old man all the way down the street, and does not come back inside until he has turned the corner."
+      ],
+      "onEnter": {
+        "flags": { "joinedUthred": true, "warnedThem": true, "uthredFiledIt": true },
+        "hope": 3, "fear": 2, "stress": 2,
+        "journal": "I said out loud that the vial is wrong. Ysmar was kind about it. Uthred said nothing and watched him all the way down the street."
+      },
+      "goto": "v3_muster",
+      "continueText": "Noon"
+    },
+
+    "v3_muster": {
+      "title": "The Muster",
+      "text": [
+        "He puts the word out at ten and by eleven there are nineteen people in the market square, which in a town of four hundred and nine is either a great deal or nothing at all depending on how you feel about people.",
+        "And he does exactly what he said he would. He stands on the steps of the market cross and tells nineteen people, in plain words, that they are going to Aurelene; that Aurelene is held by the dead; that he is carrying something a magister says will end it and that he cannot prove the magister is right; and that he thinks perhaps a third of them will come back.",
+        "Eleven walk away. Nobody blames them. He thanks every single one by name.",
+        "Eight stay.",
+        "> He can take four. The road will not feed more and a large party on that road is a target; he says so, flatly, and then he says the thing you are not expecting:",
+        "> “You pick them.”",
+        "> “Me?”",
+        "> “You've been watching people your whole life. I've been watching this lot since they were children and I'll pick the ones I'm fond of.”",
+        "So: eight people standing in a market square in the cold, looking at you.",
+        "You know their names and nothing else. You have no idea what any of them can do. Nobody is going to tell you, because nobody here knows either — these are a quarryman and a fletcher's girl and a woman with a satchel, and whatever they turn out to be, they will turn out to be it eleven days from now with a blade in their hand.",
+        "**Pick four.**"
+      ],
+      "aside": "You are choosing blind. What they can actually do, you will find out the first time it matters — and not one moment before.",
+      "onEnter": { "flags": { "atTheMuster": true } },
+      "choices": [
+        {
+          "text": "**Sorrel** — forty-odd, grey at the temples, a satchel she will not let anyone else carry. She asked to come before Uthred finished the sentence.",
+          "goto": "v3_muster",
+          "once": true,
+          "effects": { "recruit": "sorrel" }
+        },
+        {
+          "text": "**Cadoc** — enormous across the shoulders, holds himself like a man expecting to be told to leave. A quarryman's maul and no blade at all.",
+          "goto": "v3_muster",
+          "once": true,
+          "effects": { "recruit": "cadoc" }
+        },
+        {
+          "text": "**Gilly** — nineteen at the outside, her own bow, and a face daring anyone to send her home.",
+          "goto": "v3_muster",
+          "once": true,
+          "effects": { "recruit": "wren_oath" }
+        },
+        {
+          "text": "**Ser Ferrant** — the only one in real armour. Polished, courteous, first to step forward.",
+          "goto": "v3_muster",
+          "once": true,
+          "effects": { "recruit": "ferrant" }
+        },
+        {
+          "text": "**The man called Noose** — wiry, sunken, cheerful in a way that does not reach anything. Uthred would have to unlock a door for this one and will not say what he is in for.",
+          "goto": "v3_muster",
+          "once": true,
+          "effects": { "recruit": "noose" }
+        },
+        {
+          "text": "**Bell** — grey-clothed, ageless, says nothing. Attached themself to the square an hour ago and nobody remembers agreeing to it.",
+          "goto": "v3_muster",
+          "once": true,
+          "effects": { "recruit": "bell" }
+        },
+        {
+          "text": "That's four. Tell him.",
+          "requires": { "minCompanions": 4 },
+          "showLocked": true,
+          "lockedText": "Keep choosing.",
+          "goto": "v3_depart"
+        },
+        {
+          "text": "Take fewer. A small party is a quiet party.",
+          "requires": { "minCompanions": 2 },
+          "showLocked": true,
+          "lockedText": "At least two.",
+          "goto": "v3_depart",
+          "effects": { "flags": { "wentLight": true }, "hope": 2 }
+        }
+      ]
+    },
+
+    "v3_depart": {
+      "title": "Noon",
+      "text": [
+        "They go and get their things and come back carrying them, and that is the moment it becomes real for all of you at once — people in the clothes they will be wearing for eleven days, with bundles, standing in a market square saying goodbye to other people.",
+        { "if": { "flags": { "wentLight": true } }, "text": "You took fewer than he offered. Uthred raises an eyebrow and does not argue." },
+        "Uthred checks the inside pocket of his coat without appearing to.",
+        "He does it again at the bridge. And again on the lane. You will learn, over the next eleven days, that he does it roughly every twenty minutes, and that he does not know he is doing it.",
+        "> At the top of the lane you pass the board. **HARROWGATE. NO TRAVELLERS AFTER DARK. NO EXCEPTIONS. U. ODELL, SHERIFF.**",
+        "> Somebody is going to have to paint a new name on that at some point, and everybody walking up this lane has thought about it and nobody says anything.",
+        "Behind you, a town. Ahead, eleven days of the worst road in the world.",
+        "And somewhere south of here, in a hall with two hundred witnesses, your husband has had a full day and a night to decide what story he is telling about his wife.",
+        "> You are a woman with another woman's name, walking to a dead city with a lawman carrying a bottle, and four strangers whose faces you have known for one hour, and something in you that nobody has given a name to yet.",
+        "> It is the best position you have been in for six years."
+      ],
+      "aside": "End of Session Three.",
+      "goto": "v4_road",
+      "continueText": "Session Four — The Crossroads"
+    }
+
+  }
+}

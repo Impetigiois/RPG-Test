@@ -1,0 +1,699 @@
+/* ============================================================
+   Echoes of the Umbra — styles
+   A deliberately dark game canvas: ash, bone, ember, cold violet.
+   ============================================================ */
+
+:root {
+  --bg:         #0a0a0c;
+  --bg-raised:  #121217;
+  --bg-sunk:    #060608;
+  --ink:        #e6e0d2;
+  --ink-mid:    #a79e8b;
+  --ink-dim:    #6f6859;
+  --rule:       #24242c;
+  --rule-lit:   #3a3a46;
+
+  --hope:       #e9a63f;
+  --hope-dim:   #6b4d1d;
+  --fear:       #8878b4;
+  --fear-dim:   #3c3458;
+  --blood:      #a4473c;
+  --good:       #8ab87a;
+
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --sans:  'Barlow Semi Condensed', system-ui, -apple-system, sans-serif;
+
+  --measure: 34rem;
+  --rail: 19rem;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* a very faint film over everything, so the black isn't flat */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(233,166,63,.055), transparent 60%),
+    radial-gradient(ellipse 100% 60% at 50% 110%, rgba(136,120,180,.045), transparent 60%);
+}
+
+/* ---------- layout ---------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: 1fr var(--rail);
+  min-height: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.stage {
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem) 6rem;
+  min-width: 0;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.rail {
+  border-left: 1px solid var(--rule);
+  padding: clamp(2rem, 5vw, 3rem) 1.35rem 2rem;
+  background: var(--bg-sunk);
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- scene art ----------
+   The band never sits in a hard box. Its lower edge is masked to
+   transparent so the picture bleeds into the page, and a filter
+   pulls every image toward the game's palette — which is what lets
+   art from four different sources still look like one game.
+--------------------------------------------------------------- */
+
+.scenery {
+  margin: 0 0 2rem;
+  position: relative;
+  animation: rise .6s both ease-out;
+}
+
+.scenery[data-kind="image"] {
+  /* full-bleed inside the stage column, ignoring its padding */
+  margin-left: calc(-1 * clamp(1rem, 4vw, 3rem));
+  margin-right: calc(-1 * clamp(1rem, 4vw, 3rem));
+  margin-top: calc(-1 * clamp(2rem, 5vw, 4.5rem));
+}
+
+.scenery img {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 34vh, 20rem);
+  object-fit: cover;
+
+  /* bleed into the background instead of ending on a line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgba(0,0,0,.55) 68%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 30%, rgba(0,0,0,.55) 68%, transparent 100%);
+
+  /* tie any source image to the palette: cool it, drop the chroma,
+     sink the blacks. Tune to taste — this is the one knob that
+     matters most for making mixed art feel deliberate. */
+  filter: grayscale(.72) contrast(1.12) brightness(.62) sepia(.18);
+  opacity: .9;
+}
+
+.scenery figcaption {
+  position: absolute;
+  bottom: .35rem;
+  right: .25rem;
+  font-family: var(--sans);
+  font-size: .64rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  opacity: .55;
+}
+
+/* the procedural seal, for scenes with no picture */
+.scenery[data-kind="seal"] {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.scenery .seal {
+  width: 5.5rem;
+  height: 5.5rem;
+  color: var(--hope);
+  opacity: .38;
+  animation: sealin 1.2s both ease-out;
+}
+
+@keyframes sealin {
+  from { opacity: 0; transform: rotate(-22deg) scale(.88); }
+  to   { opacity: .38; transform: none; }
+}
+
+/* ---------- stage header ---------- */
+
+.stagehead { margin-bottom: 2.25rem; }
+
+.chapter {
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin: 0 0 .5rem;
+  min-height: 1em;
+}
+
+.scene {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -.01em;
+}
+
+[data-mode="title"] .stagehead { display: none; }
+
+/* ---------- prose ---------- */
+
+.prose {
+  max-width: var(--measure);
+  font-size: 1.095rem;
+}
+
+.prose p {
+  margin: 0 0 1.25em;
+  animation: rise .5s both ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(.45rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.prose p.readaloud {
+  border-left: 2px solid var(--hope-dim);
+  padding-left: 1.15rem;
+  font-style: italic;
+  color: #efe9dc;
+}
+
+.prose p.outcome {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+  margin-top: 1.6rem;
+  color: var(--ink);
+}
+
+.prose em { font-style: italic; }
+.prose b  { font-weight: 600; color: #f2ecdf; }
+
+.lead { font-size: 1.18rem; color: var(--ink-mid); }
+
+.aside {
+  margin: 2rem 0 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-raised);
+  font-family: var(--sans);
+  font-size: .95rem;
+  color: var(--ink-mid);
+}
+
+/* ---------- title card ---------- */
+
+.titlecard { max-width: 38rem; padding-top: clamp(1rem, 8vh, 5rem); }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin: 0 0 1.5rem;
+}
+
+.gametitle {
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  line-height: .92;
+  font-weight: 500;
+  margin: 0 0 1.75rem;
+  letter-spacing: -.03em;
+}
+
+.gametitle span {
+  display: block;
+  font-size: .3em;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-family: var(--sans);
+  color: var(--hope);
+  margin: .55em 0 .35em .2em;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  color: var(--ink-mid);
+  font-style: italic;
+  max-width: 30rem;
+}
+
+/* ---------- choices ---------- */
+
+.choices {
+  max-width: var(--measure);
+  margin-top: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 1.03rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  padding: .9rem 1.15rem;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, transform .18s;
+  animation: rise .4s both ease-out;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--rule-lit);
+  background: #1a1a21;
+  transform: translateX(3px);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--hope);
+  outline-offset: 2px;
+}
+
+.choice--primary {
+  background: transparent;
+  border-color: var(--hope-dim);
+  color: var(--hope);
+  font-family: var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .9rem;
+  text-align: center;
+  padding: 1rem;
+}
+.choice--primary:hover { background: rgba(233,166,63,.08); border-color: var(--hope); }
+
+.choice--ghost {
+  background: transparent;
+  color: var(--ink-dim);
+  font-family: var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .82rem;
+  text-align: center;
+  border-color: var(--rule);
+}
+
+.choice--roll { border-left: 2px solid var(--fear-dim); }
+.choice--roll:hover { border-left-color: var(--fear); }
+
+.choice--locked {
+  opacity: .42;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.choicelabel { display: block; }
+
+.rolltag, .choicenote, .lockednote {
+  display: block;
+  margin-top: .4rem;
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.rolltag    { color: var(--fear); }
+.choicenote { color: var(--ink-dim); }
+.lockednote { color: var(--ink-dim); font-style: italic; text-transform: none; letter-spacing: 0; }
+
+/* ---------- character select ---------- */
+
+.cardgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: .75rem;
+  width: 100%;
+}
+
+.charcard {
+  text-align: left;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  padding: 1.15rem;
+  cursor: pointer;
+  font-family: var(--serif);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  transition: border-color .18s, background .18s;
+}
+.charcard:hover { border-color: var(--hope-dim); background: #1a1a21; }
+
+.charcard .portrait {
+  width: 100%;
+  height: 8.5rem;
+  object-fit: cover;
+  object-position: center top;
+  margin: -1.15rem -1.15rem .35rem;
+  width: calc(100% + 2.3rem);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  filter: grayscale(.7) contrast(1.1) brightness(.68) sepia(.18);
+}
+
+.charname { font-size: 1.22rem; font-weight: 600; }
+.charrole {
+  font-family: var(--sans);
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--hope);
+}
+.charblurb { margin: .15rem 0 .35rem; font-size: .95rem; color: var(--ink-mid); line-height: 1.5; }
+
+.chartraits { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chartraits i, .sheethead i {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule);
+  padding: .14rem .4rem;
+  color: var(--ink-mid);
+}
+.chartraits i b, .sheethead i b { color: var(--ink-dim); margin-right: .3rem; font-weight: 500; }
+
+.charexp { display: flex; flex-wrap: wrap; gap: .3rem; }
+.charexp em {
+  font-style: italic;
+  font-size: .85rem;
+  color: var(--fear);
+}
+
+/* ---------- dice ---------- */
+
+.rollbox {
+  border: 1px solid var(--rule);
+  background: var(--bg-raised);
+  padding: 1.5rem;
+  text-align: center;
+  animation: rise .3s both;
+}
+
+.dice { display: flex; gap: 1rem; justify-content: center; }
+
+.die {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .1rem;
+  transition: border-color .25s, box-shadow .25s;
+}
+.die span { font-size: 1.85rem; font-weight: 600; line-height: 1; }
+.die label {
+  font-family: var(--sans);
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.die.hope span { color: var(--hope); }
+.die.fear span { color: var(--fear); }
+.die.hope.winner { border-color: var(--hope); box-shadow: 0 0 0 1px var(--hope-dim), 0 0 24px -6px var(--hope); }
+.die.fear.winner { border-color: var(--fear); box-shadow: 0 0 0 1px var(--fear-dim), 0 0 24px -6px var(--fear); }
+
+.rollbox.crit .die { border-color: var(--hope); }
+
+.rollsum {
+  font-family: var(--sans);
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin: 1.1rem 0 .3rem;
+}
+
+.rolllabel {
+  font-family: var(--sans);
+  font-size: 1rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.rolllabel.good { color: var(--good); }
+.rolllabel.bad  { color: var(--blood); }
+.rolllabel.crit { color: var(--hope); }
+
+/* ---------- rail ---------- */
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+
+.stat {
+  border: 1px solid var(--rule);
+  padding: .55rem .6rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .25s;
+}
+.stat b { font-size: 1.3rem; line-height: 1.1; font-weight: 600; }
+.stat label {
+  font-family: var(--sans);
+  font-size: .66rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.stat--hope b { color: var(--hope); }
+.stat--fear b { color: var(--fear); }
+.stat.full { border-color: currentColor; }
+.stat--hope.full { border-color: var(--hope-dim); }
+.stat--fear.full { border-color: var(--fear-dim); }
+.stat.danger { border-color: var(--blood); }
+.stat.danger b { color: var(--blood); }
+
+.sheet { flex: 1; }
+
+.sheethead h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 .5rem;
+}
+.sheethead p { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .5rem; }
+
+.sheet section {
+  border-top: 1px solid var(--rule);
+  padding-top: .8rem;
+  margin-top: .9rem;
+}
+.sheet h3 {
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin: 0 0 .5rem;
+  font-weight: 500;
+}
+.sheet p { margin: 0 0 .4rem; font-size: .92rem; line-height: 1.45; }
+
+.sheet .exp b { color: var(--fear); font-weight: 600; }
+
+.sheet .comp { margin-bottom: .65rem; }
+.sheet .comp b { display: block; color: var(--ink); font-weight: 600; }
+.sheet .comp i {
+  display: block;
+  font-style: italic;
+  font-size: .86rem;
+  color: var(--ink-dim);
+  line-height: 1.35;
+}
+.sheet .comp em {
+  display: block;
+  font-style: normal;
+  font-size: .82rem;
+  color: var(--hope);
+  margin-top: .15rem;
+}
+.sheet .comp--hidden b { color: var(--ink-mid); }
+.sheet .comp--hidden::after {
+  content: 'unknown';
+  display: inline-block;
+  margin-top: .2rem;
+  font-family: var(--sans);
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fear);
+  border: 1px solid var(--fear-dim);
+  padding: .05rem .3rem;
+}
+
+/* omen dice */
+.rollbox--omen .die.action span { color: var(--ink); }
+.rollbox--omen .die.omen span { color: var(--fear); }
+.die.loser { opacity: .45; }
+.rollbox.ruin { border-color: var(--blood); }
+.rollbox.ruin .die { border-color: var(--blood); }
+
+/* no character yet — don't show an empty stat rail */
+.stage[data-mode="title"] + .rail .stats,
+.stage[data-mode="select"] + .rail .stats,
+.stage[data-mode="error"] + .rail .stats { display: none; }
+
+.cardgrid--wide { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.campcard .charname { font-size: 1.45rem; margin-top: .1rem; }
+.campmeta {
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-top: .3rem;
+}
+.campmeta i { font-style: normal; color: var(--fear); }
+.sheet .item { color: var(--ink-mid); }
+.sheet .card-rec { color: var(--ink); font-style: italic; }
+.sheet .whisper { color: var(--ink-dim); font-style: italic; text-decoration: line-through; }
+.sheet .gone { color: var(--fear-dim); font-style: italic; }
+
+.railfoot { border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+.tinybtn {
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink-dim);
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: .45rem .7rem;
+  cursor: pointer;
+  width: 100%;
+}
+.tinybtn:hover { color: var(--ink); border-color: var(--rule-lit); }
+
+/* ---------- notes / toast ---------- */
+
+.notes {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  max-width: 22rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  opacity: 0;
+  transform: translateY(.5rem);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+  z-index: 50;
+}
+.notes.show { opacity: 1; transform: none; }
+.notes li {
+  background: var(--bg-raised);
+  border: 1px solid var(--rule-lit);
+  border-left: 2px solid var(--hope);
+  padding: .5rem .75rem;
+  font-family: var(--sans);
+  font-size: .84rem;
+  color: var(--ink);
+}
+
+.toast {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translate(-50%, -1rem);
+  background: var(--bg-raised);
+  border: 1px solid var(--fear-dim);
+  padding: .55rem 1rem;
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- ending ---------- */
+
+.endingcard { max-width: var(--measure); }
+
+.epitaph {
+  margin: 2.5rem 0 0;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-sunk);
+  font-style: italic;
+  color: var(--ink-mid);
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* ---------- error ---------- */
+
+.errorcard { max-width: var(--measure); }
+.errorcard pre {
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  font-size: .9rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--hope);
+}
+.errorcard code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: .88em;
+  color: var(--hope);
+}
+.dim { color: var(--ink-dim); }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .stage { max-height: none; overflow: visible; padding-bottom: 3rem; }
+  .rail {
+    position: static;
+    max-height: none;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 1rem 3rem;
+  }
+  .notes { left: 1rem; right: 1rem; max-width: none; bottom: 1rem; }
+  body { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

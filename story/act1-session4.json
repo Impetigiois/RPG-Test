@@ -1,0 +1,863 @@
+{
+  "id": "session-04",
+  "title": "The Whispering Wares",
+  "scenes": {
+    "s4_lanterns": {
+      "title": "Lanterns",
+      "text": [
+        "> You smell it before you see it properly, and the smell nearly puts you on the ground.",
+        "> Fat. Hot fat, and sugar going dark in a pan, and woodsmoke — real woodsmoke, from real wood, the kind that leaves a taste. Under that, animal. Under that, people: unwashed, crowded, *alive*.",
+        "> The wagons are drawn into a ring, forty or fifty of them, and nothing about them matches. A fishmonger's cart with a conjurer's star painted over the lettering. A hearse with its windows knocked out and curtains hung. Something that was a siege engine once and is now, as far as you can tell, a bakery.",
+        "> And music. Badly. An accordion with three bad reeds, a drum being hit by someone who loves the drum and does not understand it, and over the top of both a woman singing a filthy song about a tax collector.",
+        "> Somebody is laughing. You have not heard anybody laugh since you came out of the ground."
+      ],
+      "choices": [
+        {
+          "text": "You stop dead, about forty feet out, and cannot make your legs do the rest.",
+          "goto": "s4_terms",
+          "effects": {
+            "stress": -1,
+            "journal": "I heard somebody laugh and my legs stopped working."
+          }
+        },
+        {
+          "text": "You walk in like you belong there, because the alternative is standing in the dark explaining yourself.",
+          "goto": "s4_terms",
+          "effects": {
+            "hope": 1
+          }
+        },
+        {
+          "text": "You reach for a weapon, out of pure confusion at being happy.",
+          "goto": "s4_terms",
+          "effects": {
+            "stress": 1
+          }
+        }
+      ]
+    },
+    "s4_terms": {
+      "title": "The Terms",
+      "text": [
+        "Two lads on a plank gate, both about sixteen, both armed with pot lids. They do not challenge you. They *welcome* you, badly, from a script they clearly learned by ear.",
+        "Then she arrives.",
+        "> She is perhaps sixty and built like a dockhand, in a coat that has been three other coats, and she has the specific exhausted competence of someone who has kept fifty people alive by doing arithmetic every single day for thirty years.",
+        "> “Six,” she says. “Out of Mourncross. On foot.” A pause. “Well. That's not nothing.”",
+        "> She steps aside and gestures you in with two fingers. “Food's free. Fire's free. Bed's free, if you don't mind sharing with a goat. Everything else, you pay for, and I'll tell you up front what we take, because the ones who don't get told tend to find out badly.”",
+        "> “We don't take coin — coin's no good out here, nothing to spend it on. We take **whispers.** A secret you've kept. A name you've never said out loud. A promise you broke, or one you're still carrying. Something true, that costs you to say.”",
+        "> “You say it into the jar, we cork the jar, and the jar's ours. Not the memory — you keep the memory, more's the pity. We just take the *telling*. After it's in the jar, you can't say it again. Mouth won't make the shape.”",
+        "Her name is Ottoline Shrike. Nobody gave her the title of Ringmistress; she assumed it during a bad winter and nobody has had the energy to object since."
+      ],
+      "aside": "Anything you sell here, you lose the ability to say. Some conversations will stop being available to you.",
+      "choices": [
+        {
+          "text": "“What are the jars *for*?”",
+          "goto": "s4_jars_q",
+          "once": true
+        },
+        {
+          "text": "Go in.",
+          "goto": "s4_midway"
+        }
+      ]
+    },
+    "s4_jars_q": {
+      "title": "Don't Make Me Describe It",
+      "text": [
+        "“Come find me at the dark hour and I'll show you,” she says. “Don't ask me to describe it; I'll do it badly and you'll think we're monsters.”",
+        "She is telling the truth, as far as you can tell, which is a novel experience."
+      ],
+      "goto": "s4_midway",
+      "continueText": "Go in"
+    },
+    "s4_midway": {
+      "title": "The Midway",
+      "text": [
+        {
+          "if": {
+            "notVisited": "s4_larder"
+          },
+          "text": "The ring of wagons is loud, and warm, and lit, and nobody in it is looking at you with any particular interest, and after four days of being the most interesting thing in a dead landscape that is an extraordinary gift."
+        },
+        {
+          "if": {
+            "visited": "s4_larder"
+          },
+          "text": "There is a bowl's worth of warmth sitting in you now, and the midway looks less like a hallucination and more like a place."
+        },
+        "Wander. There is time before the dark hour."
+      ],
+      "choices": [
+        {
+          "text": "**The Larder.** Somebody is ladling something out of an enormous pot.",
+          "goto": "s4_larder",
+          "once": true
+        },
+        {
+          "text": "**The Lost & Found.** A long wagon, shelved floor to roof, everything tagged.",
+          "goto": "s4_lostfound",
+          "once": true
+        },
+        {
+          "text": "**The Wall of the Departed.** Names, hundreds of them, on the side of the oldest wagon.",
+          "goto": "s4_wall",
+          "once": true
+        },
+        {
+          "text": "**The Cabinet of Veracities.** A tent whose sign reads NO FUTURES. TRUTHS ONLY. NO REFUNDS.",
+          "goto": "s4_veracities",
+          "once": true
+        },
+        {
+          "text": "**The Hall of Relics.** A sagging tent, and a barker outside it in full flow.",
+          "goto": "s4_relics",
+          "once": true
+        },
+        {
+          "text": "**The Junk Wagon.** Unattended. Nobody is selling from it.",
+          "goto": "s4_junk",
+          "once": true
+        },
+        {
+          "text": "The lanterns are going out in sequence, inner ring to outer. It is the dark hour.",
+          "requires": {
+            "visited": "s4_larder"
+          },
+          "showLocked": true,
+          "lockedText": "Eat something first. You are no good to anybody like this.",
+          "goto": "s4_feeding"
+        }
+      ]
+    },
+    "s4_larder": {
+      "title": "The Larder",
+      "text": [
+        "> The cook is enormous and has one eye and does not ask who you are. He looks at the state of you, swears quietly, and starts ladling.",
+        "> It is a stew. There is no polite word for what's in it. There is barley, and there is fat, and there is something that was recently an animal, and it is so hot it hurts to hold the bowl.",
+        "> You have not eaten since before you died.",
+        "No price. No catch. He refills it without being asked and then puts bread on top of the refill like it is nothing."
+      ],
+      "onEnter": {
+        "clearStress": true,
+        "hope": 1
+      },
+      "choices": [
+        {
+          "text": "It tastes like a kitchen with a pot going and somebody shelling peas.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "stewTaste": "the kitchen"
+            },
+            "hope": 1
+          }
+        },
+        {
+          "text": "It tastes like a field kitchen in the rain, standing up, eating too fast.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "stewTaste": "the muster yard"
+            },
+            "hope": 1
+          }
+        },
+        {
+          "text": "It tastes like nothing. You eat all of it and it tastes like nothing at all.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "stewTaste": "nothing",
+              "tastedNothing": true
+            },
+            "stress": 2,
+            "fear": 1
+          }
+        }
+      ]
+    },
+    "s4_lostfound": {
+      "title": "The Lost & Found",
+      "text": [
+        "The keeper is a girl of about twelve named Wren who has catalogued every item on these shelves and will tell you about any of them at punishing length.",
+        "> “That one's from Ashcombe, that's a tinderbox, doesn't work. That one's from Lissery, nobody knows what it is. That one's from Mourncross, we went to the wall and it's all *names* in there, did you know, Ottoline wouldn't let me copy them down—”",
+        "> She stops. She's looking at something you're looking at.",
+        "> “Oh, that one. That one's been here longer than me.”",
+        "It is on the third shelf, tagged with twine and a scrap of card, and you know it the way you know your own gait.",
+        {
+          "if": {
+            "flags": {
+              "reliquaryItem": "a brass key"
+            }
+          },
+          "text": "It is the lock. It is a small brass lock, and the key in your pocket is going to fit it, and you have not opened it yet."
+        },
+        {
+          "if": {
+            "not": {
+              "flags": {
+                "reliquaryItem": "a brass key"
+              }
+            }
+          },
+          "text": "It is a comb. Bone, with three teeth gone, and the gaps are in a pattern your fingers know."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Buy it. Pay the whisper. *(“I know who was supposed to be buried in my place.”)*",
+          "goto": "s4_lostfound_got",
+          "effects": {
+            "whisper": {
+              "id": "whoWasBuried",
+              "label": "I know who was supposed to be buried in my place"
+            },
+            "addItem": "the_thing_from_before",
+            "stress": -1
+          }
+        },
+        {
+          "text": "Buy it. Pay the whisper. *(“I have never once said {firstWord} out loud to anyone who knew them.”)*",
+          "hideIfWhispered": "theName",
+          "goto": "s4_lostfound_got",
+          "effects": {
+            "whisper": {
+              "id": "theName",
+              "label": "I never said {firstWord} to anyone who knew them"
+            },
+            "addItem": "the_thing_from_before",
+            "stress": -1
+          }
+        },
+        {
+          "text": "Don't buy it. You have given up enough this week.",
+          "goto": "s4_midway",
+          "effects": {
+            "hope": 1,
+            "flags": {
+              "refusedTheItem": true
+            }
+          }
+        }
+      ]
+    },
+    "s4_lostfound_got": {
+      "title": "Longer Than Me",
+      "text": [
+        "Wren takes the whisper into a clay jar with a cork in the lid, does something practised with the cork, writes a tag, and hands you the object without ceremony. She has no idea why it matters. It is Tuesday to her.",
+        "You try, out of sheer disbelief, to say the thing again.",
+        "Your mouth will not make the shape. Not won't — *can't*. The words are in your head and there is simply no road from there to your teeth.",
+        "It is the most frightening thing that has happened to you since the Ossuary, and it happened at a carnival, in lamplight, next to a twelve-year-old with a ledger."
+      ],
+      "goto": "s4_midway",
+      "continueText": "Back to the midway"
+    },
+    "s4_wall": {
+      "title": "The Wall of the Departed",
+      "text": [
+        "Not an attraction. Just the side of the oldest wagon, covered in names — scratched, painted, burned in over decades. Everyone who travelled with the Wares and left, by road, by choice, or otherwise.",
+        "Wren, passing: *“You put your own name up when you go. That's the rule. Means you went on purpose.”*",
+        "> One of the names near the bottom is yours.",
+        "> It's in your handwriting. You know your own hand the way you know your own gait — you'd know it anywhere, and you have not held a pen since before you were buried.",
+        "> Beside it, scratched small: a date.",
+        "> It's tomorrow."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawOwnName": true
+        },
+        "fear": 2
+      },
+      "choices": [
+        {
+          "text": "Scratch it out.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "scratchedOutName": true
+            },
+            "hope": 1,
+            "stress": 1
+          }
+        },
+        {
+          "text": "Leave it. Something wrote that. Find out what before you argue with it.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "leftOwnName": true
+            }
+          }
+        },
+        {
+          "text": "Add the date you actually died, underneath, in your own hand. Correct the record.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "correctedTheWall": true
+            },
+            "hope": 2,
+            "fear": 1
+          }
+        }
+      ]
+    },
+    "s4_veracities": {
+      "title": "The Cabinet of Veracities",
+      "text": [
+        "Inside: Sabbe. Thin, young, chainsmoking something that isn't tobacco, bored out of her mind.",
+        "> “I don't do futures. Futures are for people with money.” She taps ash into a cup. “I do *present tense.* You sit down, you give me a whisper, and I tell you one true thing about your situation right now that you have been working very hard not to know.”",
+        "> “Most people don't come back.”",
+        "She takes no pleasure in it. She is a person doing a job she is good at and hates."
+      ],
+      "choices": [
+        {
+          "text": "Sit down. Pay her. *(“I am not sure I am the same person who was in that grave.”)*",
+          "goto": "s4_sabbe",
+          "effects": {
+            "whisper": {
+              "id": "notTheSame",
+              "label": "I am not sure I am the same person who was in that grave"
+            }
+          }
+        },
+        {
+          "text": "Walk out. You have had enough true things this week.",
+          "goto": "s4_midway",
+          "effects": {
+            "hope": 1
+          }
+        }
+      ]
+    },
+    "s4_sabbe": {
+      "title": "One True Thing",
+      "redirect": [
+        {
+          "requires": {
+            "flags": {
+              "unpaidDebt": true
+            }
+          },
+          "goto": "s4_sabbe_debt"
+        },
+        {
+          "requires": {
+            "flags": {
+              "knowsAboutList": true
+            }
+          },
+          "goto": "s4_sabbe_list"
+        }
+      ],
+      "text": [
+        "She looks at you for a long, unhurried moment.",
+        "> “You weren't chosen,” she says. “You were *available*.”",
+        "She stubs out the cigarette. That's it. That's the service."
+      ],
+      "onEnter": {
+        "stress": 2,
+        "hope": 1,
+        "flags": {
+          "sabbeSpoke": true
+        }
+      },
+      "goto": "s4_midway",
+      "continueText": "Back to the midway"
+    },
+    "s4_sabbe_debt": {
+      "title": "One True Thing",
+      "text": [
+        "She looks at you, and then she looks slightly to the left of you, and then she stops looking in that direction very deliberately.",
+        "> “Something's still got a hook in you from that city,” she says. “You feel it when you're falling asleep.”",
+        "> A pause. “It's not in a hurry. That's not good news, love. That's the opposite.”"
+      ],
+      "onEnter": {
+        "stress": 2,
+        "fear": 1,
+        "flags": {
+          "sabbeSpoke": true
+        },
+        "countdown": {
+          "id": "unpaidDebt",
+          "tick": 1
+        }
+      },
+      "goto": "s4_midway",
+      "continueText": "Back to the midway"
+    },
+    "s4_sabbe_list": {
+      "title": "One True Thing",
+      "text": [
+        "She starts to say something, and stops, and actually sits up, which you suspect she has not done in a while.",
+        "> “You've been *selected*,” she says slowly. “Not haunted. Not cursed. Selected. There's a difference and the difference is that somebody's still got the list.”",
+        "> She looks at the cigarette like she's forgotten it. “I've done four hundred of these. Nobody's ever come in already knowing the worst bit.”"
+      ],
+      "onEnter": {
+        "hope": 2,
+        "flags": {
+          "sabbeSpoke": true,
+          "sabbeConfirmedList": true
+        }
+      },
+      "goto": "s4_midway",
+      "continueText": "Back to the midway"
+    },
+    "s4_relics": {
+      "title": "The Hall of Relics",
+      "text": [
+        "The barker is Pellam Oyes. He knows every single thing in this tent is fake and he sells them anyway with total sincerity, which is a kind of integrity.",
+        "> “Finger-bone of a Pyrekeeper. Ash from the First Flame. Tooth of the God-King himself — don't touch it, it bites.” He produces each in turn with the gravity of a man presenting state jewels. “And this. *This.*”",
+        "> It's a stick.",
+        "> It's a length of dead white wood about as long as your forearm, varnished, mounted on a little velvet board.",
+        "> “A Blessed Branch. Genuine article. Bring it to a cold pyre and the flame comes back and the dark goes home.” He leans in. “Three whispers.”",
+        {
+          "if": {
+            "flags": {
+              "sawBranch": true
+            }
+          },
+          "text": "You have seen this object before, from the inside of a wall, in a corridor that was guessing. In the window the hands holding it were going black and holding on anyway."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Ask him about the real ones. He clearly loves talking.",
+          "goto": "s4_relics_real"
+        },
+        {
+          "text": "Pick up the fake one.",
+          "requires": {
+            "flags": {
+              "sawBranch": true
+            }
+          },
+          "showLocked": true,
+          "lockedText": "No reason to.",
+          "goto": "s4_relics_touch"
+        },
+        {
+          "text": "Leave. You have no money and nothing you want to sell for a stick.",
+          "goto": "s4_midway"
+        }
+      ]
+    },
+    "s4_relics_real": {
+      "title": "Free Information",
+      "text": [
+        "He gives it away immediately and at length, because nobody ever asks and he has been dying to tell someone.",
+        "The real ones exist. Maybe three in the world. They come from something that is still *growing*, somewhere, which when you think about it for even a second is the strangest fact about the Halcyon Domain.",
+        "A Blessed Branch is the only thing that rekindles a **dead** Sacred Pyre.",
+        "“Course,” he says happily, “pyres don't die. That's why nobody's needed one in a hundred years. But if one ever did go out, you'd want one sharpish. And there's exactly nobody alive who knows where to look.”"
+      ],
+      "onEnter": {
+        "flags": {
+          "knowsAboutBranches": true
+        },
+        "hope": 1
+      },
+      "goto": "s4_midway",
+      "continueText": "Back to the midway"
+    },
+    "s4_relics_touch": {
+      "title": "Dead White Wood",
+      "text": [
+        "It is varnished pine. It is a stick off a dead tree with a shop-finish on it, and it weighs nothing, and it is the least magical object you have ever held.",
+        "And for one bad half-second your hands are black to the wrist and you are holding on anyway.",
+        "Then it is a stick again. Pellam is still talking. Nothing has happened."
+      ],
+      "onEnter": {
+        "stress": 2,
+        "fear": 1,
+        "flags": {
+          "touchedTheFake": true
+        }
+      },
+      "goto": "s4_relics_real",
+      "continueText": "Ask him about the real ones"
+    },
+    "s4_junk": {
+      "title": "The Junk Wagon",
+      "text": [
+        "Nobody is selling from it. It is the pile of things too broken to tag.",
+        "> Under a tarp, half-buried in axle parts and bent tent-poles, there's a figure made of brass.",
+        "> It's person-shaped and person-sized and it is not working. Its chest cavity hangs open, hinged like a locket, and whatever lived in the cavity is gone — the mountings are there, four neat brass posts and a spindle, and nothing on them.",
+        "> It has a face, sort of. Enough of one.",
+        "> When you shift the tarp its head turns an inch, which is the last inch of movement in it, and it is looking at the empty place in its own chest.",
+        {
+          "if": {
+            "flags": {
+              "sawBrass": true
+            }
+          },
+          "text": "In the window, the brass figure had its box. It turned the key and four notes came out and it waited for somebody to recognise the tune. This one has four empty posts and a spindle where the box should be."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Ask Ottoline about it.",
+          "goto": "s4_junk_ask"
+        },
+        {
+          "text": "Say nothing to anybody. Remember the four posts. Walk away.",
+          "goto": "s4_midway",
+          "effects": {
+            "flags": {
+              "notedTheBrass": true
+            },
+            "hope": 1,
+            "journal": "Four brass posts and a spindle, in the junk wagon. Something is missing from its chest."
+          }
+        }
+      ]
+    },
+    "s4_junk_ask": {
+      "title": "We Keep It",
+      "text": [
+        "“Found it eighty years ago,” Ottoline says, without going to look. “Never worked a day. Chest's been empty since before my mother.”",
+        "She pulls on the pipe.",
+        "“We've thrown out better. Just — felt wrong, somehow. So we keep it.” She shrugs. “Fifty people and a goat and a brass corpse. That's the Wares.”"
+      ],
+      "onEnter": {
+        "flags": {
+          "notedTheBrass": true
+        },
+        "hope": 1
+      },
+      "goto": "s4_midway",
+      "continueText": "Back to the midway"
+    },
+    "s4_feeding": {
+      "title": "The Feeding",
+      "text": [
+        "> The lanterns go out in sequence, inner ring to outer, and the music stops mid-bar, and fifty people fall silent at a signal you didn't catch.",
+        "> Ottoline leads you out past the wagon ring with a jar under each arm.",
+        "> Beyond the last wagon the dark is standing up. Not coming. *Standing up* — the way a crowd rises when a judge enters, a motion that goes through the whole plain at once, a hundred yards of nothing getting taller and closer and more attentive.",
+        "> She sets the jars down in the dirt. Uncorks them. Steps back.",
+        "> And the whispers come out.",
+        "> Not sound — you can see them, the way you see heat over a road. Little writhing distortions, climbing out of the jars and up into the dark, and the dark *takes* them, and as it takes them you hear them, each one, in the voice of whoever gave it up. Strangers. Confessions. Names. Somebody saying *I never wanted her*, and somebody saying a word in a language that died—",
+        {
+          "if": {
+            "minWhispers": 1
+          },
+          "text": "> —and somebody, very clearly, very close, saying something you said tonight."
+        },
+        "> It takes four minutes. Then the dark sits back down, and the lanterns come up, and behind you somebody starts tuning the accordion.",
+        "Ottoline, lighting a pipe, not looking at you:",
+        "> “Ninety-one years. Every night. It'll take a whisper instead of a person, and it doesn't much care whose. So no — we're not kind. We're *solvent*. There's a difference and I stopped pretending otherwise about thirty years ago.”"
+      ],
+      "goto": "s4_unsated",
+      "continueText": "And one piece of the dark doesn't sit back down"
+    },
+    "s4_unsated": {
+      "title": "The Unsated",
+      "text": [
+        "> The jars are empty. The dark is sitting down. And one piece of it doesn't.",
+        "> It comes forward out of the plain in a shape that has been studying people and hasn't got it right — too long in the arm, and the coat it's wearing is a real coat, somebody's, with the buttons done up wrong.",
+        "> It stops at the edge of the lantern light. And then it speaks, and the voice is Ottoline's, perfect:",
+        "> “That's not enough anymore.”",
+        "Whispers used to be sufficient. It has started wanting the mouth they came out of.",
+        {
+          "if": {
+            "flags": {
+              "unpaidDebt": true
+            }
+          },
+          "text": "It does not look at the carnival. It does not look at Ottoline. It looks directly at you, because you are the only person on this plain carrying a debt that was never paid."
+        },
+        "The carnival is already moving — pot lids, tent mallets, one extremely effective sixty-year-old woman with a mallet. They are not good at this. They are doing it anyway, for strangers."
+      ],
+      "choices": [
+        {
+          "text": "The lanterns. It stopped at the edge of the light. Start pulling poles down and drive it back with them.",
+          "roll": {
+            "trait": "finesse",
+            "difficulty": 13
+          },
+          "outcomes": {
+            "critical": {
+              "text": "You get three poles down and swing them like a fence closing, and the carnival understands in one beat and does the same all round the ring, and the thing in the wrong coat is herded — actually *herded* — back out onto the plain by fifty people holding up lights. Nobody dies. Nobody. The accordion starts up again before the poles are even back in the ground.",
+              "goto": "s4_aftermath",
+              "effects": {
+                "hope": 3,
+                "flags": {
+                  "savedTheCarnival": true,
+                  "noOneDied": true
+                },
+                "journal": "We drove it off with lanterns on poles and nobody died."
+              }
+            },
+            "successHope": {
+              "text": "You get a pole free and shove the light into its face and it *recoils* — properly recoils, the whole wrong shape of it folding away from the lanternlight — and the carnies see it work and copy you, and between you you push it back out past the wagon ring.",
+              "goto": "s4_aftermath",
+              "effects": {
+                "hope": 2,
+                "flags": {
+                  "savedTheCarnival": true
+                }
+              }
+            },
+            "successFear": {
+              "text": "The light works. You drive it back. But it goes through one of the gate lads on the way out — the one with the pot lid, who welcomed you in from a script he learned by ear — and it does not even slow down to do it.",
+              "goto": "s4_aftermath",
+              "effects": {
+                "hope": 1,
+                "fear": 2,
+                "flags": {
+                  "savedTheCarnival": true,
+                  "someoneDied": true
+                }
+              }
+            },
+            "fail": {
+              "text": "The pole comes down wrong and the lantern goes out in your hands and for a moment you are holding a stick in the dark next to something that is pleased about it.",
+              "goto": "s4_unsated_hurt",
+              "effects": {
+                "hp": 2,
+                "stress": 2,
+                "fear": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Stand between it and the carnival. They fed the dark for ninety-one years so people like you could eat.",
+          "roll": {
+            "trait": "presence",
+            "difficulty": 14,
+            "experience": "Soldier's Discipline"
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "You put yourself in front of fifty people who buy secrets and feed the dark and are not kind, and you hold, and the carnival comes up behind you with mallets and pot lids and bad ideas, and the thing in the coat decides tonight is not worth it.",
+              "goto": "s4_aftermath",
+              "effects": {
+                "hope": 2,
+                "hp": 1,
+                "flags": {
+                  "savedTheCarnival": true,
+                  "stoodForThem": true
+                }
+              }
+            },
+            "successFear": {
+              "text": "You hold. It goes around you — through the gate lad with the pot lid, the one who welcomed you in from a script he learned by ear — and out into the dark, unhurried, having made a point.",
+              "goto": "s4_aftermath",
+              "effects": {
+                "hp": 2,
+                "fear": 2,
+                "flags": {
+                  "someoneDied": true,
+                  "stoodForThem": true
+                }
+              }
+            },
+            "fail": {
+              "text": "It puts a long grey hand through your guard like the guard was a suggestion.",
+              "goto": "s4_unsated_hurt",
+              "effects": {
+                "hp": 3,
+                "stress": 2,
+                "fear": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Give it what it wants. Walk out past the lanternlight and offer it the thing Mourncross never collected.",
+          "requires": {
+            "flags": {
+              "unpaidDebt": true
+            }
+          },
+          "goto": "s4_pay_late",
+          "effects": {
+            "flags": {
+              "paidLate": true
+            }
+          }
+        }
+      ]
+    },
+    "s4_unsated_hurt": {
+      "title": "Somebody Drags You Back",
+      "text": [
+        "Somebody has you by the collar. It is the enormous one-eyed cook, who should not be out here, who has a ladle and absolutely no plan.",
+        "Between the two of you and a woman of sixty with a mallet, the thing in the wrong coat loses interest and goes back out onto the plain, which is not the same as being beaten.",
+        "Behind you, one of the gate lads is on the ground and is not going to get up."
+      ],
+      "onEnter": {
+        "fear": 1,
+        "flags": {
+          "someoneDied": true
+        }
+      },
+      "goto": "s4_aftermath",
+      "continueText": "After"
+    },
+    "s4_pay_late": {
+      "title": "Late Payment",
+      "text": [
+        "You walk out past the last lantern, which is the single stupidest thing you have ever done, and you stand in front of it, and you offer it the thing the wall in Mourncross asked for and did not get.",
+        "It takes it.",
+        "It does not take it the way the wall would have. The wall was an institution with a filing system. This is a mouth.",
+        "> There is a small administrative click, like a latch, and then nothing — and the nothing has the shape of something good in it, and you will never be able to say what.",
+        "It goes back out onto the plain. Satisfied is the wrong word. *Paid* is the word.",
+        "Nobody at the carnival dies tonight. You did that. You will never be able to explain how, or with what, and the hole where the explanation should be is now a permanent feature of you."
+      ],
+      "onEnter": {
+        "flags": {
+          "unpaidDebt": false,
+          "paidTheHardWay": true,
+          "savedTheCarnival": true,
+          "noOneDied": true
+        },
+        "clearStress": true,
+        "hope": 1,
+        "addExperience": {
+          "name": "I paid something and cannot remember what",
+          "bonus": 2
+        },
+        "journal": "I walked out past the lanterns and paid Mourncross's toll to the thing in the coat."
+      },
+      "goto": "s4_aftermath",
+      "continueText": "After"
+    },
+    "s4_aftermath": {
+      "title": "A Name Written By Somebody Else",
+      "text": [
+        {
+          "if": {
+            "flags": {
+              "someoneDied": true
+            }
+          },
+          "text": "They put a new name on the Wall of the Departed before dawn. Written by somebody else, which is against the rule, and everybody knows it, and nobody says anything about it."
+        },
+        {
+          "if": {
+            "flags": {
+              "noOneDied": true
+            }
+          },
+          "text": "Nobody goes on the Wall of the Departed tonight. Ottoline looks at the blank space where a name would have gone for a long time, and then at you, and then she goes and gets a drink and does not offer you one, which is its own kind of compliment."
+        },
+        {
+          "if": {
+            "flags": {
+              "sawOwnName": true
+            }
+          },
+          "text": "Your own name is still near the bottom, in your own handwriting, dated today."
+        },
+        "Before dawn, fifty wagons come apart and go back together in a rhythm that has clearly been drilled for decades.",
+        "> Ottoline finds you while the bakery is being folded in half.",
+        "> “We're for Desperloch. Eight days east, if the road's where we left it.” She's not looking at you; she's counting wagons. “Walled town. Real walls. Few hundred people, and a Sacred Pyre the size of a house that's been burning since before my grandmother, and as long as that fire's up, the dark stays out. Properly out. Not *bribed* out.”",
+        "> She finally looks over.",
+        "> “You can ride with us. We've a wagon down a driver.” A beat. “I'm not asking what you are. Six people out of Mourncross on foot, in burial clothes. I've been doing this thirty years and I know better than to ask.”",
+        "> “But I'll say this once, and then we're square: whatever's behind you is still behind you. It came to my fire last night and it knew your names.”",
+        "> “So you're welcome to ride. And when we get where we're going, I'd be glad if you got off.”"
+      ],
+      "aside": "End of Act One.",
+      "choices": [
+        {
+          "text": "Take the wagon. Eight days east.",
+          "goto": "s4_watch",
+          "effects": {
+            "flags": {
+              "tookTheWagon": true
+            },
+            "hope": 1
+          }
+        },
+        {
+          "text": "Walk. You have been carried along by other people's arrangements since you came out of the ground.",
+          "goto": "s4_watch",
+          "effects": {
+            "flags": {
+              "walkedAlone": true
+            },
+            "hope": 1,
+            "stress": 1
+          }
+        }
+      ]
+    },
+    "s4_watch": {
+      "title": "First Night Out",
+      "text": [
+        "Eight days east. The plain goes by. The lanterns swing.",
+        "On the first night it is your watch, and there is one other person awake, and the dark is sitting a respectful distance off the road the way it does when there is enough light and enough noise.",
+        "You have been dead and dug up and catalogued and expelled and chased and shown your own future through a hole in a wall, and all of that happened in four days, and you have not said a single true thing to any of the five people you came out of the ground with."
+      ],
+      "aside": "The last choice of Act One. It decides how this part of the story closes.",
+      "choices": [
+        {
+          "text": "Tell them what you took from the Ossuary and never mentioned.",
+          "goto": "END",
+          "effects": {
+            "flags": {
+              "toldThem": true
+            },
+            "hope": 2,
+            "journal": "On the first night out I told somebody what I took from the Ossuary."
+          }
+        },
+        {
+          "text": "Tell them about the list. That somebody above the Steward selected us by name.",
+          "requires": {
+            "flags": {
+              "knowsAboutList": true
+            }
+          },
+          "showLocked": true,
+          "lockedText": "You never found out there was a list.",
+          "goto": "END",
+          "effects": {
+            "flags": {
+              "sharedTheList": true,
+              "toldThem": true
+            },
+            "hope": 3,
+            "journal": "I told them about the list. Whatever happens now, six people know."
+          }
+        },
+        {
+          "text": "Say **{firstWord}** out loud to another living person, finally, and explain who it was.",
+          "requires": {
+            "flags": {
+              "firstWordKept": true
+            }
+          },
+          "hideIfWhispered": "theName",
+          "showLocked": true,
+          "lockedText": "You sold that. Your mouth will not make the shape.",
+          "goto": "END",
+          "effects": {
+            "flags": {
+              "saidTheName": true,
+              "toldThem": true
+            },
+            "hope": 3,
+            "clearStress": true,
+            "journal": "I said the name out loud to somebody living and told them who it was."
+          }
+        },
+        {
+          "text": "Say nothing. Watch the dark. Let the eight days pass.",
+          "goto": "END",
+          "effects": {
+            "flags": {
+              "saidNothing": true
+            },
+            "fear": 2
+          }
+        }
+      ]
+    }
+  },
+  "art": {
+    "src": "art/scenes/carnival.webp",
+    "credit": "Placeholder art"
+  }
+}

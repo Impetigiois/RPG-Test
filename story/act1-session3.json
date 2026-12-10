@@ -1,0 +1,645 @@
+{
+  "id": "session-03",
+  "title": "The City Remembers You",
+  "scenes": {
+    "s3_road": {
+      "title": "The Road That Won't Close",
+      "text": [
+        "> You have been walking toward the lanterns for a long time now.",
+        "> Long enough that somebody has started counting steps, and somebody else has told them to stop.",
+        "> The lanterns are exactly where they were.",
+        "> Not further. Not closer. A mile off, maybe less, the same mile it has been since you stepped through the western gate.",
+        "> And behind you, when you finally turn around, Mourncross is close enough to throw a stone at.",
+        "> The bell is ringing. It isn't ringing on the hour anymore. It's ringing in a rhythm — quick, quick, slow, a hitch, then quick again — and you recognise it before anyone else does, because you have been listening to that exact rhythm from the inside your entire life.",
+        "> It's a heartbeat. It's *your* heartbeat."
+      ],
+      "choices": [
+        {
+          "text": "Keep walking anyway. Out-stubborn it.",
+          "roll": {
+            "trait": "strength",
+            "difficulty": 13
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "You gain a hundred yards. Mourncross gains a hundred and one. But you gained them, and that is a fact about you that the city now has to take into account.",
+              "goto": "s3_faces",
+              "effects": {
+                "hope": 1,
+                "flags": {
+                  "outstubborned": true
+                }
+              }
+            },
+            "fail": {
+              "text": "The plain rolls under you like a rug being pulled, and you are standing in the gateway with the grass-grown cart, and the cart has turned to face the other way.",
+              "goto": "s3_faces",
+              "effects": {
+                "stress": 2,
+                "fear": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Read the ground. Something about these footprints is wrong.",
+          "roll": {
+            "trait": "instinct",
+            "difficulty": 12
+          },
+          "outcomes": {
+            "successHope": {
+              "text": "Six sets of prints, going in circles, and the circles are getting tighter. Some of the prints are hours older than you have been out here. You have walked this loop before — several times — and you are only now being allowed to notice.",
+              "goto": "s3_faces",
+              "effects": {
+                "hope": 1,
+                "flags": {
+                  "sawTheCircles": true
+                }
+              }
+            },
+            "fail": {
+              "text": "Prints. Yours, presumably. Too many of them.",
+              "goto": "s3_faces",
+              "effects": {
+                "stress": 1
+              }
+            }
+          }
+        },
+        {
+          "text": "Sit down. Refuse to play. Let the carnival come to you.",
+          "goto": "s3_sit"
+        }
+      ]
+    },
+    "s3_sit": {
+      "title": "Refusing the Mile",
+      "text": [
+        "You sit down in the dead scrub with your back to the city and wait for the lanterns to do the work.",
+        "It is, briefly, wonderful. Nobody has sat down since the grave.",
+        "And then the lanterns begin, very slowly, to move *away*.",
+        "Not fleeing. Just going, at the pace of a thing with a schedule, red and gold and green, west across the plain, and the badly-played music thinning out with them."
+      ],
+      "onEnter": {
+        "fear": 2,
+        "stress": 1
+      },
+      "goto": "s3_faces",
+      "continueText": "Go back in"
+    },
+    "s3_faces": {
+      "title": "The Hour Wears Your Face",
+      "text": [
+        "> The bell tolls, and the hour starts again, and the crowd pours back into the street.",
+        "> The woman at the bread stall sets down her basket, straightens, and looks east — and she has your face.",
+        "> Not a resemblance. Not a family likeness. *Your* face, on a stranger's body, in a dress from a century you never lived in, doing an errand you have never run.",
+        "> Two boys race past your knees and one goes through you, and this time the borrowed taste is a wine you drank once, in a room you cannot picture, with somebody you cannot name.",
+        "> All nine thousand of them. Six faces, over and over, distributed through the crowd like a hand of cards dealt badly.",
+        "You broke the loop, or you held it, or you watched it break. Either way the city has nothing left to replay.",
+        "So it has started on you."
+      ],
+      "goto": "s3_corridor",
+      "continueText": "Find where the faces are coming from"
+    },
+    "s3_corridor": {
+      "title": "Six Doors",
+      "text": [
+        "Off the market street there is a building — a chapel, or a bathhouse, or a guild hall; the architecture has stopped committing — and inside it there is a corridor that the building is not wide enough to contain.",
+        "> Six doors. Six names, and they are your names, and they have not been carved or painted. They have been *burned* in — the wood around each letter blistered and blackened, the way a brand goes into hide.",
+        "> The corridor is warm. It is the first warm thing you have touched since you came out of the ground.",
+        "Yours is third from the end."
+      ],
+      "choices": [
+        {
+          "text": "Open it.",
+          "goto": "s3_vestibule"
+        },
+        {
+          "text": "Walk past it. Whatever is in there has waited a hundred years; it can wait longer.",
+          "goto": "s3_windows",
+          "effects": {
+            "flags": {
+              "skippedVestibule": true
+            },
+            "fear": 2,
+            "stress": 1,
+            "journal": "There was a door with my name burned into it and I walked past it."
+          }
+        }
+      ]
+    },
+    "s3_vestibule": {
+      "title": "The Room Is the Wrong Size",
+      "onEnter": {
+        "flags": {
+          "enteredVestibule": true
+        }
+      },
+      "text": [
+        "The room has bad proportions. Memory does.",
+        {
+          "if": {
+            "flags": {
+              "epitaphLie": "impostor"
+            }
+          },
+          "text": "It is a muster yard with a forty-foot sky, in the rain, and a hundred people standing in rows while a name is read off a list. Your name. Somebody beside you says *“that's you”* and shoves you forward, and the shove is the last kind thing anyone will do for you for a long time."
+        },
+        {
+          "if": {
+            "flags": {
+              "epitaphLie": "absent"
+            }
+          },
+          "text": "It is a sickroom the size of a cathedral, small and hot in the middle of all that space, smelling of vinegar and wool. You are not the patient. You are the one who went out to get water, and from this room's point of view you have been gone a very long time. The water is still in your hands."
+        },
+        {
+          "if": {
+            "flags": {
+              "epitaphLie": "deed"
+            }
+          },
+          "text": "It is a workshop with a ceiling you cannot see, sawdust in good light, and a half-finished thing on the bench that your hands know how to complete and your mind does not. Someone in the doorway is furious with you and trying very hard not to be, and losing."
+        },
+        {
+          "if": {
+            "flags": {
+              "epitaphLie": "dictated"
+            }
+          },
+          "text": "It is a kitchen the size of a barn, low-lit, a pot going. Someone at the table is shelling peas and does not look up, because they have been talking to you for forty years and do not need to. There is a place set at the table for somebody who has not arrived yet, and it takes you much too long to realise the empty place is not yours."
+        },
+        "And then the figure in the room says a name, conversationally, mid-sentence, the way you say a name you have said ten thousand times.",
+        "> “—**{firstWord}**, would you *leave it*—”",
+        "They are not a ghost. They are a recording, and the recording is from a good day."
+      ],
+      "aside": "Thirty seconds of ordinary happiness. This is the cruellest thing in the session and it is necessary.",
+      "choices": [
+        {
+          "text": "Answer them. Say something back. Be in the room.",
+          "goto": "s3_vestibule_talk",
+          "effects": {
+            "hope": 2,
+            "flags": {
+              "spokeInVestibule": true
+            }
+          }
+        },
+        {
+          "text": "Say nothing. Memorise everything. The window is small and the details are the point.",
+          "goto": "s3_vestibule_break",
+          "effects": {
+            "flags": {
+              "watchedVestibule": true
+            },
+            "hope": 1
+          }
+        },
+        {
+          "text": "Ask the only question that matters: *am I the one who died?*",
+          "goto": "s3_vestibule_break",
+          "effects": {
+            "stress": 2,
+            "fear": 1,
+            "flags": {
+              "askedTheQuestion": true
+            }
+          }
+        }
+      ]
+    },
+    "s3_vestibule_talk": {
+      "title": "Thirty Seconds",
+      "text": [
+        "You answer, and it *works* — they respond, and there is a rhythm to it that your mouth remembers even though you do not, and for about thirty seconds you are a person in a room with somebody who likes you.",
+        "They complain about a neighbour. You apparently have opinions about this neighbour. The pot needs stirring and they ask you to do it and you do it, and the handle of the spoon is worn down on one side because of the way you hold it.",
+        "Then the word arrives.",
+        {
+          "if": {
+            "flags": {
+              "epitaphWord": "BELOVED"
+            }
+          },
+          "text": "They call you something, offhand, affectionate, and it is not *beloved*. It is a word with a joke in it, and the joke is at your expense, and it is the realest thing anyone has said to you in a century."
+        },
+        {
+          "if": {
+            "flags": {
+              "epitaphWord": "FAITHFUL"
+            }
+          },
+          "text": "They say, without heat, without even stopping what they are doing: *“I know where you were.”*"
+        },
+        {
+          "if": {
+            "flags": {
+              "epitaphWord": "FORGIVEN"
+            }
+          },
+          "text": "They say, lightly, the way you say a thing you have decided to live with: *“I haven't, you know. I just stopped bringing it up.”*"
+        },
+        {
+          "if": {
+            "flags": {
+              "epitaphWord": "MOURNED BY MANY"
+            }
+          },
+          "text": "They say: *“It'll be me and your sister and nobody else, and your sister won't come.”* And then they laugh, because in this room it is still a joke."
+        }
+      ],
+      "goto": "s3_vestibule_break",
+      "continueText": "And then the room notices"
+    },
+    "s3_vestibule_break": {
+      "title": "The Room Notices",
+      "text": [
+        "They stop mid-sentence.",
+        "They turn their head and look directly at you — not at where you are standing, at *you*, with the full weight of a person seeing another person — and they say something no recording could possibly know:",
+        {
+          "if": {
+            "flags": {
+              "tookRope": true
+            }
+          },
+          "text": "> “You've got soil in your teeth.”"
+        },
+        {
+          "if": {
+            "flags": {
+              "refusedRope": true
+            }
+          },
+          "text": "> “You said you'd come back, and you did, and it's *worse*.”"
+        },
+        {
+          "if": {
+            "flags": {
+              "skippedVestibule": false
+            }
+          },
+          "text": "> “Don't take the branch. Whatever they offer you — don't take the branch.”"
+        },
+        "And then the door is behind you, and the corridor is cold, and the others are asking what happened and you find that you cannot describe it.",
+        "You are holding one thing. Not a memory — a splinter of one. It cannot be interrogated. Asking *who was she* gets nothing. Asking *what did the room smell like* gets everything."
+      ],
+      "choices": [
+        {
+          "text": "The spoon handle, worn down on one side by the way I hold it.",
+          "goto": "s3_windows",
+          "effects": {
+            "addRecollection": {
+              "id": "spoon",
+              "label": "A spoon worn down on one side",
+              "text": "The way I held it. For years, apparently."
+            }
+          }
+        },
+        {
+          "text": "The sound of them saying **{firstWord}** like it was nothing special.",
+          "goto": "s3_windows",
+          "effects": {
+            "addRecollection": {
+              "id": "thename",
+              "label": "{firstWord}, said casually",
+              "text": "Somebody said that name to me ten thousand times."
+            }
+          }
+        },
+        {
+          "text": "The rain on the muster yard. The shove between my shoulder blades.",
+          "goto": "s3_windows",
+          "effects": {
+            "addRecollection": {
+              "id": "shove",
+              "label": "A hand between my shoulder blades",
+              "text": "Somebody pushed me forward and it was kindness."
+            }
+          }
+        },
+        {
+          "text": "The weight of a cup of water I never delivered.",
+          "goto": "s3_windows",
+          "effects": {
+            "addRecollection": {
+              "id": "water",
+              "label": "A cup of water, undelivered",
+              "text": "I went out to get it. I did not come back in time."
+            }
+          }
+        }
+      ]
+    },
+    "s3_windows": {
+      "title": "The Later Halls",
+      "text": [
+        "> The seventh door has no name on it.",
+        "> None of the others do either, now, when you look back. The burns have healed over — the wood grown smooth and pale and closed, the way skin does.",
+        "> Past it the corridor stops being a corridor. The walls hold their shape but stop agreeing on what they are made of. There are windows in them, at odd heights, and the windows do not look outside.",
+        "> They look *later*.",
+        "This is the part of Mourncross that ran out of memory and started guessing. It is not prophecy. It is a very old machine describing the most likely shape of the wound coming toward it.",
+        "At least one of the things it shows you tonight is wrong. It will not tell you which."
+      ],
+      "aside": "Each window clears a little of what you are carrying and costs you a little of what you have left.",
+      "choices": [
+        {
+          "text": "**The Pyre.** A stone bowl the size of a house.",
+          "once": true,
+          "goto": "s3_w_pyre",
+          "effects": {
+            "stress": -1,
+            "hope": -1
+          }
+        },
+        {
+          "text": "**The Brass and the Music.** A figure of hammered brass, winding something.",
+          "once": true,
+          "goto": "s3_w_brass",
+          "effects": {
+            "stress": -1,
+            "hope": -1
+          }
+        },
+        {
+          "text": "**The Trees.** A forest in hard frost.",
+          "once": true,
+          "goto": "s3_w_trees",
+          "effects": {
+            "stress": -1,
+            "hope": -1
+          }
+        },
+        {
+          "text": "**The Branch.** A length of dead white wood in someone's hands.",
+          "once": true,
+          "goto": "s3_w_branch",
+          "effects": {
+            "stress": -1,
+            "hope": -1
+          }
+        },
+        {
+          "text": "**The Empty Place.** Five of you around a fire.",
+          "once": true,
+          "goto": "s3_w_five",
+          "effects": {
+            "stress": -1,
+            "hope": -1
+          }
+        },
+        {
+          "text": "Enough. Turn away from the windows and find the way out.",
+          "goto": "s3_toll"
+        }
+      ]
+    },
+    "s3_w_pyre": {
+      "title": "Window: The Pyre",
+      "text": [
+        "> A stone bowl the size of a house, and a fire in it that has been burning for a hundred years without once being allowed to go out. Then hands at the rim — many hands — and something dark and wet going in.",
+        "> The light dies, and nine thousand people you have never met start screaming at once."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawPyre": true
+        }
+      },
+      "goto": "s3_windows",
+      "continueText": "Another window"
+    },
+    "s3_w_brass": {
+      "title": "Window: The Brass and the Music",
+      "text": [
+        "> A figure of hammered brass sits with its hands folded around a small box, and turns the key, and the box plays four notes and stops.",
+        "> It turns the key again. Four notes.",
+        "> It has been doing this for a long time, and it is waiting for someone specific to recognise the tune."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawBrass": true
+        }
+      },
+      "goto": "s3_windows",
+      "continueText": "Another window"
+    },
+    "s3_w_trees": {
+      "title": "Window: The Trees",
+      "text": [
+        "> A forest in hard frost, and every trunk is a person mid-scream — arms up, mouths open, bark grown over teeth. The wind moves through and the whole wood makes one long note.",
+        "> One of the trees has your face, and it is not screaming. It is talking."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawTrees": true
+        }
+      },
+      "goto": "s3_windows",
+      "continueText": "Another window"
+    },
+    "s3_w_branch": {
+      "title": "Window: The Branch",
+      "text": [
+        "> A length of dead white wood in someone's hands. It puts out one green leaf. Then a second.",
+        "> Then the hands holding it begin to blacken, and keep holding.",
+        "You do not see the arms. You do not see whose."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawBranch": true
+        }
+      },
+      "goto": "s3_windows",
+      "continueText": "Another window"
+    },
+    "s3_w_five": {
+      "title": "Window: The Empty Place",
+      "text": [
+        "> Five of you around a fire.",
+        "> Five."
+      ],
+      "onEnter": {
+        "flags": {
+          "sawFive": true
+        },
+        "fear": 1
+      },
+      "goto": "s3_windows",
+      "continueText": "Turn away"
+    },
+    "s3_toll": {
+      "title": "The Toll",
+      "text": [
+        "The Later Halls end at the base of the bell tower, and the wall there is not stone.",
+        "> Somebody sets a hand flat against it and the stone goes clear, and there are names in it. Thousands. Tens of thousands, running down into the foundations, small and neat and endless.",
+        {
+          "if": {
+            "flags": {
+              "tookRope": true
+            }
+          },
+          "text": "Corvane is in it. Near the top. His name is the newest one and it is spelled the way he would have spelled it."
+        },
+        {
+          "if": {
+            "flags": {
+              "corvaneReleased": true
+            }
+          },
+          "text": "Corvane is in it. Near the top. You put him there."
+        },
+        "The city will let you go. It will take one thing in exchange and put it in the wall, where it will be kept and kept and kept, long after you have forgotten you ever had it.",
+        "One each."
+      ],
+      "aside": "What you give up, you lose. What it leaves behind, you keep for good.",
+      "choices": [
+        {
+          "text": "Give it the recollection. Walk out lighter.",
+          "requires": {
+            "minRecollections": 1
+          },
+          "showLocked": true,
+          "lockedText": "You came out of your Vestibule holding nothing. The wall has nothing to take.",
+          "goto": "s3_paid",
+          "effects": {
+            "flags": {
+              "paidToll": true
+            }
+          }
+        },
+        {
+          "text": "Refuse. Keep all of it. Walk out of here owing something.",
+          "goto": "s3_refused",
+          "effects": {
+            "flags": {
+              "unpaidDebt": true
+            },
+            "countdown": {
+              "id": "unpaidDebt",
+              "tick": 1
+            },
+            "fear": 2,
+            "journal": "Mourncross asked me for one thing and I did not pay it. The debt didn't go away. It just went unpaid."
+          }
+        },
+        {
+          "text": "Offer it something else. Your name. Take my name out of your wall and put it back in the world.",
+          "goto": "s3_bargain",
+          "effects": {
+            "fear": 1
+          }
+        }
+      ]
+    },
+    "s3_paid": {
+      "title": "Lighter",
+      "text": [
+        "You say it out loud first, because you want to have said it once.",
+        "Then you put your hand on the wall, and it goes.",
+        "Not painfully. That is the horror of it. There is no tearing; there is a small administrative click, like a latch, and then a shape in your chest that used to have something in it, and the shape is a good shape, and it is empty.",
+        "You know you loved someone. You know there was a room. You know it wasn't your fault and you cannot remember why.",
+        "> All your Stress is gone. You are lighter than you have been since the grave.",
+        "> That is what it cost."
+      ],
+      "onEnter": {
+        "surrenderRecollection": "first",
+        "clearStress": true,
+        "hope": 2
+      },
+      "goto": "s3_paid_two",
+      "continueText": "Go on"
+    },
+    "s3_paid_two": {
+      "title": "The Hole It Left",
+      "text": [
+        "Whatever went into the wall left an outline, and the outline is yours now, permanently, and it is the most useful thing you own."
+      ],
+      "choices": [
+        {
+          "text": "“I know I loved someone.”",
+          "goto": "s3_exit",
+          "effects": {
+            "addExperience": {
+              "name": "I know I loved someone",
+              "bonus": 2
+            }
+          }
+        },
+        {
+          "text": "“There was a river.”",
+          "goto": "s3_exit",
+          "effects": {
+            "addExperience": {
+              "name": "There was a river",
+              "bonus": 2
+            }
+          }
+        },
+        {
+          "text": "“It wasn't my fault, and I can't remember why.”",
+          "goto": "s3_exit",
+          "effects": {
+            "addExperience": {
+              "name": "It wasn't my fault",
+              "bonus": 2
+            }
+          }
+        }
+      ]
+    },
+    "s3_refused": {
+      "title": "Unpaid",
+      "text": [
+        "You take your hand off the wall.",
+        "The city lets you go anyway. That is the part nobody warned you about. There is no struggle, no refusal, no second demand — the way out is simply there, and you walk toward it with everything you came in with still inside you, intact, every splinter.",
+        "And about forty feet from the arch you feel it: something that did not get paid, settling in, finding somewhere to sit.",
+        "It is patient. It has a wall full of names and nowhere to be.",
+        "You are going to feel this when you are falling asleep."
+      ],
+      "onEnter": {
+        "stress": 1
+      },
+      "goto": "s3_exit",
+      "continueText": "Leave"
+    },
+    "s3_bargain": {
+      "title": "The Counter-Offer",
+      "text": [
+        "You tell the wall to take your name out of it instead. You were in there before you were born, apparently — number forty-one thousand and something — and you would like it back.",
+        "The names do not move. Nothing dramatic happens.",
+        "But the clear patch in the stone goes slowly opaque, and the last thing you see in it before it closes is a line of neat small lettering near the bottom that was not there a moment ago, and it is in a hand you have seen once before, in a ledger, in a chamber with a brass bell on the table.",
+        "It says: *noted.*"
+      ],
+      "onEnter": {
+        "flags": {
+          "unpaidDebt": true,
+          "stewardNotified": true
+        },
+        "countdown": {
+          "id": "unpaidDebt",
+          "tick": 1
+        },
+        "fear": 2,
+        "stress": 1,
+        "journal": "I tried to bargain with the wall. Somebody wrote 'noted' in it in the Steward's handwriting."
+      },
+      "goto": "s3_exit",
+      "continueText": "Leave, quickly"
+    },
+    "s3_exit": {
+      "title": "The Western Gate, Again",
+      "text": [
+        "> The grass-grown cart. The plain going grey.",
+        "> And the lanterns — red and gold and that impossible green — are half a mile off now and *closing*, swinging on their poles, and you can hear the music properly for the first time: an accordion played by someone with more enthusiasm than fingers, and a drum, and somebody laughing.",
+        "> Behind you the bell tolls once and stops.",
+        "> It does not toll again."
+      ],
+      "aside": "End of Session Three.",
+      "goto": "s4_lanterns",
+      "continueText": "Session Four — The Whispering Wares"
+    }
+  },
+  "art": {
+    "src": "art/scenes/mourncross.webp",
+    "credit": "Placeholder art"
+  }
+}

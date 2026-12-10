@@ -1,0 +1,139 @@
+{
+  "id": "oath-00",
+  "title": "At the Edge",
+
+  "_comment": "Entered automatically whenever Wounds fill, from any scene in this campaign. The engine stores where she was in __deathReturn; the survival paths send her back with \"@__deathReturn\". The Omen equivalent of a Death Move — except that being at zero here means caught, not dead, and what gets her out is the thing she has never admitted she has.",
+
+  "scenes": {
+
+    "edge": {
+      "title": "At the Edge",
+      "entry": true,
+      "text": [
+        "This is the part where it stops.",
+        "Not dramatically. You are simply on the ground, and there is something wrong with the arithmetic of your own body, and the sounds have gone a long way off and come back wrong.",
+        "> You have been here before, in a sense. Thirty-one years of being handed a seating plan. Six years of being decorative. A hall with two hundred witnesses in it and a man six places away saying a true and lovely thing about you with a cup he was not drinking from.",
+        "> You have spent your entire life being somewhere, at the edge of something, while other people decided.",
+        "And here is the thing that is genuinely new, lying in the mud with your ears ringing:",
+        "> Nobody is deciding this one but you."
+      ],
+      "aside": "The Omen system's version of a Death Move. Choose one.",
+      "choices": [
+        {
+          "text": "**Let it out.** All of it. Whatever has been folded up in you since you were nine.",
+          "note": "You survive. You will not be able to pretend afterwards.",
+          "goto": "edge_open",
+          "effects": { "flags": { "edgeChoice": "open" } }
+        },
+        {
+          "text": "**Get up anyway.** No gift, no miracle. Thirty-one years of stubbornness and nothing else.",
+          "note": "Costs you something permanent. Keeps you ordinary.",
+          "goto": "edge_stubborn",
+          "effects": { "flags": { "edgeChoice": "stubborn" } }
+        },
+        {
+          "text": "**Two seconds.** One roll. Live or don't.",
+          "note": "d20. Nothing clever. The Omen decides the rest.",
+          "roll": { "trait": "instinct", "difficulty": 11 },
+          "outcomes": {
+            "triumph": {
+              "text": "You come up off the ground like something thrown and whatever was standing over you is not ready for any part of it.",
+              "goto": "@__deathReturn",
+              "effects": {
+                "hp": -99, "clearStress": true, "hope": 3,
+                "flags": { "edgeChoice": "risked" },
+                "journal": "I was at the edge and I got all the way back up."
+              }
+            },
+            "successFair": {
+              "text": "You get up. You have no idea how and you are not going to examine it.",
+              "goto": "@__deathReturn",
+              "effects": { "hp": -99, "clearStress": true, "hope": 1, "flags": { "edgeChoice": "risked" } }
+            },
+            "successIll": {
+              "text": "You get up — most of the way. Something stays down, and you will be finding out what over the next several weeks, in small ways, every time you reach for a thing that used to be there.",
+              "goto": "@__deathReturn",
+              "effects": {
+                "hp": -3, "fear": 2,
+                "flags": { "edgeChoice": "risked", "somethingStayedDown": true },
+                "addExperience": { "name": "Something stayed down", "bonus": 2 }
+              }
+            },
+            "failIll": { "text": "No.", "goto": "edge_end", "effects": { "flags": { "edgeChoice": "lost" } } },
+            "failFair": { "text": "No.", "goto": "edge_end", "effects": { "flags": { "edgeChoice": "lost" } } },
+            "ruin": { "text": "No.", "goto": "edge_end", "effects": { "flags": { "edgeChoice": "lost" } } }
+          }
+        }
+      ]
+    },
+
+    "edge_open": {
+      "title": "All of It",
+      "text": [
+        "You stop holding it shut and you do not stop at the point where you would normally stop.",
+        { "if": { "flags": { "gift": "voice" } }, "text": "Every grave within a mile of here sits up.\n\nYou do not give them an instruction, because you cannot form one, because there is a boot somewhere near your head. What goes out of you is not an order. It is the thing underneath an order — the flat, wordless, absolute statement of a woman who is being hurt and has four hundred years of dead people in earshot.\n\nThey work it out." },
+        { "if": { "flags": { "gift": "sight" } }, "text": "The next four seconds arrive at once, and then the four after that, and then more — far more than you have ever taken, a great spill of about-to-happen pouring in through a door you have spent thirty-one years holding shut with your shoulder.\n\nYou see every way this ends. There are not many good ones. You take the one there is, and your body does it while the rest of you is still catching up, and your nose bleeds for an hour afterwards." },
+        { "if": { "flags": { "gift": "unmaking" } }, "text": "You stop apologising for being frightened, all the way, for the first time in your life.\n\nAbout nine feet of the world ceases to be there.\n\nNot broken. Not burned. Simply gone, in a clean sphere centred on a woman lying in the mud, and what is left is a bowl of bare earth and a ringing in everyone's ears and a smell like a room somebody has just carried furniture out of." },
+        { "if": { "flags": { "gift": "breath" } }, "text": "You take.\n\nYou do not choose a direction and you do not choose an amount. Everything alive within thirty feet gives up some of what it has — the grass, the beetles, a fox under a hedge, and whoever is standing over you, who gets the worst of it by a long way because they are closest.\n\nYou stand up feeling *magnificent*, which is the most frightening thing that has ever happened to you, and the grass around you is grey and will not come back." },
+        "> You are alive.",
+        "> Everyone who is left saw it.",
+        "> You are never going to be able to say *I don't know what you mean* again, to anyone, for the rest of your life."
+      ],
+      "onEnter": {
+        "hp": -99, "clearStress": true,
+        "hope": 3, "fear": 4,
+        "flags": { "usedTheGift": true, "giftKnown": true, "everyoneSaw": true },
+        "addExperience": { "name": "They all saw what I am", "bonus": 2 },
+        "journal": "I was at the edge and I let all of it out and everybody saw."
+      },
+      "goto": "@__deathReturn",
+      "continueText": "Stand up"
+    },
+
+    "edge_stubborn": {
+      "title": "Get Up Anyway",
+      "text": [
+        "No miracle. You want that on the record.",
+        "You get your palms under you, which is agony, and your knee under you, which is worse, and you stand up in the mud like a woman getting out of a chair she has been in too long, and the thing that does it is not a gift.",
+        "It is six years of coming down to dinner.",
+        "> It costs you. Standing up when your body has filed a different opinion always costs, and you will be paying for this one for a while."
+      ],
+      "onEnter": {
+        "hp": -99, "stress": 2, "fear": 2,
+        "flags": { "stoodOnNothing": true },
+        "journal": "I got up at the edge with nothing but stubbornness and it cost me."
+      },
+      "choices": [
+        {
+          "text": "What it cost: the hand. It works. Not for fine things.",
+          "goto": "@__deathReturn",
+          "effects": { "addExperience": { "name": "It works, mostly", "bonus": 2 }, "flags": { "scar": "the hand" } }
+        },
+        {
+          "text": "What it cost: sleep. Not again, not properly, not after this.",
+          "goto": "@__deathReturn",
+          "effects": { "addExperience": { "name": "I am awake for all of it", "bonus": 2 }, "flags": { "scar": "sleep" } }
+        },
+        {
+          "text": "What it cost: the flinch. You do not startle anymore. People find it unnerving and they are right to.",
+          "goto": "@__deathReturn",
+          "effects": { "addExperience": { "name": "I do not startle", "bonus": 2 }, "flags": { "scar": "the flinch" } }
+        }
+      ]
+    },
+
+    "edge_end": {
+      "title": "Found",
+      "allowDeath": true,
+      "text": [
+        "And that is where it stops.",
+        { "if": { "flags": { "edgeChoice": "lost" } }, "text": "One roll, and the dice had an opinion, and there is no appeal written into any of this." },
+        "> Six years in a drawer and eleven days out of it.",
+        "> Not long. Yours, though. Every hour of it, for the first time."
+      ],
+      "goto": "ending:unmade",
+      "continueText": "An ending"
+    }
+
+  }
+}

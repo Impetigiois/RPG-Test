@@ -1,0 +1,124 @@
+{
+  "_comment": "Checked top to bottom, first match wins. The five act endings are forced by id from v4_crossroads, so their `requires` only has to disambiguate variants. Keep the last one condition-free.",
+
+  "endings": [
+    {
+      "id": "unmade",
+      "title": "Found",
+      "requires": { "flags": { "__never": true } },
+      "text": [
+        "It is quick, and it is not personal, and the man who does it is sorry in the way a man is sorry about weather.",
+        "> Somewhere south of here a husband will be told that the matter is closed, and will nod, and will go on with his morning.",
+        "> Somewhere north of here thirty thousand men will march at the turn of the month into a city that eats people, because the one woman who held that bottle and knew what was in it is lying in a wood.",
+        "Six years in a drawer, and eleven days out of it.",
+        "It was not long. It was yours."
+      ],
+      "epitaph": "**Lilith** · *{epitaphWord}* · Got out of the window. Did not get much further."
+    },
+
+    {
+      "id": "the_coin",
+      "title": "The Coin",
+      "text": [
+        "You go to Aurelene, because the alternative is to decide that a feeling in your hands outweighs thirty thousand men, and you are not willing to be that certain about yourself yet.",
+        "Two days. The sky gets worse. On the second afternoon you come over a rise and there it is — the capital of the world, towers and all, perfectly intact, not a stone out of place, and no smoke from any chimney in it.",
+        { "if": { "flags": { "nooseKnowsTheCity": true } }, "text": "Noose takes you in through the dead quarter by a route he will not explain, past streets he will not walk down, and does not stop laughing quietly the entire way." },
+        { "if": { "flags": { "sorrelKnows": true } }, "text": "Sorrel walks into Aurelene for the second time in her life with her satchel on her shoulder and her face absolutely still." },
+        "The old mint is under the hill at the centre, and the foundation stone is under that, and the knot is exactly where the magister said it would be, which is the thing that frightens you most — everything he said has been true so far.",
+        "> You stand in the dark with a finger-length of glass in your hand and four thousand living people hiding in cellars above you and thirty thousand marching toward the gates.",
+        "> One of you breaks the wax.",
+        "Whatever happens in the hour after that, it happens because a woman who was supposed to drink a cup of wine at a wedding decided she was allowed to flip the coin.",
+        "That is not nothing. It may even be the whole of it.",
+        "> **Act Two begins in the dark under the mint, one second after the seal breaks.**"
+      ],
+      "epitaph": "**Lilith** · *Somebody had to flip it.*"
+    },
+
+    {
+      "id": "the_warning",
+      "title": "The Warning",
+      "text": [
+        "You turn north, which is the slow, unglamorous, deeply unsatisfying choice, and it is probably the right one.",
+        "Four days to Calder Moor with the vial unopened, to tell thirty thousand armed men and nine of the lesser gods that the plan nobody asked you about has a hole in it, on the strength of what you felt in your hands in a sheriff's kitchen.",
+        "> They will not believe you. Of course they will not. You are a runaway wife with a false name and a story about talking to the dead, and the magister Ysmar has credentials and a reputation and a very reasonable manner.",
+        "But you will be *there*. You will be inside the tent instead of outside it, and that is a different kind of woman entirely from the one who stood in a hall at a wedding while a seating plan decided where she sat.",
+        { "if": { "flags": { "oathRevealed": true } }, "text": "And beside you there will be a man who was Sworn of the Thrice-Given Word for eleven years, who nine of the lesser gods' captains will have to at least listen to, and who has never in his life told a lie." },
+        { "if": { "flags": { "ferrantRevealed": true } }, "text": "And somewhere behind you, Ser Ferrant is riding for Greywater Hall with everything he has seen." },
+        "You arrive on the fourth evening. The host is enormous. The fires go to the horizon.",
+        "Somebody at a picket asks your name.",
+        "> **Act Two begins with what you tell him.**"
+      ],
+      "epitaph": "**Lilith** · *Went to the tent instead of the city.*"
+    },
+
+    {
+      "id": "the_refusal",
+      "title": "The Refusal",
+      "text": [
+        "You break it on the milestone.",
+        "You do it in front of all of them, without a speech, because a speech would make it a decision you were asking permission for, and it is not.",
+        "> The glass goes. Whatever was in it goes into the mud of a crossroads two days from Aurelene and does nothing at all that anybody can see, which is somehow worse than if the sky had gone dark.",
+        "Nobody speaks for a long moment.",
+        "Then Uthred Odell — who has carried that bottle for nine days, who gave up a town and a name for it, who stood on his own bridge and lied for the first time in his life to buy you a morning — says:",
+        "> “Right.”",
+        "And sits down on the milestone, and puts his face in his hands, and laughs until he can't.",
+        "“Nine days,” he says, eventually. “Nine days, and I never once liked him.”",
+        "You have destroyed the only plan anyone has. Thirty thousand men march at the turn of the month into a city that eats people and nothing you have done today will stop them.",
+        "You have also, for the first time in your life, decided something enormous entirely on the strength of what you know yourself to be — and you were right, and nobody will ever be able to prove it, and you will have to live inside that.",
+        "> It is a terrible position.",
+        "> It is yours.",
+        "> **Act Two begins with four days to the turn of the month and nothing in your pocket.**"
+      ],
+      "epitaph": "**Lilith** · *Trusted her own hands.*"
+    },
+
+    {
+      "id": "the_return",
+      "title": "The Return",
+      "text": [
+        "You go back.",
+        "Not to Harrowgate. South-west, toward eleven manors and a magistrate at Fenn and a hall where two hundred people drank to you, because of a question that arrived at the crossroads and will not leave:",
+        "> Who told a magister where to find a sworn Vane knight living quietly in a town of four hundred people with nothing left to lose?",
+        "Ysmar did not stumble into Harrowgate. Ysmar went to Harrowgate, nine days running, for one specific man — a man whose eleven years and whose order and whose particular unbearable honesty made him exactly, precisely the one person in the Halcyon Domain who would carry an unverifiable bottle into a dead city on a stranger's word.",
+        "Somebody told him where to look.",
+        "> Somebody who knew Uthred Odell for eleven years.",
+        "> Somebody who, on the same week, arranged a wedding, a room with no bolt on the door, and a long drop.",
+        "You are not running from your husband anymore. That is the thing that changes at this crossroads, and everyone standing in it can see it happen.",
+        { "if": { "flags": { "oathRevealed": true } }, "text": "Uthred gets up off the milestone and picks up his sword and does not ask where you are going, because he has already worked it out, and because a man cannot break the Thrice-Given Word but he can certainly go and ask the man he gave it to a question." },
+        "> **Act Two begins on the Fenn road, going the wrong way, with the vial still sealed.**"
+      ],
+      "epitaph": "**Lilith** · *Stopped running. Started walking toward it.*"
+    },
+
+    {
+      "id": "the_window",
+      "title": "Out of the Window",
+      "text": [
+        "You walk away.",
+        "Not dramatically. You pick up your bundle in the grey light while people are seeing to the wounded, and you go west along a field edge, and nobody follows you, and within twenty minutes the crossroads is out of sight.",
+        "> It is not cowardice and you will not let anyone call it that, including yourself.",
+        "> You were sold at nineteen and arranged at twenty-five and nearly murdered at thirty-one, and every single thing that has happened in the last eleven days happened because other people decided it was going to. The magister chose Uthred. Uthred chose the road. Your husband chose the window.",
+        "> This is the first thing you have ever done that nobody needed you for.",
+        "You will hear, in a town three weeks west, what happened at Aurelene. You will hear it from a man selling fish who has it third-hand and most of it wrong.",
+        "You will not go back. You will live a long time — longer than anyone from that crossroads — and you will be nobody's lady and nobody's instrument, and on certain nights, in certain fields, things under the ground will turn their attention toward you and wait to be told something, and you will not tell them anything at all.",
+        "> That is a life. It is a real one.",
+        "> It is also the only ending here where the thing in you stays in the drawer, and you chose that, and that is allowed.",
+        "> **Act Two begins somewhere else, with somebody else, and you are alive for all of it.**"
+      ],
+      "epitaph": "**Lilith** · *Got out of the window twice.*"
+    },
+
+    {
+      "id": "the_road",
+      "title": "The Road Goes On",
+      "text": [
+        "Eleven days out of a window and the road is still in front of you.",
+        "> You know what you are now, more or less. You know what he did. You know there is a bottle that is not what it says it is, and a nice old man who is not what he says he is, and a sheriff who has never told you a lie and never told you the truth either.",
+        "> You do not know what any of it is for.",
+        "That is all right. Nobody at this crossroads does.",
+        "**Act Two begins in the morning.**"
+      ],
+      "epitaph": "**Lilith** · *Still out of the window.*"
+    }
+  ]
+}

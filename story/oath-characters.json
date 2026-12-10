@@ -1,0 +1,66 @@
+{
+  "_comment": "All four are Lilith. What differs is who she was before House Vane, and what she has been carrying for six years without knowing it. The `gift` flag branches scenes right through the campaign.",
+
+  "characters": [
+    {
+      "id": "lilith_voice",
+      "name": "Lilith",
+      "role": "The Quiet Voice",
+      "pronoun": "she",
+      "blurb": "Raised beside a plague-ground, where the gravediggers' children played. You have always been calm around the dead. You assumed everyone was, and learned not to mention it.",
+      "traits": { "agility": 0, "strength": -1, "finesse": 1, "instinct": 3, "presence": 2, "knowledge": 1 },
+      "experiences": [
+        { "name": "The dead do not frighten me", "bonus": 2 },
+        { "name": "Six years of being underestimated", "bonus": 2 }
+      ],
+      "startFlags": { "gift": "voice", "giftName": "the Quiet Voice" },
+      "maxStress": 6,
+      "maxHp": 6
+    },
+    {
+      "id": "lilith_sight",
+      "name": "Lilith",
+      "role": "The Long Sight",
+      "pronoun": "she",
+      "blurb": "A merchant's daughter with an unnerving habit of flinching before the glass breaks. Your mother called it nerves. Your husband called it charming, once, when he was still pretending.",
+      "traits": { "agility": 2, "strength": -1, "finesse": 2, "instinct": 2, "presence": 1, "knowledge": 0 },
+      "experiences": [
+        { "name": "I flinch before it happens", "bonus": 2 },
+        { "name": "Six years of being underestimated", "bonus": 2 }
+      ],
+      "startFlags": { "gift": "sight", "giftName": "the Long Sight" },
+      "maxStress": 6,
+      "maxHp": 5
+    },
+    {
+      "id": "lilith_unmaking",
+      "name": "Lilith",
+      "role": "The Unmaking",
+      "pronoun": "she",
+      "blurb": "Things break around you. Not often. Only when you are truly frightened, and only badly, and you have spent your whole life arranging never to be truly frightened.",
+      "traits": { "agility": 1, "strength": 0, "finesse": 0, "instinct": 2, "presence": 1, "knowledge": 2 },
+      "experiences": [
+        { "name": "I have learned not to be frightened", "bonus": 2 },
+        { "name": "Six years of being underestimated", "bonus": 2 }
+      ],
+      "startFlags": { "gift": "unmaking", "giftName": "the Unmaking" },
+      "maxStress": 5,
+      "maxHp": 7
+    },
+    {
+      "id": "lilith_breath",
+      "name": "Lilith",
+      "role": "The Borrowed Breath",
+      "pronoun": "she",
+      "blurb": "Nothing you love has ever died on schedule. The horse that should have gone, didn't. The old woman in the gatehouse lasted four winters past her year. You have never once connected these facts.",
+      "traits": { "agility": 0, "strength": 1, "finesse": 1, "instinct": 2, "presence": 2, "knowledge": 0 },
+      "experiences": [
+        { "name": "I sit with the dying", "bonus": 2 },
+        { "name": "Six years of being underestimated", "bonus": 2 }
+      ],
+      "startFlags": { "gift": "breath", "giftName": "the Borrowed Breath" },
+      "maxStress": 6,
+      "maxHp": 6
+    }
+  ]
+}

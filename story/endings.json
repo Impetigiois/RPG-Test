@@ -1,0 +1,125 @@
+{
+  "_comment": "Checked top to bottom; the first match wins. Keep the last one condition-free so there is always a fallback. When you add Acts 2-4, move these down the file and put the real finales above them.",
+
+  "endings": [
+    {
+      "id": "unmade",
+      "title": "The Unmade",
+      "requires": { "flags": { "__never": true } },
+      "text": [
+        "It does not hurt as much as the waking did. That is the last joke.",
+        "Somewhere under a cemetery wall with no gate in it, a thin man in grey robes draws a single line through a number in a ledger, and writes a short note in the margin, and does not look up.",
+        "> The soul was to come back empty. Yours came back arguing.",
+        "> It stopped."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Entered twice. Struck out once."
+    },
+
+    {
+      "id": "the_debt",
+      "title": "The Debt",
+      "requires": { "flags": { "unpaidDebt": true } },
+      "text": [
+        "Eight days east, and the road holds, and Desperloch's wall comes up out of the ash on the ninth morning with a column of good clean smoke standing over it, and the carnival sings the last mile because they always do.",
+        "You do not remember the last mile.",
+        "You remember a wall in Mourncross with tens of thousands of names in it, and a hand flat against the stone, and a thing you did not pay — and you remember walking out of the arch and feeling something find somewhere to sit.",
+        "It is still sitting there. It has a wall full of names and nowhere to be, and you are going to feel it every single night at the moment before sleep for as long as that lasts.",
+        "> Sabbe said it best, in a tent, over a cigarette she had forgotten about: *it's not in a hurry. That's not good news, love. That's the opposite.*",
+        "You reach Desperloch alive. You reach it owing.",
+        "Four days out of the ground and you already have a creditor."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Still owing."
+    },
+
+    {
+      "id": "the_solvent",
+      "title": "The Solvent",
+      "requires": { "minWhispers": 2 },
+      "text": [
+        "You arrive at Desperloch lighter than you left Mourncross, and in better health, and better fed, and better equipped, and you cannot say why any of that is true.",
+        "You sold it. Piece by piece, honestly, at posted prices, to decent people who told you the terms up front.",
+        "The memories are all still there. That is the cruelty of the arrangement — you keep every one of them, perfectly, and the roads from them to your mouth have been quietly taken up.",
+        "> You know who was supposed to be in your grave.",
+        "> You know what you called them.",
+        "> You will never be able to tell anybody either thing.",
+        "Ottoline Shrike stands at the gate counting her wagons and does not come to say goodbye, because she has done this before and knows exactly what she sold you, and knows you got a fair price, and cannot stand to watch it walk away.",
+        "You are solvent. There is a difference between that and kind, and you have thirty years to stop pretending otherwise."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Paid in full, in a currency nobody can spend."
+    },
+
+    {
+      "id": "the_witness",
+      "title": "The Witness",
+      "requires": {
+        "any": [
+          { "flags": { "witness": true, "toldThem": true } },
+          { "flags": { "keptRinging": true } }
+        ]
+      },
+      "text": [
+        "On the first night out, on the wagon, with the dark sitting a respectful distance off the road, you say a true thing out loud to another living person.",
+        "It is not a large thing. It is not the kind of thing that changes a siege or rekindles a fire. It is one person telling another person what they took out of a crypt and why they did not mention it, and the other person listening all the way to the end without interrupting.",
+        "You spent an hour in a bell tower with a dead man's rope in your hands, learning the only thing Mourncross was ever trying to say.",
+        "> Not *run*. Never *run*.",
+        "> *I am still here. Somebody is still here. Count me.*",
+        "Nine thousand people rang that bell at nobody for ninety years. On the ninth morning you come up the road to Desperloch and there are four hundred people on the other side of that wall who have kept a fire burning since before anyone alive can remember, for exactly the same reason, and have never once been told that it worked.",
+        "Three sessions from now, somebody is going to put that fire out.",
+        "You are the one who will know what it was for."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Counted."
+    },
+
+    {
+      "id": "the_named",
+      "title": "The Named",
+      "requires": { "flags": { "knowsAboutList": true, "sharedTheList": true } },
+      "text": [
+        "Six people came out of the ground arguing, and on the first night east of the carnival one of them says the quiet part at the fire:",
+        "> There is a list. A thin tired man in grey robes was handed it, and he did not write it, and he will not say who did, and he cleans his spectacles for a very long time when you ask.",
+        "> We were not cursed. We were not chosen. We were **selected.** By name. By somebody still holding the pen.",
+        "And the other five do not laugh, or argue, or tell you to get some sleep. They sit with it. And then somebody says *so who's got the list now* — which is the first question anybody has asked in four days that was about the future instead of the past.",
+        "You arrive at Desperloch on the ninth morning with a column of good smoke standing over the wall and a wagon you were not asked to pay for, and six people who all know the same dangerous thing.",
+        "That is not a plan. It is better than a plan. A plan can be taken off you.",
+        "> “The soul was to come back empty,” the Grave-Steward told you, in the only unguarded moment he will ever give you. “Yours came back with opinions in it. Do you understand what that does to a batch?”",
+        "He meant it as a diagnosis. Six of you are going to spend the rest of this story proving it was a specification."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Failed experiment. Working as intended."
+    },
+
+    {
+      "id": "the_quiet",
+      "title": "The Quiet Wagon",
+      "requires": { "flags": { "saidNothing": true } },
+      "text": [
+        "Eight days east. You take your watches, and you eat the carnival's food, and you learn the names of fifty people who buy secrets and feed the dark, and you tell them nothing at all.",
+        "You tell your own five nothing either. There is a lot of time on a wagon and you spend all of it not using it.",
+        "It is not cowardice. You have very good reasons, and you could list them, and every single one of them is true.",
+        "Desperloch comes up out of the ash on the ninth morning, walled and smoking and alive, and the gates open for the Whispering Wares the way they have for ninety years.",
+        "Six strangers in borrowed clothes go in through them, carrying six separate secrets and one shared silence.",
+        "> Somewhere behind you, a wall in Mourncross is holding a splinter of your life, and a jar in a wagon may be holding another, and a ledger under a cemetery wall has your number in it and a margin note in somebody else's hand.",
+        "> None of that is any lighter for having gone unsaid.",
+        "The fire is still burning when you arrive. Nobody has told you yet how much is resting on that."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Said nothing. Carried all of it."
+    },
+
+    {
+      "id": "the_arguing",
+      "title": "Six Came Back Arguing",
+      "text": [
+        "Four days. That is all it has been.",
+        "Four days since the taste of soil and the candles that cast no shadow; since a man in grey robes looked up from a ledger and called you contaminated stock; since a plain that put the dark on its feet to look at you.",
+        "You have crossed a city that ran out of memory and started guessing. You have been handed a rope by a man who could not speak and had not stopped working in ninety years. You have eaten stew in lamplight next to people who are not kind and are honest about it.",
+        "> You know there was a river, or a kitchen, or a muster yard in the rain. You know somebody said a name to you ten thousand times.",
+        "> You know your own gravestone calls you *{epitaphWord}*, and that it is not true, and roughly why.",
+        "On the ninth morning Desperloch comes up out of the ash: a real wall, four hundred people, and a Sacred Pyre the size of a house that has been burning since before anyone alive can remember.",
+        "Ottoline Shrike stops counting wagons long enough to say the only goodbye she has: *“I'd be glad if you got off.”*",
+        "So you get off.",
+        "Behind the wall there is light, and warmth, and a fire that has never once gone out.",
+        "It has three sessions left."
+      ],
+      "epitaph": "**{name}** · *{epitaphWord}* · Came back arguing. Still arguing."
+    }
+  ]
+}
