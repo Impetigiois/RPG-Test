@@ -159,7 +159,4 @@ writing guide.
 
 ---
 
-## Licence / credits
 
-*Daggerheart* and the Age of Umbra campaign frame are by Darrington Press.
-This is a personal fan project; the engine code is yours to do as you like with.
